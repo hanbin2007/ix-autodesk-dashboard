@@ -1,0 +1,216 @@
+/* Toast: iX ix-toast in ix-toast-container. */
+.container {
+  --ix-toast-container--z-index: var(--theme-z-index-toast);
+  --ix-toast-container--margin-block-end: var(--si-sys-sizing-spacing-y-60);
+  --ix-toast-container-top-right--right: var(--si-sys-sizing-spacing-x-60);
+  --ix-toast-container-top-right--top: var(--si-sys-sizing-spacing-y-90);
+  --ix-toast-container-bottom-right--right: var(--si-sys-sizing-spacing-x-60);
+  --ix-toast-container-bottom-right--bottom: var(--si-sys-sizing-spacing-y-90);
+
+  position: fixed;
+  z-index: var(--ix-toast-container--z-index);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--ix-toast-container--margin-block-end);
+  max-width: calc(100vw - 2 * var(--ix-toast-container-bottom-right--right));
+  pointer-events: none;
+}
+
+.bottom-right {
+  right: var(--ix-toast-container-bottom-right--right);
+  bottom: var(--ix-toast-container-bottom-right--bottom);
+}
+
+.top-right {
+  right: var(--ix-toast-container-top-right--right);
+  top: var(--ix-toast-container-top-right--top);
+}
+
+.toast {
+  --ix-toast--background: var(--si-sys-color-background-1);
+  --ix-toast--border-color: rgba(0, 0, 0, 0);
+  --ix-toast--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-toast-timer-value--background: var(--si-sys-color-border-3);
+  --ix-toast--status-color: transparent;
+  --ix-toast--strip-width: var(--si-sys-sizing-border-width-emphasis);
+  --ix-toast--animation-duration: var(--theme-medium-time);
+  --ix-toast--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-toast--border-width: var(--si-sys-sizing-border-width-none);
+  --ix-toast--min-width: var(--si-sys-sizing-size-170);
+  --ix-toast--max-width: var(--si-sys-sizing-size-170);
+  --ix-toast--min-height: var(--si-sys-sizing-size-100);
+  --ix-toast-body--min-height: var(--si-sys-sizing-size-100);
+  --ix-toast-icon--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-20);
+  --ix-toast-content--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-20);
+  --ix-toast-title--margin: 0;
+  --ix-toast-action--margin-top: var(--si-sys-sizing-spacing-y-40);
+  --ix-toast-close--opacity: 0.6;
+  --ix-toast-progress-bar--height: var(--si-sys-sizing-size-10);
+  --ix-toast-body--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50)
+    calc(var(--si-sys-sizing-spacing-y-40) + var(--ix-toast-progress-bar--height));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--ix-toast--max-width);
+  min-width: min(var(--ix-toast--min-width), 100%);
+  max-width: 100%;
+  min-height: var(--ix-toast--min-height);
+  overflow: hidden;
+  border: var(--ix-toast--border-width) solid var(--ix-toast--border-color);
+  border-radius: var(--ix-toast--border-radius);
+  background-color: var(--ix-toast--background);
+  color: var(--si-sys-color-text-primary);
+  box-shadow: var(--ix-toast--box-shadow);
+  pointer-events: all;
+  /* iX toast.css: fade in over --ix-toast--animation-duration (theme medium time), CSS ease. */
+  animation: toast-fade-in var(--ix-toast--animation-duration) both;
+}
+
+/* The status strip on the left. */
+.toast:not(.base)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--ix-toast--strip-width);
+  border-radius: var(--ix-toast--border-radius) 0 0 var(--ix-toast--border-radius);
+  background-color: var(--ix-toast--status-color);
+  pointer-events: none;
+}
+
+.base {
+  --ix-toast--status-color: var(--si-sys-color-text-primary);
+}
+.danger,
+.error {
+  --ix-toast--status-color: var(--si-sys-color-border-danger);
+}
+.warning {
+  --ix-toast--status-color: var(--si-sys-color-border-warning);
+}
+.caution {
+  --ix-toast--status-color: var(--si-sys-color-border-caution);
+}
+.information {
+  --ix-toast--status-color: var(--si-sys-color-border-information);
+}
+.critical {
+  --ix-toast--status-color: var(--si-sys-color-border-critical);
+}
+.success {
+  --ix-toast--status-color: var(--si-sys-color-border-success);
+}
+
+/* iX .toast-fade-out: the auto-close fade (same duration and easing); the toast goes on animationend.
+   The close button removes it at once, as in iX. */
+.closing {
+  animation-name: toast-fade-out;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  min-height: var(--ix-toast-body--min-height);
+  padding: var(--ix-toast-body--padding);
+}
+
+.iconBox {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--ix-toast-icon--padding);
+}
+
+.statusIcon {
+  color: var(--ix-toast--status-color);
+}
+
+.content {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--ix-toast-content--padding);
+}
+
+.title {
+  min-width: 0;
+  margin: var(--ix-toast-title--margin);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.message {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  font: var(--si-sys-typography-body-paragraph);
+}
+
+.action {
+  margin-top: var(--ix-toast-action--margin-top);
+}
+
+.close {
+  position: relative;
+  display: flex;
+  margin-left: auto;
+  margin-right: 0;
+  opacity: var(--ix-toast-close--opacity);
+  pointer-events: all;
+}
+.close:hover,
+.close:focus-within {
+  opacity: 1;
+}
+
+/* Auto-close timer (iX trackProgress): shrinks from full width to nothing over the toast's
+   duration, linear; paused while the pointer or focus is on the toast. */
+.progress {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--ix-toast-progress-bar--height);
+  background-color: var(--ix-toast-timer-value--background);
+  transform-origin: left;
+  animation: track-progress linear 1 forwards;
+}
+/* The bar only shows the timer; with reduced motion it stays still and the toast still closes on time. */
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    animation: none;
+  }
+}
+
+@keyframes track-progress {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes toast-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

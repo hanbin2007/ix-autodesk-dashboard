@@ -1,0 +1,106 @@
+/* Base element styles. Everything here reads tokens, so it follows the theme and density. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--si-sys-color-background-0);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: var(--si-sys-color-text-accent);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--si-sys-color-text-accent-hover);
+}
+
+:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--si-sys-color-effects-focus);
+  outline-offset: var(--si-sys-sizing-focus-ring-offset);
+}
+
+::selection {
+  background: var(--si-sys-color-background-accent);
+  color: var(--si-sys-color-text-on-accent);
+}
+
+/* Thin, quiet scrollbars on the layer they sit on. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--si-sys-color-border-3) transparent;
+}
+
+/*
+ * --ixa-surface: the fill a component sits on, for marks that need a ring or halo in the surface
+ * color (chart markers, sticky table headers). Unset means background-1; floating layers
+ * (Modal, Drawer) set it to background-3. Set it yourself on other fills.
+ */
+
+.ixa-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ixa-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

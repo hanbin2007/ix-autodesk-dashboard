@@ -1,0 +1,7 @@
+/* @ixa/ui global stylesheet. Import once at the app entry: import '@ixa/ui/styles/index.css'. */
+
+/* Archivo stands in for Autodesk's Artifakt faces, which are not free to embed.
+   Remove this line if the app hosts its fonts itself. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap');
+@import './tokens.css';
+@import './base.css';

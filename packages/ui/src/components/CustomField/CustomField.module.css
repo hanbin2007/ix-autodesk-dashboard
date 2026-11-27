@@ -1,0 +1,50 @@
+/* iX custom field: the field wrapper (label, helper and validation text) around any content.
+ * The host is as wide and as high as its content. */
+.customField {
+  width: fit-content;
+  max-width: 100%;
+  height: fit-content;
+}
+
+.content {
+  min-width: 0;
+}
+
+.group {
+  min-width: 0;
+}
+
+/* showTextAsTooltip: the message row stays for screen readers but is shown as a tooltip. */
+.tooltipMode > .content ~ * {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tooltipText {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--si-sys-sizing-spacing-y-20);
+}
+.tooltipText > svg {
+  flex: none;
+  margin: var(--si-sys-sizing-spacing-y-10);
+}
+.tip-invalid {
+  color: var(--si-sys-color-background-danger);
+}
+.tip-warning {
+  color: var(--si-sys-color-background-warning);
+}
+.tip-info {
+  color: var(--si-sys-color-background-information);
+}
+.tip-valid {
+  color: var(--si-sys-color-background-success);
+}

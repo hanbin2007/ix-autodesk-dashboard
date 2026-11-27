@@ -1,0 +1,18 @@
+/* iX 6 ix-css-grid and ix-css-grid-item: named grid areas with 24 px gaps. */
+.cssGrid {
+  --ix-css-grid--row-gap: var(--si-sys-sizing-spacing-y-80);
+  --ix-css-grid--column-gap: var(--si-sys-sizing-spacing-x-80);
+  display: grid;
+  position: relative;
+  row-gap: var(--ix-css-grid--row-gap);
+  column-gap: var(--ix-css-grid--column-gap);
+}
+
+.cssGridItem {
+  display: block;
+  position: relative;
+}
+.cssGridItem > * {
+  height: 100%;
+  width: 100%;
+}

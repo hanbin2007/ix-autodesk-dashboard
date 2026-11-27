@@ -1,0 +1,74 @@
+/* iX 6 ix-chat-attachment: an outline chip (at most 320 px) with the file name, status and remove button. */
+.attachment {
+  --ix-chat-attachment-attachment-chip--max-width: var(--si-sys-sizing-size-170);
+  --ix-chat-attachment-status-content--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-chat-attachment-status-content--margin-left: calc(var(--si-sys-sizing-spacing-x-10) * 1.5);
+
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.chip {
+  display: flex;
+  width: 100%;
+  max-width: var(--ix-chat-attachment-attachment-chip--max-width);
+}
+
+.content,
+.statusContent {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.statusContent {
+  gap: var(--ix-chat-attachment-status-content--gap);
+}
+
+/* iX scales the xxs spinner up to the 20 px icon size. */
+.spinner {
+  flex: 0 0 auto;
+  scale: 1.7;
+  margin-left: var(--ix-chat-attachment-status-content--margin-left);
+}
+
+/* The name truncates and the extension stays, so "Shift report 2026-11.pdf" ends in ".pdf". */
+.fileName {
+  display: inline-flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.fileNameBase {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: end;
+}
+
+.fileNameExtension {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.statusLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previewSupported {
+  cursor: pointer;
+}

@@ -1,0 +1,46 @@
+/* iX range field: two fields side by side with a 20 px arrow between them. */
+.rangeField {
+  --ix-range-field--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-range-field-range-delimiter--block-size: var(--si-sys-sizing-icon-md);
+  --ix-range-field-range-delimiter--inline-size: var(--si-sys-sizing-icon-md);
+  --ix-range-field-range-delimiter--min-block-size: var(--si-sys-sizing-icon-md);
+  --ix-range-field-range-delimiter--min-inline-size: var(--si-sys-sizing-icon-md);
+  --ix-range-field-range-delimiter--margin-top: calc(var(--si-sys-sizing-spacing-y-20) + var(--si-sys-sizing-spacing-y-10));
+  --ix-range-field-has-label--margin-top: calc(var(--si-sys-sizing-size-80) + var(--si-sys-sizing-spacing-y-10));
+  --ix-range-field-fallback-label-margin--margin-top: calc(var(--si-sys-sizing-size-80) * 0.9);
+  --ix-range-field-hide-arrow--gap: var(--si-sys-sizing-spacing-x-40);
+  position: relative;
+  display: inline-flex;
+  gap: var(--ix-range-field--gap);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hideArrow {
+  gap: var(--ix-range-field-hide-arrow--gap);
+}
+
+/* Both fields share the width equally. */
+.part {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* A field without a label next to one with a label: pushed down by the label row's height. */
+.fallbackLabelMargin {
+  margin-top: var(--ix-range-field-fallback-label-margin--margin-top);
+}
+
+.delimiter {
+  flex: 0 0 auto;
+  block-size: var(--ix-range-field-range-delimiter--block-size);
+  inline-size: var(--ix-range-field-range-delimiter--inline-size);
+  min-block-size: var(--ix-range-field-range-delimiter--min-block-size);
+  min-inline-size: var(--ix-range-field-range-delimiter--min-inline-size);
+  margin-top: var(--ix-range-field-range-delimiter--margin-top);
+  color: var(--si-sys-color-text-primary);
+}
+
+.delimiterHasLabel {
+  margin-top: var(--ix-range-field-has-label--margin-top);
+}

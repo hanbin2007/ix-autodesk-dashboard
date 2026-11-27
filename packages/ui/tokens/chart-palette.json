@@ -1,0 +1,94 @@
+{
+  "note": "Chart series colors for @ixa/ui. Six steps from the iX data ramps in tokens.json (si-ref-color-data-*), chosen so that every adjacent pair stays apart for color-blind readers. iX's own categorical order (si-sys-color-data-categorical-*) starts with two cyans that are hard to tell apart and sits outside the readable lightness band in dark, so charts use this order instead. Checked with the dataviz validate_palette.js script (lightness band, chroma floor, CVD and normal-vision separation, 3:1 against background-1) in both themes. A seventh or later series folds into 'Other'.",
+  "series": [
+    {
+      "name": "ixa-chart-1",
+      "ref": "brand-800 / brand-800",
+      "value": {
+        "dark": "#0096b4",
+        "light": "#0096b4"
+      },
+      "ink": {
+        "dark": "#000000",
+        "light": "#000000"
+      }
+    },
+    {
+      "name": "ixa-chart-2",
+      "ref": "purple-500 / purple-700",
+      "value": {
+        "dark": "#805cff",
+        "light": "#7353e5"
+      },
+      "ink": {
+        "dark": "#000000",
+        "light": "#ffffff"
+      }
+    },
+    {
+      "name": "ixa-chart-3",
+      "ref": "green-500 / green-700",
+      "value": {
+        "dark": "#00a327",
+        "light": "#00890e"
+      },
+      "ink": {
+        "dark": "#000000",
+        "light": "#000000"
+      }
+    },
+    {
+      "name": "ixa-chart-4",
+      "ref": "plum-500 / plum-500",
+      "value": {
+        "dark": "#c04774",
+        "light": "#c04774"
+      },
+      "ink": {
+        "dark": "#ffffff",
+        "light": "#ffffff"
+      }
+    },
+    {
+      "name": "ixa-chart-5",
+      "ref": "yellow-700 / yellow-700",
+      "value": {
+        "dark": "#b88700",
+        "light": "#b88700"
+      },
+      "ink": {
+        "dark": "#000000",
+        "light": "#000000"
+      }
+    },
+    {
+      "name": "ixa-chart-6",
+      "ref": "royal-blue-500 / royal-blue-500",
+      "value": {
+        "dark": "#3664c6",
+        "light": "#3664c6"
+      },
+      "ink": {
+        "dark": "#ffffff",
+        "light": "#ffffff"
+      }
+    }
+  ],
+  "muted": {
+    "name": "ixa-chart-muted",
+    "value": {
+      "dark": "#858585",
+      "light": "#808080"
+    },
+    "note": "De-emphasis series: targets, plans, previous period. Same as si-sys-color-border-2."
+  },
+  "grid": {
+    "name": "ixa-chart-grid",
+    "value": {
+      "dark": "#333333",
+      "light": "#e5e5e5"
+    },
+    "note": "Gridlines and axis rules: one step off the surface. Same as si-sys-color-border-4."
+  },
+  "inkNote": "ink: text color inside a filled block of that series (segmented bars), white or black by the fill's lightness, each at least 4.5:1 on its fill in that theme."
+}

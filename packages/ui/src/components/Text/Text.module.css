@@ -1,0 +1,86 @@
+.text {
+  margin: 0;
+}
+
+.truncate {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inherit {
+  color: inherit;
+}
+.primary {
+  color: var(--si-sys-color-text-primary);
+}
+.secondary {
+  color: var(--si-sys-color-text-secondary);
+}
+.disabled {
+  color: var(--si-sys-color-text-disabled);
+}
+.accent {
+  color: var(--si-sys-color-text-accent);
+}
+.success {
+  color: var(--si-sys-color-text-success);
+}
+.information {
+  color: var(--si-sys-color-text-information);
+}
+.caution {
+  color: var(--si-sys-color-text-caution);
+}
+.warning {
+  color: var(--si-sys-color-text-warning);
+}
+.danger {
+  color: var(--si-sys-color-text-danger);
+}
+.critical {
+  color: var(--si-sys-color-text-critical);
+}
+.inverse {
+  color: var(--si-sys-color-text-inverse);
+}
+.on-accent {
+  color: var(--si-sys-color-text-on-accent);
+}
+.on-caution {
+  color: var(--si-sys-color-text-on-caution);
+}
+.on-critical {
+  color: var(--si-sys-color-text-on-critical);
+}
+.on-danger {
+  color: var(--si-sys-color-text-on-danger);
+}
+.on-information {
+  color: var(--si-sys-color-text-on-information);
+}
+.on-neutral {
+  color: var(--si-sys-color-text-on-neutral);
+}
+.on-success {
+  color: var(--si-sys-color-text-on-success);
+}
+.on-warning {
+  color: var(--si-sys-color-text-on-warning);
+}
+
+/* iX typography-weight-bold and typography-decoration-*: they win over the type style's shorthand. */
+.text.bold {
+  font-weight: var(--si-ref-typography-font-weight-bold);
+}
+.text.decoration-none {
+  text-decoration: none;
+}
+.text.decoration-underline {
+  text-decoration: underline;
+}
+.text.decoration-line-through {
+  text-decoration: line-through;
+}

@@ -1,0 +1,276 @@
+/* iX 6 ix-chip (32px, filled or outline) and ix-filter-chip (24px, accent frame). */
+.chip {
+  --ix-chip--padding-inline: var(--si-sys-sizing-spacing-x-50);
+  --ix-chip-main--padding-block: var(--si-sys-sizing-spacing-y-40);
+  --ix-chip-main--padding-right--outline: var(--si-sys-sizing-spacing-x-30);
+  --ix-chip-with-icon--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-chip-close--size: max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20));
+  --ix-chip-close--inset: var(--si-sys-sizing-spacing-x-20);
+  --ix-chip--height: max(var(--si-sys-sizing-size-80), var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30));
+  --ix-chip--border-radius: var(--si-sys-sizing-border-radius-full);
+  --ix-chip--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-chip-close-button--background--active: var(--si-sys-color-background-selected);
+  --ix-chip-close-button--background--hover: var(--si-sys-color-background-hover);
+  --ix-chip--background--outline: var(--si-sys-color-background-accent-secondary);
+  --ix-chip--background--outline--active: var(--si-sys-color-background-selected);
+  --ix-chip--background--outline--hover: var(--si-sys-color-background-hover);
+  --ix-chip--color--outline: var(--si-sys-color-text-primary);
+  /* Defaults, so values from an ancestor never leak in; the looks below set them. */
+  --_frame: transparent;
+  --_wrap-bg: transparent;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  height: var(--ix-chip--height);
+  max-width: 100%;
+  /* The frame is always there (transparent when filled) so both looks have the same size. */
+  border: var(--ix-chip--border-width) solid var(--_frame);
+  border-radius: var(--ix-chip--border-radius);
+  background-color: var(--_wrap-bg);
+  color: var(--_color);
+  font: var(--si-sys-typography-body);
+  vertical-align: top;
+}
+
+.main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: var(--ix-chip-main--padding-block) calc(var(--ix-chip--padding-inline) - var(--ix-chip--border-width));
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  /* No transition: iX chips change their hover and active surface at once. */
+}
+
+button.main {
+  cursor: pointer;
+}
+button.main:hover {
+  background-color: var(--_hover);
+}
+button.main:active {
+  background-color: var(--_active);
+}
+
+.closable .main {
+  padding-right: calc(
+    var(--ix-chip-close--inset) + var(--ix-chip-close--size) + var(--ix-chip-main--padding-right--outline) -
+      var(--ix-chip--border-width)
+  );
+}
+
+.icon {
+  flex: none;
+  margin-right: var(--ix-chip-with-icon--margin-right);
+}
+
+.text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  position: absolute;
+  top: 50%;
+  right: var(--ix-chip-close--inset);
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-chip-close--size);
+  height: var(--ix-chip-close--size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: inherit;
+  transform: translateY(-50%);
+}
+.close:hover {
+  background-color: var(--_close-hover);
+}
+.close:active {
+  background-color: var(--_close-active);
+}
+
+/* Filled: the variant color with its on-color text. */
+.filled {
+  --_wrap-bg: var(--_fill);
+  --_color: var(--_on);
+  --_hover: var(--_fill-hover);
+  --_active: var(--_fill-active);
+  --_close-hover: var(--_fill-hover);
+  --_close-active: var(--_fill-active);
+}
+
+/* Outline: primary text on a transparent chip, the frame and icon carry the variant color. */
+.outline {
+  --_wrap-bg: var(--ix-chip--background--outline);
+  --_frame: var(--_line);
+  --_color: var(--ix-chip--color--outline);
+  --_hover: var(--ix-chip--background--outline--hover);
+  --_active: var(--ix-chip--background--outline--active);
+  --_close-hover: var(--ix-chip-close-button--background--hover);
+  --_close-active: var(--ix-chip-close-button--background--active);
+}
+.outline .icon {
+  color: var(--_icon);
+}
+.outline .close {
+  color: var(--si-sys-color-text-primary);
+}
+
+.accent {
+  --_fill: var(--si-sys-color-background-accent);
+  --_fill-hover: var(--si-sys-color-background-accent-hover);
+  --_fill-active: var(--si-sys-color-background-accent-active);
+  --_on: var(--si-sys-color-text-on-accent);
+  --_line: var(--si-sys-color-border-accent);
+  --_icon: var(--si-sys-color-text-accent);
+}
+.accent.outline {
+  --_hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_active: var(--si-sys-color-background-accent-secondary-active);
+  --_close-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_close-active: var(--si-sys-color-background-accent-secondary-active);
+}
+.accent.outline.interactive:not(.disabled):hover {
+  --_frame: var(--si-sys-color-border-accent-hover);
+  --_icon: var(--si-sys-color-border-accent-hover);
+}
+.accent.outline.interactive:not(.disabled):active {
+  --_frame: var(--si-sys-color-border-accent-active);
+  --_icon: var(--si-sys-color-border-accent-active);
+}
+.danger {
+  --_fill: var(--si-sys-color-background-danger);
+  --_fill-hover: var(--si-sys-color-background-danger-hover);
+  --_fill-active: var(--si-sys-color-background-danger-active);
+  --_on: var(--si-sys-color-text-on-danger);
+  --_line: var(--si-sys-color-background-danger);
+  --_icon: var(--si-sys-color-background-danger);
+}
+.critical {
+  --_fill: var(--si-sys-color-background-critical);
+  --_fill-hover: var(--si-sys-color-background-critical-hover);
+  --_fill-active: var(--si-sys-color-background-critical-active);
+  --_on: var(--si-sys-color-text-on-critical);
+  --_line: var(--si-sys-color-background-critical);
+  --_icon: var(--si-sys-color-background-critical);
+}
+.caution {
+  --_fill: var(--si-sys-color-background-caution);
+  --_fill-hover: var(--si-sys-color-background-caution-hover);
+  --_fill-active: var(--si-sys-color-background-caution-active);
+  --_on: var(--si-sys-color-text-on-caution);
+  --_line: var(--si-sys-color-background-caution);
+  --_icon: var(--si-sys-color-text-caution);
+}
+.warning {
+  --_fill: var(--si-sys-color-background-warning);
+  --_fill-hover: var(--si-sys-color-background-warning-hover);
+  --_fill-active: var(--si-sys-color-background-warning-active);
+  --_on: var(--si-sys-color-text-on-warning);
+  --_line: var(--si-sys-color-background-warning);
+  --_icon: var(--si-sys-color-text-warning);
+}
+.information {
+  --_fill: var(--si-sys-color-background-information);
+  --_fill-hover: var(--si-sys-color-background-information-hover);
+  --_fill-active: var(--si-sys-color-background-information-active);
+  --_on: var(--si-sys-color-text-on-information);
+  --_line: var(--si-sys-color-background-information);
+  --_icon: var(--si-sys-color-background-information);
+}
+.neutral {
+  --_fill: var(--si-sys-color-background-neutral);
+  --_fill-hover: var(--si-sys-color-background-neutral-hover);
+  --_fill-active: var(--si-sys-color-background-neutral-active);
+  --_on: var(--si-sys-color-text-on-neutral);
+  --_line: var(--si-sys-color-background-neutral);
+  --_icon: var(--si-sys-color-background-neutral);
+}
+.success {
+  --_fill: var(--si-sys-color-background-success);
+  --_fill-hover: var(--si-sys-color-background-success-hover);
+  --_fill-active: var(--si-sys-color-background-success-active);
+  --_on: var(--si-sys-color-text-on-success);
+  --_line: var(--si-sys-color-background-success);
+  --_icon: var(--si-sys-color-background-success);
+}
+
+/* ix-filter-chip: 24px, 8px start padding, accent frame and text while the filter applies. */
+.filterChip {
+  --ix-filter-chip--height: max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-size-70) + 1lh - 16px);
+  --ix-filter-chip--border-radius: var(--si-sys-sizing-spacing-x-90);
+  --ix-filter-chip--padding-inline: var(--si-sys-sizing-spacing-x-40);
+  --ix-chip-close--size: calc(var(--ix-filter-chip--height) - 2 * var(--ix-chip--border-width));
+  --_frame: var(--si-sys-color-border-3);
+  --_color: var(--si-sys-color-text-primary);
+  --_hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_active: var(--si-sys-color-background-accent-secondary-active);
+  --_close-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_close-active: var(--si-sys-color-background-accent-secondary-active);
+  height: var(--ix-filter-chip--height);
+  border-radius: var(--ix-filter-chip--border-radius);
+}
+.filterChip .main {
+  padding: 0 calc(var(--ix-filter-chip--padding-inline) - var(--ix-chip--border-width));
+  line-height: max(var(--si-sys-sizing-size-70), 1lh);
+}
+.filterChip .icon {
+  margin-right: var(--si-sys-sizing-spacing-x-20);
+}
+.filterChip.closable .main {
+  padding-right: 0;
+}
+.filterChip .close {
+  position: static;
+  align-self: center;
+  margin: 0 calc(var(--si-sys-sizing-spacing-x-10) - var(--ix-chip--border-width)) 0 0;
+  transform: none;
+}
+.filterActive {
+  --_frame: var(--si-sys-color-border-accent);
+  --_color: var(--si-sys-color-border-accent);
+}
+.filterChip.interactive:not(.disabled):hover {
+  --_frame: var(--si-sys-color-border-accent-hover);
+  --_color: var(--si-sys-color-border-accent-hover);
+}
+.filterChip.interactive:not(.disabled):active {
+  --_frame: var(--si-sys-color-border-accent-active);
+  --_color: var(--si-sys-color-border-accent-active);
+}
+
+/* Disabled (iX "inactive"): no interaction, and it reads as disabled. */
+.disabled {
+  --_wrap-bg: transparent;
+  --_frame: var(--si-sys-color-border-disabled);
+  --_color: var(--si-sys-color-text-disabled);
+  --_icon: var(--si-sys-color-text-disabled);
+}
+.disabled .main,
+.disabled .close {
+  pointer-events: none;
+}
+.disabled button {
+  cursor: default;
+}
+.disabled.outline .close {
+  color: var(--si-sys-color-text-disabled);
+}

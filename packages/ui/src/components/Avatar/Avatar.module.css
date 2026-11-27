@@ -1,0 +1,83 @@
+/* iX 6 ix-avatar: a neutral circle with body-lg initials (32px); other sizes use the avatar tokens. */
+.avatar {
+  --ix-avatar--background: var(--si-sys-color-background-neutral);
+  --ix-avatar--color: var(--si-sys-color-text-on-neutral);
+  --ix-avatar--border-radius: var(--si-sys-sizing-border-radius-full);
+  --ix-avatar-initials--margin-top: calc(var(--si-sys-sizing-spacing-y-10) / 2);
+  --_size: var(--si-sys-sizing-avatar-sm);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  min-width: var(--_size);
+  min-height: var(--_size);
+  overflow: hidden;
+  border-radius: var(--ix-avatar--border-radius);
+  background-color: var(--ix-avatar--background);
+  color: var(--ix-avatar--color);
+  font: var(--si-sys-typography-body-lg);
+  user-select: none;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ix-avatar--border-radius);
+  object-fit: cover;
+}
+
+.initials {
+  margin-top: var(--ix-avatar-initials--margin-top);
+  white-space: nowrap;
+}
+
+.empty {
+  background-color: transparent;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+}
+.placeholderBackground {
+  fill: var(--ix-avatar--background);
+}
+.placeholderPerson {
+  fill: var(--ix-avatar--color);
+}
+
+.s3xs {
+  --_size: var(--si-sys-sizing-avatar-3xs);
+  font: var(--si-sys-typography-body-sm-sbold);
+  font-size: 0.5rem;
+}
+.s2xs {
+  --_size: var(--si-sys-sizing-avatar-2xs);
+  font: var(--si-sys-typography-body-sm);
+  font-size: 0.625rem;
+}
+.sxs {
+  --_size: var(--si-sys-sizing-avatar-xs);
+  font: var(--si-sys-typography-body-sm);
+}
+.ssm {
+  --_size: var(--si-sys-sizing-avatar-sm);
+}
+.smd {
+  --_size: var(--si-sys-sizing-avatar-md);
+  font: var(--si-sys-typography-body-lg);
+  font-size: 1.125rem;
+}
+.slg {
+  --_size: var(--si-sys-sizing-avatar-lg);
+  font: var(--si-sys-typography-h3);
+  font-weight: var(--si-ref-typography-font-weight-roman);
+}
+.sxl {
+  --_size: var(--si-sys-sizing-avatar-xl);
+  font: var(--si-sys-typography-h1);
+  font-weight: var(--si-ref-typography-font-weight-roman);
+}

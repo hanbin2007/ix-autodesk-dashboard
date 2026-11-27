@@ -1,0 +1,19 @@
+/* iX 6 ix-layout-auto: children in equal columns (by viewport width), 24 px apart, 12 px side margins. */
+.layoutAuto {
+  --ix-layout-auto--margin: 0 var(--si-sys-sizing-spacing-x-50);
+  --ix-layout-auto--gap: var(--si-sys-sizing-spacing-x-80);
+  --ix-layout-grid--gap: var(--ix-layout-auto--gap);
+
+  display: flex;
+  position: relative;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--ix-layout-grid--gap);
+  margin: var(--ix-layout-auto--margin);
+}
+
+/* Widths are set per child from its data-colspan (see LayoutAuto.tsx). */
+.layoutAuto > * {
+  flex-grow: 0;
+  flex-shrink: 0;
+}

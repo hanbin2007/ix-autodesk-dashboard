@@ -1,0 +1,59 @@
+.icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* The fixed iX icon sizes (ix-icon size 12/16/20/24/32/48). */
+.xs {
+  width: var(--si-sys-sizing-rem-size-40);
+  height: var(--si-sys-sizing-rem-size-40);
+}
+.sm {
+  width: var(--si-sys-sizing-icon-sm);
+  height: var(--si-sys-sizing-icon-sm);
+}
+.md {
+  width: var(--si-sys-sizing-icon-md);
+  height: var(--si-sys-sizing-icon-md);
+}
+.lg {
+  width: var(--si-sys-sizing-icon-lg);
+  height: var(--si-sys-sizing-icon-lg);
+}
+.xl {
+  width: var(--si-sys-sizing-icon-xl);
+  height: var(--si-sys-sizing-icon-xl);
+}
+.xxl {
+  width: var(--si-sys-sizing-icon-xxl);
+  height: var(--si-sys-sizing-icon-xxl);
+}
+
+.primary {
+  color: var(--si-sys-color-text-primary);
+}
+.secondary {
+  color: var(--si-sys-color-text-secondary);
+}
+.disabled {
+  color: var(--si-sys-color-text-disabled);
+}
+.success {
+  color: var(--si-sys-color-text-success);
+}
+.information {
+  color: var(--si-sys-color-text-information);
+}
+.caution {
+  color: var(--si-sys-color-text-caution);
+}
+.warning {
+  color: var(--si-sys-color-text-warning);
+}
+.danger {
+  color: var(--si-sys-color-text-danger);
+}
+.critical {
+  color: var(--si-sys-color-text-critical);
+}

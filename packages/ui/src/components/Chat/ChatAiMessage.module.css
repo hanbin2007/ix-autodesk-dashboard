@@ -1,0 +1,104 @@
+/* iX 6 ix-chat-ai-message: full-width text without a bubble, then a row of actions and sources. */
+.aiMessage {
+  --ix-chat-ai-message--color: var(--si-sys-color-text-primary);
+  --ix-chat-ai-message-meta--min-height: var(--si-sys-sizing-size-80);
+  --ix-chat-ai-message-actions--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-chat-ai-message--gap: var(--si-sys-sizing-spacing-y-60);
+  --ix-chat-ai-message-message--gap: var(--si-sys-sizing-spacing-y-60);
+  --ix-chat-ai-message-message--font: var(--si-sys-typography-body-paragraph);
+  --ix-chat-ai-message-message--font-weight: var(--si-ref-typography-font-weight-bold);
+  --ix-chat-ai-message-meta--gap: var(--si-sys-sizing-spacing-x-60);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: var(--ix-chat-ai-message--gap);
+  box-sizing: border-box;
+  color: var(--ix-chat-ai-message--color);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: var(--ix-chat-ai-message-message--gap);
+  font: var(--ix-chat-ai-message-message--font);
+  overflow-wrap: anywhere;
+}
+.message > * {
+  margin: 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.message > :is(h1, h2, h3, h4, h5, h6) {
+  font: var(--ix-chat-ai-message-message--font);
+  font-weight: var(--ix-chat-ai-message-message--font-weight);
+}
+
+/* Plain-text content: paragraphs from line breaks. */
+.text {
+  white-space: pre-line;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-chat-ai-message-meta--gap);
+  width: 100%;
+  min-height: var(--ix-chat-ai-message-meta--min-height);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-chat-ai-message-actions--gap);
+}
+
+.sources {
+  display: flex;
+  align-items: center;
+}
+
+.actions > *,
+.sources > * {
+  flex: 0 0 auto;
+}
+
+/* Additions: the waiting and streaming states. */
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-40);
+  min-height: 1lh;
+  color: var(--si-sys-color-text-secondary);
+}
+
+.streaming > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: var(--si-sys-sizing-spacing-x-10);
+  vertical-align: text-bottom;
+  background-color: currentColor;
+  animation: caret 1s steps(2, jump-none) infinite;
+}
+
+@keyframes caret {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming > :last-child::after {
+    animation: none;
+  }
+}

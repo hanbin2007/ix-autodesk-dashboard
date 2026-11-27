@@ -1,0 +1,98 @@
+/* iX ix-dropdown as used by ix-menu-category (collapsed menu) and ix-menu-avatar. */
+.flyout {
+  --ix-dropdown--background: var(--si-sys-color-background-3);
+  --ix-dropdown--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-dropdown--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-dropdown--padding: var(--si-sys-sizing-spacing-y-20) 0;
+  --ix-menu-category-category-dropdown-header--min-width: var(--si-sys-sizing-size-160);
+  --ix-menu-category-category-dropdown--viewport-offset: max(
+    var(--si-sys-sizing-size-100),
+    var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-50)
+  );
+  --ixa-surface: var(--si-sys-color-background-3);
+
+  position: fixed;
+  z-index: var(--theme-z-index-dropdown);
+  display: flex;
+  flex-direction: column;
+  min-width: var(--ix-menu-category-category-dropdown-header--min-width);
+  max-width: calc(100vw - 2 * var(--si-sys-sizing-spacing-x-40));
+  max-height: calc(100vh - 2 * var(--si-sys-sizing-spacing-y-40));
+  padding: var(--ix-dropdown--padding);
+  border-radius: var(--ix-dropdown--border-radius);
+  background-color: var(--ix-dropdown--background);
+  box-shadow: var(--ix-dropdown--box-shadow);
+  color: var(--si-sys-color-text-primary);
+}
+
+/* Category dropdowns stop at half the screen and scroll (iX category-dropdown max-height). */
+.category {
+  max-height: max(
+    calc(50vh - var(--ix-menu-category-category-dropdown--viewport-offset)),
+    calc(3 * var(--si-sys-sizing-size-90) + var(--si-sys-sizing-size-90))
+  );
+}
+
+/* iX category-dropdown-header: a dropdown item row with the bold label, not interactive. */
+.heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: var(--si-sys-sizing-size-90);
+  padding: 0 var(--si-sys-sizing-spacing-x-80) 0 calc(var(--si-sys-sizing-spacing-x-60) + var(--si-sys-sizing-spacing-x-10));
+  font: var(--si-sys-typography-body-sbold);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* iX ix-divider */
+.divider {
+  flex-shrink: 0;
+  margin: var(--si-sys-sizing-spacing-y-20) 0;
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+}
+
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* iX ix-dropdown-item (no check mark column): avatar dropdown entries. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-40);
+  width: 100%;
+  height: var(--si-sys-sizing-size-90);
+  padding: 0 var(--si-sys-sizing-spacing-x-80) 0 var(--si-sys-sizing-spacing-x-60);
+  border: 0;
+  background: transparent;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.item:hover {
+  background-color: var(--si-sys-color-background-hover);
+  color: var(--si-sys-color-text-primary);
+}
+.item:active {
+  background-color: var(--si-sys-color-background-active);
+}
+.item:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--si-sys-color-effects-focus);
+  outline-offset: calc(-1 * var(--si-sys-sizing-focus-ring-width));
+}
+
+.itemIcon {
+  flex: none;
+  color: var(--si-sys-color-text-primary);
+}
+
+.itemText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

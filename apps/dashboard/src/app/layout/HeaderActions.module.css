@@ -1,0 +1,40 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+}
+
+.badgeHost {
+  position: relative;
+  display: inline-flex;
+}
+
+.counter {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--si-sys-color-background-1);
+}
+
+.avatarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--si-sys-sizing-size-80);
+  height: var(--si-sys-sizing-size-80);
+  margin-left: var(--si-sys-sizing-spacing-x-20);
+  padding: 0;
+  border: 0;
+  border-radius: var(--si-sys-sizing-border-radius-full);
+  background: transparent;
+}
+.avatarButton:hover {
+  background: var(--si-sys-color-background-hover);
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

@@ -1,0 +1,63 @@
+/* iX 6 ix-chat: a scrolling column of messages (720 px wide) with the prompt below it. */
+.chat {
+  --ix-chat--min-width: var(--si-sys-sizing-size-170);
+  --ix-chat--max-width: calc(var(--si-sys-sizing-size-200) + var(--si-sys-sizing-spacing-x-90));
+  --ix-chat-messages--max-width: var(--si-sys-sizing-size-200);
+  --ix-chat-messages--gap: var(--si-sys-sizing-spacing-y-90);
+  --ix-chat-messages--padding: var(--si-sys-sizing-spacing-y-90) var(--si-sys-sizing-spacing-x-90);
+  --ix-chat-prompt--max-width: var(--si-sys-sizing-size-200);
+  --ix-chat-prompt--padding: var(--si-sys-sizing-spacing-y-90) var(--si-sys-sizing-spacing-x-90);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: var(--ix-chat--min-width);
+  max-width: var(--ix-chat--max-width);
+  box-sizing: border-box;
+}
+
+.messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ix-chat-messages--gap);
+  min-height: 0;
+  width: 100%;
+  padding: var(--ix-chat-messages--padding);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.messages:focus-visible {
+  /* Inside the scroll area, so the ring is not clipped by the parent. */
+  outline-offset: calc(-1 * var(--si-sys-sizing-focus-ring-width));
+}
+.messages > * {
+  width: 100%;
+  max-width: var(--ix-chat-messages--max-width);
+  flex: 0 0 auto;
+}
+
+/* Addition: what the message area shows before the first message, centered in the free space. */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-block: auto;
+}
+
+.prompt {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  width: 100%;
+  padding: var(--ix-chat-prompt--padding);
+  box-sizing: border-box;
+}
+.prompt > * {
+  width: 100%;
+  max-width: var(--ix-chat-prompt--max-width);
+}

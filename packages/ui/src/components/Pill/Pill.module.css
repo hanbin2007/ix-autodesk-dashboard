@@ -1,0 +1,22 @@
+/* iX pill on top of the Badge label look. Doubled classes win over the Badge rules whatever the
+ * stylesheet order. */
+.pill.pill {
+  vertical-align: top;
+}
+
+/* iX align-left: content at the start when the pill is given a width. */
+.alignLeft.alignLeft {
+  justify-content: flex-start;
+}
+
+/* An icon without text: no gap after the icon. */
+.iconOnly.iconOnly {
+  gap: 0;
+}
+
+/* Hover target for the tooltip. */
+.anchor {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+}

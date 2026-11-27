@@ -1,0 +1,141 @@
+/* Shared parts of the date and time components: iX ix-date-time-card, the iX confirmation
+ * footer and the iX ix-dropdown surface the pickers open in. */
+
+/* ix-date-time-card */
+.card {
+  --ix-date-time-card--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-date-time-card-separator--background: var(--si-sys-color-border-4);
+  --ix-date-time-card--background: var(--si-sys-color-background-3);
+  --ix-date-time-card-header--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-60);
+  --ix-date-time-card-content--padding: 0 var(--si-sys-sizing-spacing-x-60) var(--si-sys-sizing-spacing-y-60);
+  --ix-date-time-card-time-picker--padding: 0 var(--si-sys-sizing-spacing-x-60);
+  --ix-date-time-card-footer--padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60);
+  --ix-date-time-card-standalone-appearance--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-date-time-card-rounded--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-date-time-card-left--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-date-time-card-right--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-date-time-card-separator--height: var(--si-sys-sizing-border-width-default);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: none;
+  border-radius: unset;
+  background-color: var(--ix-date-time-card--background);
+  box-shadow: none;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+}
+.card *,
+.card *::before,
+.card *::after {
+  box-sizing: border-box;
+}
+.standalone {
+  border-radius: var(--ix-date-time-card-standalone-appearance--border-radius);
+  box-shadow: var(--ix-date-time-card--box-shadow);
+}
+.rounded {
+  border-radius: var(--ix-date-time-card-rounded--border-radius);
+}
+.left {
+  height: 100%;
+  border-radius: var(--ix-date-time-card-left--border-radius) 0 0 var(--ix-date-time-card-left--border-radius);
+}
+.right {
+  height: 100%;
+  border-radius: 0 var(--ix-date-time-card-right--border-radius) var(--ix-date-time-card-right--border-radius) 0;
+}
+.straight {
+  border-radius: 0;
+}
+.headerContainer,
+.footerContainer {
+  width: 100%;
+}
+.cardHeader {
+  flex: 0 1 auto;
+  padding: var(--ix-date-time-card-header--padding);
+}
+.separator {
+  flex: 0 1 auto;
+  width: 100%;
+  height: var(--ix-date-time-card-separator--height);
+  background-color: var(--ix-date-time-card-separator--background);
+}
+.content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--ix-date-time-card-content--padding);
+}
+.contentTimePicker {
+  padding: var(--ix-date-time-card-time-picker--padding);
+}
+.contentNoPadding {
+  padding: 0;
+}
+.cardFooter {
+  padding: var(--ix-date-time-card-footer--padding);
+}
+
+/* iX confirmation footer: Done, or Cancel and Confirm. */
+.confirmationFooter {
+  --ix-confirmation-footer--gap: var(--si-sys-sizing-spacing-x-40);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ix-confirmation-footer--gap);
+}
+.layout-center {
+  flex-direction: column;
+  align-items: center;
+}
+.layout-full-width {
+  width: 100%;
+}
+.layout-full-width > * {
+  flex: 1 1 0;
+}
+@media (max-width: 576px) {
+  .layout-responsive {
+    width: 100%;
+  }
+  .layout-responsive > * {
+    flex: 1 1 0;
+  }
+}
+
+/* The picker surface: iX ix-dropdown. */
+.popup {
+  --ix-dropdown--background: var(--si-sys-color-background-3);
+  --ix-dropdown--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-dropdown--color: var(--si-sys-color-text-primary);
+  --ix-dropdown--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-dropdown--z-index: var(--theme-z-index-dropdown);
+  --ix-dropdown--padding: var(--si-sys-sizing-spacing-y-20) 0;
+
+  z-index: var(--ix-dropdown--z-index);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: var(--ixa-floating-available-width, calc(100vw - 16px));
+  padding: var(--ix-dropdown--padding);
+  border-radius: var(--ix-dropdown--border-radius);
+  background-color: var(--ix-dropdown--background);
+  color: var(--ix-dropdown--color);
+  box-shadow: var(--ix-dropdown--box-shadow);
+  font: var(--si-sys-typography-body);
+}
+.popup:focus {
+  outline: none;
+}
+/* Pickers in a dropdown scroll inside it when the viewport is short. */
+.popupScroll {
+  max-height: var(--ixa-floating-available-height, 100vh);
+  overflow: auto;
+}
+.popupFlush {
+  padding: 0;
+}

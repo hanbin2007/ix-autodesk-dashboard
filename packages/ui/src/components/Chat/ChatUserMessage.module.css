@@ -1,0 +1,102 @@
+/* iX 6 ix-chat-user-message: a right-aligned bubble, attachments above it, actions below it on hover. */
+.userMessage {
+  --ix-chat-user-message--background: var(--si-sys-color-background-4);
+  --ix-chat-user-message--color: var(--si-sys-color-text-primary);
+  --ix-chat-user-message--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-chat-user-message-message--min-width: max(var(--si-sys-sizing-size-160) + var(--si-sys-sizing-spacing-x-30), 45%);
+  --ix-chat-user-message-attachments--flex: 0 1 calc(var(--si-sys-sizing-size-130) + var(--si-sys-sizing-spacing-x-30));
+  --ix-chat-user-message-actions--min-height: var(--si-sys-sizing-size-80);
+  --ix-chat-user-message-message--max-width: 80%;
+  --ix-chat-user-message-message--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-60);
+  --ix-chat-user-message-message--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-chat-user-message-attachments--gap: var(--si-sys-sizing-spacing-y-40);
+  --ix-chat-user-message-attachments--max-width: 75%;
+  --ix-chat-user-message-attachments--margin-bottom: var(--si-sys-sizing-spacing-y-40);
+  --ix-chat-user-message-attachments--padding-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-chat-user-message-actions--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-chat-user-message-actions--margin-top: var(--si-sys-sizing-spacing-y-40);
+  --ix-chat-user-message--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-chat-user-message-message--outline-offset: var(--si-sys-sizing-focus-ring-offset);
+  --ix-chat-user-message-action--transition-duration: 0.2s;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.message {
+  width: fit-content;
+  min-width: var(--ix-chat-user-message-message--min-width);
+  max-width: var(--ix-chat-user-message-message--max-width);
+  box-sizing: border-box;
+  padding: var(--ix-chat-user-message-message--padding);
+  border-radius: var(--ix-chat-user-message-message--border-radius);
+  background-color: var(--ix-chat-user-message--background);
+  color: var(--ix-chat-user-message--color);
+}
+
+/* ix-typography format="body" text-color="primary" */
+.messageText {
+  display: block;
+  margin: 0;
+  font: var(--si-sys-typography-body);
+  color: var(--si-sys-color-text-primary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.attachments {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ix-chat-user-message-attachments--gap) 0;
+  width: 100%;
+  max-width: var(--ix-chat-user-message-attachments--max-width);
+  margin-bottom: var(--ix-chat-user-message-attachments--margin-bottom);
+  overflow: hidden;
+}
+.attachments > * {
+  flex: var(--ix-chat-user-message-attachments--flex);
+  padding-left: var(--ix-chat-user-message-attachments--padding-left);
+  box-sizing: border-box;
+}
+
+/* Always there (iX keeps the 32 px row even without actions); visible on hover and focus. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ix-chat-user-message-actions--gap);
+  min-height: var(--ix-chat-user-message-actions--min-height);
+  margin-top: var(--ix-chat-user-message-actions--margin-top);
+  opacity: 0;
+  /* iX .actions: fade in on hover and focus, 0.2s ease-in-out. */
+  transition: opacity var(--ix-chat-user-message-action--transition-duration) ease-in-out;
+}
+/* iX keeps its fixed 0.2s under reduced motion; this framework turns it off (deliberate). */
+@media (prefers-reduced-motion: reduce) {
+  .actions {
+    transition: none;
+  }
+}
+.actions > * {
+  flex: 0 0 auto;
+}
+
+.userMessage:focus-visible {
+  outline: none;
+}
+.userMessage:focus-visible .message {
+  outline: var(--ix-chat-user-message--outline-width--focus) solid var(--ix-chat-user-message--outline-color--focus);
+  outline-offset: var(--ix-chat-user-message-message--outline-offset);
+}
+
+/* On touch screens a tap focuses the message, which shows the actions too. */
+.hasActions:focus .actions,
+.hasActions:hover .actions,
+.hasActions:focus-within .actions {
+  opacity: 1;
+}

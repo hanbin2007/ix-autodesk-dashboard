@@ -1,0 +1,72 @@
+/* Icon button: iX ix-icon-button. Colors and states come from the Button styles (same iX
+ * tokens); this file adds the square sizes, the oval shape and the dropdown indicator. */
+.iconButton {
+  --ix-icon-button--size--12: max(
+    var(--si-sys-sizing-size-50),
+    var(--si-sys-sizing-rem-size-40) + 2 * var(--si-sys-sizing-spacing-x-10)
+  );
+  --ix-icon-button--size--16: max(
+    var(--si-sys-sizing-size-70),
+    var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20)
+  );
+  --ix-icon-button--size--32: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)
+  );
+  --ix-icon-button--size--32-icon-24: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-20)
+  );
+  --ix-icon-button-btn-oval--border-radius: var(--si-sys-sizing-border-radius-full);
+  --ix-icon-button-dropdown-indicator--size: var(--si-sys-sizing-border-width-emphasis);
+  --ix-icon-button-dropdown-indicator--inset: calc(
+    var(--si-sys-sizing-spacing-x-10) * 1.5 - var(--ix-button--border-width)
+  );
+  --_size: var(--ix-icon-button--size--32);
+}
+
+/* Doubled class: wins over the Button base rule whatever the stylesheet order. */
+.iconButton.iconButton {
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  min-width: var(--_size);
+  min-height: var(--_size);
+  padding: 0;
+}
+
+.size12 {
+  --_size: var(--ix-icon-button--size--12);
+}
+.size16 {
+  --_size: var(--ix-icon-button--size--16);
+}
+.size20 {
+  --_size: var(--ix-icon-button--size--32);
+}
+.size24 {
+  --_size: var(--ix-icon-button--size--32-icon-24);
+}
+
+.iconButton.oval {
+  border-radius: var(--ix-icon-button-btn-oval--border-radius);
+}
+
+.icon {
+  margin: 0;
+  color: var(--ix-icon-button--color, currentColor);
+  pointer-events: none;
+}
+
+.spinner {
+  margin: 0;
+}
+
+.dropdownIndicator {
+  position: absolute;
+  inset-inline-end: var(--ix-icon-button-dropdown-indicator--inset);
+  inset-block-end: var(--ix-icon-button-dropdown-indicator--inset);
+  border-inline-start: var(--ix-icon-button-dropdown-indicator--size) solid transparent;
+  border-block-end: var(--ix-icon-button-dropdown-indicator--size) solid currentColor;
+  pointer-events: none;
+}

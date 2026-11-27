@@ -1,0 +1,158 @@
+/* iX expanding search: a 32 px icon button (24 px icon) that grows into a 160 px search field
+ * (full width with fullWidth). Open, the icon shrinks to 16 px and sits inside the field's start. */
+.expandingSearch {
+  /* iX input */
+  --ix-input--background: var(--si-sys-color-background-1);
+  --ix-input--background--hover: var(--si-sys-color-background-4);
+  --ix-input--border-color: var(--si-sys-color-border-2);
+  --ix-input--border-color--focus: var(--si-sys-color-border-1);
+  --ix-input--border-color--hover: var(--si-sys-color-border-1);
+  --ix-input--color: var(--si-sys-color-text-primary);
+  --ix-input--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-input-hint--color: var(--si-sys-color-text-secondary);
+  --ix-input--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-input--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-input--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-input--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-input--min-height: var(--si-sys-sizing-size-80);
+  --ix-input--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-40);
+  /* iX expanding search */
+  --ix-expanding-search-button-search--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-expanding-search-input-container--transition-duration: var(--theme-medium-time);
+  --ix-expanding-search-button--transition-duration: var(--theme-default-time);
+  --ix-expanding-search--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-expanding-search-container--width: var(--si-sys-sizing-size-150);
+  --ix-expanding-search--height: max(
+    var(--ix-input--min-height),
+    max(var(--si-sys-sizing-size-80), var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-20))
+  );
+  --ix-expanding-search--width--collapsed: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-20)
+  );
+  --ix-expanding-search-button-search--max-size: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-20)
+  );
+  --ix-expanding-search-button-search--margin-left--expanded: var(--si-sys-sizing-spacing-x-20);
+  --ix-expanding-search-button-clear--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-expanding-search-input--padding-left: max(
+    var(--si-sys-sizing-spacing-x-90),
+    max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20)) + 2 *
+      var(--si-sys-sizing-spacing-x-20)
+  );
+  --ix-expanding-search-input--padding-right: max(
+    var(--si-sys-sizing-spacing-x-100),
+    max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20)) + 2 *
+      var(--si-sys-sizing-spacing-x-20)
+  );
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--ix-expanding-search--width--collapsed);
+  height: var(--ix-expanding-search--height);
+  transition: width var(--ix-expanding-search-input-container--transition-duration) ease-in-out;
+}
+
+.expanded {
+  width: var(--ix-expanding-search-container--width);
+}
+.expanded.fullWidth {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* The search button sits above the field (iX btn-search). */
+.searchButton.searchButton {
+  position: relative;
+  z-index: 1;
+  max-width: var(--ix-expanding-search-button-search--max-size);
+  max-height: var(--ix-expanding-search-button-search--max-size);
+  border-radius: var(--ix-expanding-search--border-radius);
+  transition: all var(--ix-expanding-search-button--transition-duration) ease-in-out;
+}
+.searchButton.searchButton:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--ix-expanding-search-button-search--outline-color--focus);
+  outline-offset: var(--si-sys-sizing-focus-ring-offset);
+}
+/* Open: a 16 px icon at the start of the field, no longer a target. */
+.searchButtonExpanded.searchButtonExpanded {
+  margin-left: var(--ix-expanding-search-button-search--margin-left--expanded);
+  pointer-events: none;
+}
+
+.inputContainer {
+  position: absolute;
+  inset-inline-start: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+}
+.collapsed {
+  pointer-events: none;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ix-input--min-height);
+  min-height: var(--ix-input--min-height);
+  min-width: var(--ix-input--min-height);
+  padding: var(--ix-input--padding);
+  padding-left: var(--ix-expanding-search-input--padding-left);
+  padding-right: var(--ix-expanding-search-input--padding-right);
+  overflow: hidden;
+  border: var(--ix-input--border-width) solid var(--ix-input--border-color);
+  border-radius: var(--ix-input--border-radius);
+  background-color: var(--ix-input--background);
+  color: var(--ix-input--color);
+  font: var(--si-sys-typography-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition-property: padding, opacity;
+  transition-duration: var(--ix-expanding-search-input-container--transition-duration), var(--theme-default-time);
+  transition-timing-function: ease-in-out;
+}
+.input::placeholder {
+  color: var(--ix-input-hint--color);
+  opacity: 1;
+  transition: opacity var(--theme-default-time) ease-in-out;
+}
+.input:hover {
+  border-color: var(--ix-input--border-color--hover);
+  background-color: var(--ix-input--background--hover);
+}
+.input:focus {
+  outline: none;
+}
+.input:focus-visible {
+  border-color: var(--ix-input--border-color--focus);
+  outline: var(--ix-input--outline-width--focus) solid var(--ix-input--outline-color--focus);
+  outline-offset: var(--ix-input--outline-offset--focus);
+}
+
+/* Collapsed the field is invisible; it fades in once open, the placeholder a moment later. */
+.opacityBefore,
+.opacityBefore::placeholder {
+  opacity: 0;
+}
+.opacityAfter {
+  opacity: 1;
+}
+.opacityAfter::placeholder {
+  opacity: 1;
+  transition-delay: var(--ix-expanding-search-button--transition-duration);
+}
+
+.clearButton.clearButton {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  margin-block: auto;
+  margin-right: var(--ix-expanding-search-button-clear--margin-right);
+  border-radius: var(--ix-expanding-search--border-radius);
+}

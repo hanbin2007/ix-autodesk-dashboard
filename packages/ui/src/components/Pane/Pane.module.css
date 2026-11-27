@@ -1,0 +1,330 @@
+/* Pane: iX ix-pane and ix-pane-layout. Private --ix-* variables keep iX's names and default
+   values. iX sizes and animates the host with inline styles; here the size is an inline style
+   too, and Pane.tsx animates expand and collapse with a Web Animations call (see .animating). */
+
+/* ix-pane (the host) */
+.pane {
+  --ix-pane-floating--background: var(--si-sys-color-background-1);
+  --ix-pane-floating--border-color: var(--si-sys-color-border-4);
+  --ix-pane-floating--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-pane-floating--color: var(--si-sys-color-text-primary);
+  --ix-pane-inline--background: var(--si-sys-color-background-0);
+  --ix-pane-inline--border-color: var(--si-sys-color-border-3);
+  --ix-pane-inline--box-shadow: none;
+  --ix-pane-inline--color: var(--si-sys-color-text-primary);
+  --ix-pane-title--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-pane-header--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-pane-top-bottom-title--margin-block: var(--si-sys-sizing-spacing-y-20);
+  --ix-pane-top-bottom-title--margin-inline: var(--si-sys-sizing-spacing-x-50);
+  --ix-pane-title-finished--margin: var(--si-sys-sizing-spacing-y-50);
+  --ix-pane-title--margin--collapsed: var(--si-sys-sizing-spacing-y-50);
+  --ix-pane-left-right-title--margin-block: var(--si-sys-sizing-spacing-y-50);
+  --ix-pane-left-right-title--margin-inline: var(--si-sys-sizing-spacing-x-20);
+  --ix-pane-content--padding-block-start: var(--si-sys-sizing-spacing-y-40);
+  --ix-pane-content--padding-inline: var(--si-sys-sizing-spacing-x-50);
+  --ix-pane-content--padding-block-end: var(--si-sys-sizing-spacing-y-60);
+  --ix-pane--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-pane-slot-header-content--max-height: var(--si-sys-sizing-size-80);
+  --ix-pane-slot-header--max-height: var(--si-sys-sizing-size-80);
+  --ix-pane-rotate--max-width: var(--si-sys-sizing-size-80);
+  --ix-pane--size--collapsed: calc(
+    max(var(--si-sys-sizing-size-80), var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)) + 2 *
+      var(--si-sys-sizing-spacing-y-20)
+  );
+  --ix-pane-title--padding-block--expanded: var(--si-sys-sizing-spacing-y-40);
+  --ix-pane-title--padding-inline--expanded: var(--si-sys-sizing-spacing-x-40);
+
+  display: flex;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--ix-pane--background);
+  color: var(--ix-pane--color);
+  box-shadow: var(--ix-pane--box-shadow);
+}
+.pane *,
+.pane *::before,
+.pane *::after {
+  box-sizing: border-box;
+}
+
+.floating {
+  --ix-pane--background: var(--ix-pane-floating--background);
+  --ix-pane--border-color: var(--ix-pane-floating--border-color);
+  --ix-pane--color: var(--ix-pane-floating--color);
+  --ix-pane--box-shadow: var(--ix-pane-floating--box-shadow);
+  --ixa-surface: var(--ix-pane-floating--background);
+}
+
+.inline {
+  --ix-pane--background: var(--ix-pane-inline--background);
+  --ix-pane--border-color: var(--ix-pane-inline--border-color);
+  --ix-pane--color: var(--ix-pane-inline--color);
+  --ix-pane--box-shadow: var(--ix-pane-inline--box-shadow);
+  --ixa-surface: var(--ix-pane-inline--background);
+}
+
+/* iX animates the size in script on expand and collapse only (Pane.tsx animateToggle, the
+   medium time with ease-out-quad); a resized layout applies at once. While it moves, the title
+   row and content stay inside the shrinking or growing pane. */
+.animating {
+  overflow: hidden;
+}
+
+.leftRightHost {
+  height: 100%;
+}
+.topBottomHost {
+  width: 100%;
+}
+
+/* A 1px border on the side that faces the content (iX <composition>-pane-border). */
+.border-left {
+  border-right: var(--ix-pane--border-width) solid var(--ix-pane--border-color);
+}
+.border-right {
+  border-left: var(--ix-pane--border-width) solid var(--ix-pane--border-color);
+}
+.border-top {
+  border-bottom: var(--ix-pane--border-width) solid var(--ix-pane--border-color);
+}
+.border-bottom {
+  border-top: var(--ix-pane--border-width) solid var(--ix-pane--border-color);
+}
+/* iX nav-left-border: floating panes (except right ones) keep a line toward the menu. */
+.navLeftBorder {
+  border-left: var(--ix-pane--border-width) solid var(--ix-pane--border-color);
+}
+
+.notVisible {
+  display: none;
+}
+
+/* The <aside> */
+.leftRight {
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+.leftRight.expanded {
+  flex-direction: column;
+}
+
+.topBottom {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+/* The title row (iX #title-div) */
+.titleBar {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  min-height: 0;
+}
+.headerGap {
+  gap: var(--ix-pane-header--gap);
+}
+
+.topBottom .title {
+  flex-direction: row;
+  align-items: center;
+  margin: var(--ix-pane-top-bottom-title--margin-block) var(--ix-pane-top-bottom-title--margin-inline);
+}
+.leftRight .title {
+  flex-direction: column;
+  flex-shrink: 1;
+  align-items: center;
+  margin: var(--ix-pane-left-right-title--margin-block) var(--ix-pane-left-right-title--margin-inline);
+}
+
+/* Expanded and settled: 12px around the row. */
+.titleFinished {
+  align-items: center;
+  padding: 0;
+  margin: var(--ix-pane-title-finished--margin);
+}
+.titleExpanded,
+.leftRight .titleExpanded {
+  flex-direction: row;
+}
+
+/* hideOnCollapse: heading on the left, a close button on the right. */
+.titleHideOnCollapse {
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  margin: var(--ix-pane-title--margin--collapsed);
+}
+
+.toggle {
+  flex: none;
+}
+
+.titleText {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-pane-title--gap);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.paneIcon {
+  flex: none;
+  color: var(--ix-pane--color);
+}
+
+.heading {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--ix-pane--color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Collapsed left/right pane: the icon upright, the heading turned sideways under it. The left
+   pane reads bottom to top, the right pane top to bottom (as iX renders them). */
+.rotate {
+  flex-direction: column;
+  max-width: var(--ix-pane-rotate--max-width);
+}
+.rotate .heading {
+  writing-mode: vertical-rl;
+  max-height: 100%;
+}
+.rotate-left .heading {
+  transform: rotate(180deg);
+}
+
+/* iX header slot: controls next to the heading, one button high. */
+.slotHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-height: var(--ix-pane-slot-header--max-height);
+}
+
+/* The content area */
+.content {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ix-pane-content--padding-block-start) var(--ix-pane-content--padding-inline)
+    var(--ix-pane-content--padding-block-end);
+}
+.content[hidden] {
+  display: none;
+}
+.noPadding {
+  padding-inline: 0;
+  padding-block-end: 0;
+}
+
+/* ix-pane-layout */
+.paneLayout {
+  --ix-pane-layout--padding-block: var(--si-sys-sizing-spacing-y-100);
+  --ix-pane-layout--padding-inline: var(--si-sys-sizing-spacing-x-100);
+
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.paneLayout *,
+.paneLayout *::before,
+.paneLayout *::after {
+  box-sizing: border-box;
+}
+
+.row,
+.col {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.row {
+  flex-direction: row;
+}
+.col {
+  flex-direction: column;
+}
+
+.layoutContent {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The wrapper of one pane slot. */
+.slot {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Floating panes lie over the content. */
+.absolute-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.absolute-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.absolute-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+.absolute-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+}
+
+/* The gutter a floating pane's collapsed strip keeps free. */
+.paddingTop {
+  padding-top: var(--ix-pane-layout--padding-block);
+}
+.paddingBottom {
+  padding-bottom: var(--ix-pane-layout--padding-block);
+}
+.paddingLeft {
+  padding-left: var(--ix-pane-layout--padding-inline);
+}
+.paddingRight {
+  padding-right: var(--ix-pane-layout--padding-inline);
+}

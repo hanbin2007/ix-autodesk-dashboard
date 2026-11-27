@@ -1,0 +1,128 @@
+/* iX 6 ix-empty-state: large, compact and compactBreak layouts with a 32px secondary icon. */
+.empty {
+  --ix-empty-state-label--color: var(--si-sys-color-text-secondary);
+  --ix-empty-state--gap--large: var(--si-sys-sizing-spacing-y-60);
+  --ix-empty-state-icon--width--large: calc(var(--si-sys-sizing-icon-xxl) + var(--si-sys-sizing-spacing-x-40));
+  --ix-empty-state-icon--height--large: calc(var(--si-sys-sizing-icon-xxl) + var(--si-sys-sizing-spacing-y-40));
+  --ix-empty-state-content--gap--large: var(--si-sys-sizing-spacing-y-80);
+  --ix-empty-state-content-label--gap--large: var(--si-sys-sizing-spacing-y-40);
+  --ix-empty-state--gap--compact: var(--si-sys-sizing-spacing-x-60);
+  --ix-empty-state-icon--size--compact: var(--si-sys-sizing-size-90);
+  --ix-empty-state-content--gap--compact: var(--si-sys-sizing-spacing-x-60);
+  --ix-empty-state--gap--compact-break: var(--si-sys-sizing-spacing-x-60);
+  --ix-empty-state-icon--size: var(--si-sys-sizing-size-90);
+  --ix-empty-state-content--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-empty-state-content-label--gap: var(--si-sys-sizing-spacing-y-20);
+
+  display: flex;
+  color: var(--si-sys-color-text-primary);
+}
+
+.content,
+.label {
+  min-width: 0;
+}
+
+.header,
+.description {
+  margin: 0;
+}
+
+.description {
+  color: var(--ix-empty-state-label--color);
+}
+
+.glyph {
+  color: var(--si-sys-color-text-secondary);
+}
+
+/* large: centered column. The padding (not in iX) keeps it clear of a bare card or table frame. */
+.large {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ix-empty-state--gap--large);
+  padding: var(--si-sys-sizing-spacing-y-100) var(--si-sys-sizing-spacing-x-80);
+}
+.large .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-empty-state-icon--width--large);
+  height: var(--ix-empty-state-icon--height--large);
+}
+.large .glyph {
+  transform: scale(1.75);
+}
+.large .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ix-empty-state-content--gap--large);
+}
+.large .label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ix-empty-state-content-label--gap--large);
+}
+.large .header,
+.large .description {
+  text-align: center;
+}
+
+/* compact: one centered row. */
+.compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ix-empty-state--gap--compact);
+}
+.compact .icon {
+  display: flex;
+  align-items: center;
+  height: var(--ix-empty-state-icon--size--compact);
+}
+.compact .content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ix-empty-state-content--gap--compact);
+}
+.compact .label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-empty-state-content-label--gap);
+}
+
+/* compactBreak: icon left, text and action stacked. */
+.compactBreak {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ix-empty-state--gap--compact-break);
+}
+.compactBreak .icon {
+  display: flex;
+  align-items: center;
+  height: var(--ix-empty-state-icon--size);
+}
+.compactBreak .content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ix-empty-state-content--gap);
+}
+.compactBreak .label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ix-empty-state-content-label--gap);
+  min-height: var(--ix-empty-state-icon--size);
+}
+
+.action {
+  flex: none;
+}

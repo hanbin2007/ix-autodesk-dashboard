@@ -1,0 +1,77 @@
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-30);
+}
+
+.lineHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-40);
+}
+
+.muted {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+/* KPI strip: iX KPIs sit in one card, separated only by space. */
+.kpiStrip {
+  align-items: start;
+}
+
+/* Event rows: title and meta line on the left, one action on the right. */
+.event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-x-60);
+  padding: var(--si-sys-sizing-spacing-y-30) 0;
+}
+
+.eventMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-10);
+  min-width: 0;
+}
+
+.eventTitle {
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-sbold);
+  text-decoration: none;
+}
+.eventTitle:hover {
+  color: var(--si-sys-color-text-primary);
+  text-decoration: underline;
+}
+
+.eventMeta {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardLink {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overdue {
+  color: var(--si-sys-color-text-danger);
+  font: var(--si-sys-typography-body-sbold);
+}

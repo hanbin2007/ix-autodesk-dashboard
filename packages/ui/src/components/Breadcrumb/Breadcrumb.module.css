@@ -1,0 +1,117 @@
+/* iX 6 ix-breadcrumb / ix-breadcrumb-item: tertiary buttons with a trailing chevron, 40px row. */
+.breadcrumb {
+  --ix-breadcrumb--height: var(--si-sys-sizing-size-90);
+  --ix-breadcrumb-item--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-breadcrumb-item--max-width: calc(var(--si-sys-sizing-size-140) * 2);
+  --ix-breadcrumb-item-button--padding-left: var(--si-sys-sizing-spacing-x-20);
+  --ix-breadcrumb-item-button--padding-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-breadcrumb-item-chevron--margin-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-breadcrumb-item-separator--color: var(--si-sys-color-text-secondary);
+  --ix-breadcrumb-item-current--color: var(--si-sys-color-text-secondary);
+  --ix-button--min-height: var(--si-sys-sizing-size-80);
+  --ix-button--border-radius: var(--si-sys-sizing-border-radius-xs);
+
+  display: flex;
+  align-items: center;
+  min-height: var(--ix-breadcrumb--height);
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  max-width: var(--ix-breadcrumb-item--max-width);
+  margin-right: var(--ix-breadcrumb-item--margin-right);
+}
+
+/* The tertiary button look: accent text, 32px, 2px radius, accent-secondary hover/press. */
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--ix-button--min-height);
+  padding: 0 0 0 var(--ix-breadcrumb-item-button--padding-left);
+  border-radius: var(--ix-button--border-radius);
+  background-color: transparent;
+  color: var(--si-sys-color-text-accent);
+  font: var(--si-sys-typography-body-paragraph-sbold);
+  text-decoration: none;
+  white-space: nowrap;
+  /* No transition: iX buttons and breadcrumb items change state at once. */
+}
+
+.link:hover {
+  background-color: var(--si-sys-color-background-accent-secondary-hover);
+  color: var(--si-sys-color-text-accent-hover);
+  text-decoration: none;
+}
+.link:active {
+  background-color: var(--si-sys-color-background-accent-secondary-active);
+  color: var(--si-sys-color-text-accent-active);
+}
+
+/* Crumbs rendered as buttons (onItemClick, and the "..." / next-items menus). */
+.button {
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+}
+.link:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--si-sys-color-effects-focus);
+  outline-offset: var(--si-sys-sizing-focus-ring-offset);
+}
+
+/* iX ix-dropdown-button in a breadcrumb: 0 8px padding, no dropdown chevron, pressed while open. */
+.menuCrumb {
+  padding: 0 var(--si-sys-sizing-spacing-x-40);
+}
+.menuCrumb[aria-expanded='true'] {
+  background-color: var(--si-sys-color-background-accent-secondary-active);
+  color: var(--si-sys-color-text-accent-active);
+}
+
+/* A level without a link: plain text, so it doesn't look pressable. */
+.static {
+  color: var(--si-sys-color-text-primary);
+  cursor: default;
+}
+
+/* The current page: secondary text, no chevron, not interactive. */
+.current {
+  padding-right: var(--ix-breadcrumb-item-button--padding-right);
+  color: var(--ix-breadcrumb-item-current--color);
+  cursor: default;
+}
+
+.icon {
+  flex: none;
+  margin-right: var(--si-sys-sizing-spacing-x-20);
+}
+
+.content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  margin-left: var(--ix-breadcrumb-item-chevron--margin-left);
+  margin-right: 0;
+  color: var(--ix-breadcrumb-item-separator--color);
+  pointer-events: none;
+}

@@ -1,0 +1,404 @@
+/* iX ix-application-header */
+.header {
+  --ix-application-header--background: var(--si-sys-color-background-1);
+  --ix-application-header--border-color: var(--si-sys-color-border-4);
+  --ix-application-header--color: var(--si-sys-color-text-primary);
+  --ix-application-header-app-icon--outline-color: var(--si-sys-color-border-2);
+  --ix-application-header-logo--color: var(--si-sys-color-effects-logo);
+  --ix-application-header-name-suffix--color: var(--si-sys-color-text-secondary);
+  --ix-application-header-dropdown-item--border-color: var(--si-sys-color-border-4);
+  --ix-application-header--z-index: var(--theme-z-index-fixed);
+  --ix-application-header--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-application-header--min-height: var(--si-sys-sizing-size-100);
+  --ix-application-header--padding-right: calc(
+    var(--si-sys-sizing-spacing-x-40) + var(--si-sys-sizing-spacing-x-10) + env(safe-area-inset-right, 0px)
+  );
+  --ix-application-header--padding-left: calc(
+    var(--si-sys-sizing-spacing-x-40) + var(--si-sys-sizing-spacing-x-10) + env(safe-area-inset-left, 0px)
+  );
+  --ix-application-header--padding-left--mobile: calc(
+    (var(--si-sys-sizing-size-100) - var(--si-sys-sizing-size-80)) / 2 + env(safe-area-inset-left, 0px)
+  );
+  --ix-application-header-right-side--min-height: var(--si-sys-sizing-size-100);
+  --ix-application-header-app-icon--size: var(--si-sys-sizing-size-80);
+  --ix-application-header-app-icon--outline-width: var(--si-sys-sizing-border-width-default);
+  --ix-application-header-app-icon--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-application-header-app-switch--margin: 0 calc(var(--si-sys-sizing-spacing-x-40) + var(--si-sys-sizing-spacing-x-10));
+  --ix-application-header-name--margin-left: var(--si-sys-sizing-spacing-x-50);
+  --ix-application-header-name--margin-right: var(--si-sys-sizing-spacing-x-50);
+  --ix-application-header-name--gap: var(--si-sys-sizing-spacing-x-50);
+  --ix-application-header-logo--height: var(--si-sys-sizing-size-80);
+  --ix-application-header-logo--margin-right: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-header-logo--margin-left: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-header-slot-content--padding--active: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-80);
+  --ix-application-header-right-side--margin-left: var(--si-sys-sizing-spacing-x-40);
+  /* iX subtle-tertiary icon button (menu button, app switch, more). */
+  --ix-icon-button--size--32: max(var(--si-sys-sizing-size-80), var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30));
+
+  position: sticky;
+  top: 0;
+  z-index: var(--ix-application-header--z-index);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  /* 48px of content plus the 1px bottom border, as in iX. */
+  min-height: calc(var(--ix-application-header--min-height) + var(--ix-application-header--border-width));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: var(--ix-application-header--padding-right);
+  padding-left: var(--ix-application-header--padding-left);
+  border-bottom: var(--ix-application-header--border-width) solid var(--ix-application-header--border-color);
+  background-color: var(--ix-application-header--background);
+  color: var(--ix-application-header--color);
+}
+
+.noBorder {
+  border-bottom-color: transparent;
+}
+
+.small {
+  padding-left: var(--ix-application-header--padding-left--mobile);
+}
+
+.leftSide,
+.rightSide {
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--ix-application-header-right-side--min-height);
+  height: 100%;
+}
+
+.leftSide {
+  flex: 0 1 auto;
+}
+
+.appIcon {
+  display: block;
+  position: relative;
+  flex: none;
+  width: var(--ix-application-header-app-icon--size);
+  height: var(--ix-application-header-app-icon--size);
+}
+.appIconOutline {
+  outline: var(--ix-application-header-app-icon--outline-width) solid var(--ix-application-header-app-icon--outline-color);
+  border-radius: var(--ix-application-header-app-icon--border-radius);
+}
+.appIcon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ix-application-header-app-icon--border-radius);
+}
+
+.iconButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-icon-button--size--32);
+  height: var(--ix-icon-button--size--32);
+  padding: 0;
+  border: 0;
+  border-radius: var(--si-sys-sizing-border-radius-xs);
+  background: transparent;
+  color: var(--si-sys-color-text-primary);
+  cursor: pointer;
+}
+.iconButton:hover {
+  background-color: var(--si-sys-color-background-hover);
+}
+.iconButton:active,
+.iconButton[aria-expanded='true']:not(.burger) {
+  background-color: var(--si-sys-color-background-selected);
+}
+
+.appSwitch {
+  margin: var(--ix-application-header-app-switch--margin);
+}
+.appSwitchFirst {
+  margin-left: 0;
+}
+
+/* Menu button (iX ix-menu-expand-icon on small screens). The outer lines slide to the middle,
+   then turn into a cross; the short middle line slides right and fades. iX's own timing: each step
+   0.075s, the turn and fade start when the slide ends, and moving back waits the default time. The
+   lines move with the SVG geometry properties x and y and turn about the icon's centre. */
+.burger {
+  --ix-menu-expand-icon--transition-delay: var(--theme-default-time);
+  --ix-menu-expand-icon-line--x: 2px;
+  --ix-menu-expand-icon-line--transition-duration: 0.075s;
+  --ix-menu-expand-icon-line-1--y: 9px;
+  /* iX writes a bare `8`, which CSS rejects for x, so iX's middle line only fades; 8px is the
+     slide iX intends. */
+  --ix-menu-expand-icon-line--x--expanded: 8px;
+  --ix-menu-expand-icon-line-3--y: 9px;
+}
+.burger svg {
+  display: block;
+  width: var(--si-sys-sizing-icon-md);
+  height: var(--si-sys-sizing-icon-md);
+  overflow: visible;
+}
+.line {
+  fill: currentColor;
+  opacity: 1;
+  x: var(--ix-menu-expand-icon-line--x);
+  transform-origin: center;
+  transition:
+    x var(--ix-menu-expand-icon-line--transition-duration) ease-in var(--ix-menu-expand-icon--transition-delay),
+    transform var(--ix-menu-expand-icon-line--transition-duration) ease-in-out var(--ix-menu-expand-icon-line--transition-duration),
+    y var(--ix-menu-expand-icon-line--transition-duration) ease-in-out,
+    opacity var(--ix-menu-expand-icon-line--transition-duration) linear var(--ix-menu-expand-icon-line--transition-duration);
+}
+.burgerOpen .line1 {
+  opacity: 1;
+  transform: rotate(-45deg);
+  y: var(--ix-menu-expand-icon-line-1--y);
+}
+.burgerOpen .line2 {
+  opacity: 0;
+  x: var(--ix-menu-expand-icon-line--x--expanded);
+}
+.burgerOpen .line3 {
+  opacity: 1;
+  transform: rotate(45deg);
+  y: var(--ix-menu-expand-icon-line-3--y);
+}
+/* iX's fixed 0.075s steps; switch them off with the other motion. */
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}
+
+.logo {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  height: var(--ix-application-header-logo--height);
+  margin-right: var(--ix-application-header-logo--margin-right);
+  margin-left: var(--ix-application-header-logo--margin-left);
+  overflow: hidden;
+  color: var(--ix-application-header-logo--color);
+  line-height: 0;
+}
+
+.name {
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: var(--ix-application-header-name--gap);
+  min-width: 0;
+  margin-right: var(--ix-application-header-name--margin-right);
+  margin-left: var(--ix-application-header-name--margin-left);
+  color: var(--ix-application-header--color);
+}
+
+.applicationName {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ix-application-header--color);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.applicationName:hover {
+  color: var(--ix-application-header--color);
+}
+
+.nameSuffix {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ix-application-header-name-suffix--color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rightSide {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.secondary,
+.content {
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  height: 100%;
+  padding: 0 calc(var(--si-sys-sizing-focus-ring-offset) + var(--si-sys-sizing-focus-ring-width));
+}
+
+.secondary {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.content {
+  flex: none;
+  justify-content: flex-end;
+  min-width: max-content;
+}
+
+.small .rightSide {
+  justify-content: flex-end;
+}
+
+.moreButton {
+  margin-left: var(--si-sys-sizing-spacing-x-40);
+}
+
+.avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: var(--ix-application-header-right-side--margin-left);
+}
+
+/* The "more" dropdown (iX ix-dropdown with the slotted header content). */
+.morePanel {
+  --ixa-surface: var(--si-sys-color-background-3);
+  position: fixed;
+  z-index: var(--theme-z-index-dropdown);
+  min-width: var(--si-sys-sizing-size-160);
+  max-width: calc(100vw - 2 * var(--si-sys-sizing-spacing-x-40));
+  padding: var(--si-sys-sizing-spacing-y-20) 0;
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  background-color: var(--si-sys-color-background-3);
+  box-shadow: var(--si-sys-color-effects-shadow-40);
+  color: var(--si-sys-color-text-primary);
+}
+
+.moreSection {
+  padding: var(--ix-application-header-slot-content--padding--active, var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-80));
+}
+.moreSection + .moreSection {
+  border-top: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+}
+
+/* iX ix-application-switch-modal: a wrapping grid of app tiles, two per row. */
+.switchContent.switchContent {
+  --ix-application-switch-modal-content--padding: var(--si-sys-sizing-spacing-y-90);
+  /* iX nests the content inside the switch element, so the header icon doesn't indent it. */
+  margin-left: 0;
+  padding: var(--ix-application-switch-modal-content--padding);
+  padding-right: 0;
+}
+
+.switchApps {
+  --ix-application-switch-modal-app-entry--background--selected: var(--si-sys-color-background-selected);
+  --ix-application-switch-modal-app-entry--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-application-switch-modal-content-apps--max-height: 50vh;
+  --ix-application-switch-modal-content-apps--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-application-switch-modal-content-apps--gap: var(--si-sys-sizing-spacing-x-80);
+  --ix-application-switch-modal-loading--margin-right: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-switch-modal-app-entry--gap: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-switch-modal-app-entry--flex-basis: 45%;
+  --ix-application-switch-modal-app-entry--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-application-switch-modal-app-entry--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-application-switch-modal-app-entry--padding: var(--si-sys-sizing-spacing-y-40);
+  --ix-application-switch-modal-app-entry--padding-inline-end: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-switch-modal-icon--margin-left: var(--si-sys-sizing-spacing-x-60);
+  --ix-application-switch-modal-app-icon--size: var(--si-sys-sizing-size-100);
+  --ix-application-switch-modal-app-icon--border-radius: var(--si-sys-sizing-border-radius-sm);
+
+  display: flex;
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: var(--ix-application-switch-modal-content-apps--gap);
+  max-height: var(--ix-application-switch-modal-content-apps--max-height);
+  margin-right: var(--ix-application-switch-modal-content-apps--margin-right);
+}
+
+.switchLoading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font: var(--si-sys-typography-body);
+}
+
+.switchSpinner {
+  margin-right: var(--ix-application-switch-modal-loading--margin-right);
+}
+
+.appEntry {
+  display: flex;
+  flex: 1 1 var(--ix-application-switch-modal-app-entry--flex-basis);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ix-application-switch-modal-app-entry--gap);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--ix-application-switch-modal-app-entry--padding);
+  padding-inline-end: var(--ix-application-switch-modal-app-entry--padding-inline-end);
+  color: var(--si-sys-color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.appEntrySelected {
+  background-color: var(--ix-application-switch-modal-app-entry--background--selected);
+}
+.appEntry:hover {
+  background-color: var(--si-sys-color-background-hover);
+  color: var(--si-sys-color-text-primary);
+}
+.appEntry:active {
+  background-color: var(--si-sys-color-background-active);
+}
+.appEntry:focus-visible {
+  outline: var(--ix-application-switch-modal-app-entry--outline-width--focus) solid
+    var(--ix-application-switch-modal-app-entry--outline-color--focus);
+  outline-offset: var(--ix-application-switch-modal-app-entry--outline-offset--focus);
+}
+
+.appEntryIcon {
+  flex: none;
+  width: var(--ix-application-switch-modal-app-icon--size);
+  height: var(--ix-application-switch-modal-app-icon--size);
+  border-radius: var(--ix-application-switch-modal-app-icon--border-radius);
+}
+/* An icon from the set instead of an image (this framework's addition). */
+.appEntryGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--si-sys-color-background-2);
+  color: var(--si-sys-color-text-primary);
+}
+
+.appEntryName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.appEntryTitle {
+  display: flex;
+  align-items: center;
+  color: var(--si-sys-color-text-primary);
+}
+
+.appEntryExternal {
+  flex: none;
+  margin-left: var(--ix-application-switch-modal-icon--margin-left);
+  color: var(--si-sys-color-text-secondary);
+}
+
+.appEntryDescription {
+  color: var(--si-sys-color-text-secondary);
+}

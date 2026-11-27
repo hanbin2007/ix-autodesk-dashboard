@@ -1,0 +1,88 @@
+/*
+ * iX 6 ix-layout-grid, ix-row and ix-col: a flex grid of 12 columns (or 2 to 12). The grid has half
+ * a gutter of padding at each side, every column half a gutter of padding all round, so columns sit
+ * a full gutter apart and a full gutter from the grid's edges (half with no-margin).
+ */
+.layoutGrid {
+  --ix-layout-grid--gutter: var(--si-sys-sizing-spacing-x-80);
+  --ix-layout-grid--columns: 12;
+  display: block;
+  flex: 1 1 0%;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: calc(var(--ix-layout-grid--gutter) * 0.5);
+  padding-right: calc(var(--ix-layout-grid--gutter) * 0.5);
+}
+.noMargin {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col {
+  position: relative;
+  flex-basis: 0;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 100%;
+  min-height: 1px;
+  box-sizing: border-box;
+  padding: calc(var(--ix-layout-grid--gutter) * 0.5);
+}
+
+/*
+ * Column sizes. `size` applies everywhere; sizeSm, sizeMd and sizeLg override it within their own
+ * breakpoint range only (iX: sm up to 48em, md 48.0625em to 80em, lg from 80.0625em).
+ */
+.size {
+  flex: 0 0 calc(var(--ix-col--size) / var(--ix-layout-grid--columns, 12) * 100%);
+  width: calc(var(--ix-col--size) / var(--ix-layout-grid--columns, 12) * 100%);
+  max-width: calc(var(--ix-col--size) / var(--ix-layout-grid--columns, 12) * 100%);
+}
+.sizeAuto {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+@media (max-width: 48em) {
+  .sizeSm {
+    flex: 0 0 calc(var(--ix-col--size-sm) / var(--ix-layout-grid--columns, 12) * 100%);
+    width: calc(var(--ix-col--size-sm) / var(--ix-layout-grid--columns, 12) * 100%);
+    max-width: calc(var(--ix-col--size-sm) / var(--ix-layout-grid--columns, 12) * 100%);
+  }
+  .sizeSmAuto {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 48.0625em) and (max-width: 80em) {
+  .sizeMd {
+    flex: 0 0 calc(var(--ix-col--size-md) / var(--ix-layout-grid--columns, 12) * 100%);
+    width: calc(var(--ix-col--size-md) / var(--ix-layout-grid--columns, 12) * 100%);
+    max-width: calc(var(--ix-col--size-md) / var(--ix-layout-grid--columns, 12) * 100%);
+  }
+  .sizeMdAuto {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 80.0625em) {
+  .sizeLg {
+    flex: 0 0 calc(var(--ix-col--size-lg) / var(--ix-layout-grid--columns, 12) * 100%);
+    width: calc(var(--ix-col--size-lg) / var(--ix-layout-grid--columns, 12) * 100%);
+    max-width: calc(var(--ix-col--size-lg) / var(--ix-layout-grid--columns, 12) * 100%);
+  }
+  .sizeLgAuto {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}

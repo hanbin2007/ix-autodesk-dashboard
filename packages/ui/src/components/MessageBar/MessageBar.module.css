@@ -1,0 +1,127 @@
+/* Message bar: iX ix-message-bar. A 2px border in the status color around a transparent fill
+ * (background-accent-secondary), a 20px status icon, body-paragraph text and a close button. */
+.bar {
+  --ix-message-bar--border-color--error: var(--si-sys-color-border-danger);
+  --ix-message-bar--border-color--danger: var(--si-sys-color-border-danger);
+  --ix-message-bar--border-color--warning: var(--si-sys-color-border-warning);
+  --ix-message-bar--border-color--caution: var(--si-sys-color-border-caution);
+  --ix-message-bar--border-color--success: var(--si-sys-color-border-success);
+  --ix-message-bar--border-color--information: var(--si-sys-color-border-information);
+  --ix-message-bar--border-color--neutral: var(--si-sys-color-border-neutral);
+  --ix-message-bar--border-color--accent: var(--si-sys-color-border-accent);
+  --ix-message-bar--border-color--critical: var(--si-sys-color-border-critical);
+  --ix-message-bar--background: var(--si-sys-color-background-accent-secondary);
+  --ix-message-bar--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-message-bar--border-width: var(--si-sys-sizing-border-width-selected);
+  --ix-message-bar-message-container--min-height: var(--si-sys-sizing-size-100);
+  --ix-message-bar-message-container--padding: calc(var(--si-sys-sizing-spacing-y-50) - var(--ix-message-bar--border-width))
+    var(--si-sys-sizing-spacing-x-50) calc(var(--si-sys-sizing-spacing-y-50) - var(--ix-message-bar--border-width))
+    var(--si-sys-sizing-spacing-x-60);
+  --ix-message-bar-message-content--min-height: var(--si-sys-sizing-size-60);
+  --ix-message-bar-message-content--padding: 0 var(--si-sys-sizing-spacing-x-60);
+  --ix-message-bar-icon--size: var(--si-sys-sizing-icon-md);
+  --_border: var(--ix-message-bar--border-color--information);
+  --_icon: var(--si-sys-color-text-information);
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: var(--ix-message-bar-message-container--min-height);
+  padding: var(--ix-message-bar-message-container--padding);
+  border: var(--ix-message-bar--border-width) solid var(--_border);
+  border-radius: var(--ix-message-bar--border-radius);
+  background-color: var(--ix-message-bar--background);
+  color: var(--si-sys-color-text-primary);
+}
+
+.icon {
+  flex: none;
+  align-self: center;
+  width: var(--ix-message-bar-icon--size);
+  height: var(--ix-message-bar-icon--size);
+  min-width: var(--ix-message-bar-icon--size);
+  min-height: var(--ix-message-bar-icon--size);
+  color: var(--_icon);
+}
+
+.content {
+  flex-grow: 1;
+  align-self: center;
+  min-width: 0;
+  min-height: var(--ix-message-bar-message-content--min-height);
+  padding: var(--ix-message-bar-message-content--padding);
+  white-space: normal;
+  font: var(--si-sys-typography-body-paragraph);
+}
+
+/* A title (this framework's addition) sits as a bold first line. */
+.title {
+  margin: 0;
+  font: var(--si-sys-typography-body-paragraph-sbold);
+}
+
+.action {
+  flex: none;
+  align-self: center;
+  margin-right: var(--si-sys-sizing-spacing-x-40);
+}
+
+.close {
+  flex: none;
+}
+
+/* Types: border color and icon color (iX messageTypeConfigs). */
+.information {
+  --_border: var(--ix-message-bar--border-color--information);
+  --_icon: var(--si-sys-color-text-information);
+}
+.success {
+  --_border: var(--ix-message-bar--border-color--success);
+  --_icon: var(--si-sys-color-text-success);
+}
+.warning {
+  --_border: var(--ix-message-bar--border-color--warning);
+  --_icon: var(--si-sys-color-text-warning);
+}
+.caution {
+  --_border: var(--ix-message-bar--border-color--caution);
+  --_icon: var(--si-sys-color-text-caution);
+}
+.danger {
+  --_border: var(--ix-message-bar--border-color--danger);
+  --_icon: var(--si-sys-color-text-danger);
+}
+.error {
+  --_border: var(--ix-message-bar--border-color--error);
+  --_icon: var(--si-sys-color-text-danger);
+}
+.critical {
+  --_border: var(--ix-message-bar--border-color--critical);
+  --_icon: var(--si-sys-color-text-critical);
+}
+.neutral {
+  --_border: var(--ix-message-bar--border-color--neutral);
+  --_icon: var(--si-sys-color-text-secondary);
+}
+.accent {
+  --_border: var(--ix-message-bar--border-color--accent);
+  --_icon: var(--si-sys-color-text-accent);
+}
+
+/* iX closeAlert: the bar fades out (MessageBar.duration 300 ms, Easing.easeOutQuad) before it
+   goes. --theme-medium-time is the same 300 ms and 0 under reduced motion, as iX animate() makes it. */
+.closing {
+  animation: message-bar-close var(--theme-medium-time) var(--ixa-ease-out-quad) forwards;
+}
+
+@keyframes message-bar-close {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

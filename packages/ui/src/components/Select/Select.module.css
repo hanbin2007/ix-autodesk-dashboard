@@ -1,0 +1,404 @@
+/* iX select: an input-like field with chips (multiple mode), a clear button and a chevron. */
+.select {
+  --ix-select--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-select--background: var(--si-sys-color-background-1);
+  --ix-select--background--hover: var(--si-sys-color-background-4);
+  --ix-select--border-color: var(--si-sys-color-border-2);
+  --ix-select--border-color--disabled: var(--si-sys-color-border-4);
+  --ix-select--border-color--hover: var(--si-sys-color-border-1);
+  --ix-select--border-color--info: var(--si-sys-color-border-information);
+  --ix-select--border-color--invalid: var(--si-sys-color-border-danger);
+  --ix-select--border-color--readonly: var(--si-sys-color-border-4);
+  --ix-select--border-color--warning: var(--si-sys-color-border-warning);
+  --ix-select--color: var(--si-sys-color-text-primary);
+  --ix-select--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-select--color--readonly: var(--si-sys-color-text-primary);
+  --ix-select-placeholder--color: var(--si-sys-color-text-secondary);
+  --ix-select--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-select--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-select--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-select--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-select-chip--margin-block: var(--si-sys-sizing-spacing-y-10);
+  --ix-select-chip--margin-inline-end: var(--si-sys-sizing-spacing-x-20);
+  --ix-select--min-height: var(--si-sys-sizing-size-80);
+  --ix-select--padding: 0 calc(var(--si-sys-sizing-spacing-x-20) - var(--si-sys-sizing-border-width-default)) 0
+    var(--si-sys-sizing-spacing-x-40);
+  --ix-select-chips--max-width: min(40%, var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-x-120));
+  /* iX filter chip (the chips of multiple mode). */
+  --ix-filter-chip--border-color--disabled: var(--si-sys-color-border-3);
+  --ix-filter-chip--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-filter-chip--background--hover: var(--si-sys-color-background-accent-secondary-hover);
+  --ix-filter-chip--background--active: var(--si-sys-color-background-accent-secondary-active);
+  --ix-filter-chip--border-color--primary--outline: var(--si-sys-color-border-accent);
+  --ix-filter-chip--border-color--primary--outline--active: var(--si-sys-color-border-accent-active);
+  --ix-filter-chip--border-color--primary--outline--hover: var(--si-sys-color-border-accent-hover);
+  --ix-filter-chip--color--primary--outline: var(--si-sys-color-border-accent);
+  --ix-filter-chip--color--primary--outline--active: var(--si-sys-color-border-accent-active);
+  --ix-filter-chip--color--primary--outline--hover: var(--si-sys-color-border-accent-hover);
+  --ix-filter-chip--padding-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-filter-chip-icon--margin-left: var(--si-sys-sizing-spacing-x-20);
+  --ix-filter-chip--border-radius: var(--si-sys-sizing-spacing-x-90);
+  /* A chip is 24 px plus its border; it shrinks to fit the smaller field size. */
+  --_chip-h: min(
+    var(--si-sys-sizing-size-70),
+    var(--ix-select--min-height) - 4 * var(--ix-select--border-width) - 2 * var(--ix-select-chip--margin-block)
+  );
+  --_border: var(--ix-select--border-color);
+  --_border--hover: var(--ix-select--border-color--hover);
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ix-select--min-height);
+  padding: var(--ix-select--padding);
+  border: var(--ix-select--border-width) solid var(--_border);
+  border-radius: var(--ix-select--border-radius);
+  background-color: var(--ix-select--background);
+  color: var(--ix-select--color);
+  font: var(--si-sys-typography-body);
+  cursor: pointer;
+}
+
+/* Extra sizes (iX has one select height, md). */
+.sm {
+  --ix-select--min-height: var(--si-sys-sizing-size-70);
+}
+.lg {
+  --ix-select--min-height: var(--si-sys-sizing-size-90);
+}
+
+.select:hover,
+.open {
+  border-color: var(--_border--hover);
+  background-color: var(--ix-select--background--hover);
+}
+
+/* Ring while the field has focus, unless the keyboard is moving through the open list. */
+.select:has(.trigger:focus):not(.listFocus) {
+  outline: var(--ix-select--outline-width--focus) solid var(--ix-select--outline-color--focus);
+  outline-offset: var(--ix-select--outline-offset--focus);
+}
+@supports not selector(:has(*)) {
+  .select:focus-within:not(.listFocus) {
+    outline: var(--ix-select--outline-width--focus) solid var(--ix-select--outline-color--focus);
+    outline-offset: var(--ix-select--outline-offset--focus);
+  }
+}
+
+.invalid {
+  --_border: var(--ix-select--border-color--invalid);
+  --_border--hover: var(--ix-select--border-color--invalid);
+}
+.warning {
+  --_border: var(--ix-select--border-color--warning);
+  --_border--hover: var(--ix-select--border-color--warning);
+}
+.info {
+  --_border: var(--ix-select--border-color--info);
+  --_border--hover: var(--ix-select--border-color--info);
+}
+
+.disabled,
+.disabled:hover {
+  border-color: var(--ix-select--border-color--disabled);
+  background-color: transparent;
+  color: var(--ix-select--color--disabled);
+  cursor: default;
+}
+.readOnly,
+.readOnly:hover {
+  border-color: var(--ix-select--border-color--readonly);
+  background-color: transparent;
+  color: var(--ix-select--color--readonly);
+  cursor: default;
+}
+
+/* Chips and the trigger share one row that clips what doesn't fit. */
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chips {
+  display: contents;
+}
+
+/* Hidden copy of every chip, measured to decide how many fit. */
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--si-sys-sizing-spacing-x-20);
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--si-sys-sizing-spacing-x-20) 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: inherit;
+}
+/* The field shows the ring. */
+.trigger:focus-visible {
+  outline: none;
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--ix-select-placeholder--color);
+}
+
+.disabled .placeholder {
+  color: transparent;
+}
+
+.chip {
+  display: inline-flex;
+  box-sizing: content-box;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--ix-select-chips--max-width);
+  height: var(--_chip-h);
+  margin-block: var(--ix-select-chip--margin-block);
+  margin-inline: 0 var(--ix-select-chip--margin-inline-end);
+  padding-left: var(--ix-filter-chip--padding-left);
+  border: var(--ix-select--border-width) solid var(--ix-filter-chip--border-color--primary--outline);
+  border-radius: var(--ix-filter-chip--border-radius);
+  background-color: transparent;
+  color: var(--ix-filter-chip--color--primary--outline);
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--ix-filter-chip--border-color--primary--outline--hover);
+  background-color: var(--ix-filter-chip--background--hover);
+  color: var(--ix-filter-chip--color--primary--outline--hover);
+}
+.chip:active {
+  border-color: var(--ix-filter-chip--border-color--primary--outline--active);
+  background-color: var(--ix-filter-chip--background--active);
+  color: var(--ix-filter-chip--color--primary--outline--active);
+}
+/* No close button: same padding on both sides. */
+.chipStatic {
+  padding-right: var(--ix-filter-chip--padding-left);
+}
+/* "+N": the chips that don't fit (iX overflow chip). */
+.more {
+  font-variant-numeric: tabular-nums;
+}
+.disabled .chip,
+.readOnly .chip {
+  border-color: var(--ix-filter-chip--border-color--disabled);
+  background-color: transparent;
+  color: var(--ix-filter-chip--color--disabled);
+}
+
+.chipText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--_chip-h);
+}
+
+/* iX icon button, tertiary, oval. */
+.chipRemove {
+  width: var(--_chip-h);
+  height: var(--_chip-h);
+  margin-left: var(--ix-filter-chip-icon--margin-left);
+  color: var(--si-sys-color-text-accent);
+}
+.chipRemove:hover {
+  background-color: var(--si-sys-color-background-accent-secondary-hover);
+  color: var(--si-sys-color-text-accent-hover);
+}
+.chipRemove:active {
+  background-color: var(--si-sys-color-background-accent-secondary-active);
+  color: var(--si-sys-color-text-accent-active);
+}
+
+.chevron {
+  color: var(--si-sys-color-text-primary);
+}
+
+/* The popup: iX dropdown with select items. */
+.list {
+  --ix-dropdown--background: var(--si-sys-color-background-3);
+  --ix-dropdown--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-dropdown--color: var(--si-sys-color-text-primary);
+  --ix-dropdown--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-dropdown--padding: var(--si-sys-sizing-spacing-y-20) 0;
+  --ix-dropdown--offset: var(--si-sys-sizing-size-100);
+  --ix-dropdown-overflow--max-height: 50vh;
+  --ix-dropdown-item-checkmark--color: var(--si-sys-color-text-primary);
+  --ix-dropdown-item-icon--color: var(--si-sys-color-text-primary);
+  --ix-dropdown-item--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-dropdown-item--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-dropdown-item--padding: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item--padding-right: var(--si-sys-sizing-spacing-x-80);
+  --ix-dropdown-item--height: var(--si-sys-sizing-size-90);
+  --ix-dropdown-item--width--checked: var(--si-sys-sizing-size-50);
+  --ix-dropdown-item--margin-right--checked: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item-icon--size: var(--si-sys-sizing-icon-md);
+  --ix-dropdown-item-icon--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-dropdown-item--outline-offset--focus: calc(-1 * var(--ix-dropdown-item--outline-width--focus));
+  --ix-select-item--color: var(--si-sys-color-text-primary);
+  --ix-select-item--background--selected: var(--si-sys-color-background-selected);
+  z-index: var(--theme-z-index-dropdown);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: calc(var(--ix-dropdown-overflow--max-height) - var(--ix-dropdown--offset));
+  margin: 0;
+  padding: var(--ix-dropdown--padding);
+  overflow-y: auto;
+  list-style: none;
+  border-radius: var(--ix-dropdown--border-radius);
+  background-color: var(--ix-dropdown--background);
+  color: var(--ix-dropdown--color);
+  box-shadow: var(--ix-dropdown--box-shadow);
+  font: var(--si-sys-typography-body);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--ix-dropdown-item--height);
+  padding: 0 var(--ix-dropdown-item--padding-right) 0 var(--ix-dropdown-item--padding);
+  overflow: hidden;
+  color: var(--ix-select-item--color);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Resting fill of a chosen row; hover and press below win over it, as in iX
+   (dropdown-item hover/active over select-item selected). */
+.option.selected {
+  background-color: var(--ix-select-item--background--selected);
+}
+/* Pointer highlight. */
+.option.active {
+  background-color: var(--si-sys-color-background-hover);
+}
+.option:active {
+  background-color: var(--si-sys-color-background-active);
+}
+/* Keyboard highlight. */
+.focused {
+  outline: var(--ix-dropdown-item--outline-width--focus) solid var(--ix-dropdown-item--outline-color--focus);
+  outline-offset: var(--ix-dropdown-item--outline-offset--focus);
+}
+
+.option.optionDisabled,
+.option.optionDisabled:active {
+  background-color: transparent;
+  color: var(--ix-dropdown-item--color--disabled);
+  cursor: default;
+}
+
+.check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-dropdown-item--width--checked);
+  height: 100%;
+  margin-right: var(--ix-dropdown-item--margin-right--checked);
+  color: var(--ix-dropdown-item-checkmark--color);
+}
+
+.optionIcon {
+  width: var(--ix-dropdown-item-icon--size);
+  height: var(--ix-dropdown-item-icon--size);
+  margin-right: var(--ix-dropdown-item-icon--margin-right);
+  color: var(--ix-dropdown-item-icon--color);
+}
+.optionDisabled .optionIcon {
+  color: var(--ix-dropdown-item--color--disabled);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-10);
+  min-width: 0;
+}
+
+.optionLabel,
+.description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Options with a description grow to two lines. */
+.twoLine {
+  height: auto;
+  min-height: var(--ix-dropdown-item--height);
+  padding-block: var(--si-sys-sizing-spacing-y-20);
+}
+
+.description {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+.optionDisabled .description {
+  color: inherit;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  height: var(--ix-dropdown-item--height);
+  padding: 0 var(--si-sys-sizing-spacing-x-60);
+  color: var(--si-sys-color-text-secondary);
+}
+
+.valueIcon {
+  flex: none;
+}
+
+/* The hidden control that carries `required` into native form validation. */
+.validity {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}

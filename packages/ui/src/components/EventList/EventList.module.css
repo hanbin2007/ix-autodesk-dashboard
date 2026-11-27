@@ -1,0 +1,197 @@
+/* iX 6 ix-event-list / ix-event-list-item: 8px status edge, framed row, optional chevron. */
+.list {
+  --ix-event-list-item--height: var(--si-sys-sizing-size-90);
+  --ix-event-list-row--height--large: var(--si-sys-sizing-size-130);
+  --ix-event-list-item--border-radius: 0.25rem;
+  --ix-event-list-item--margin-bottom: var(--si-sys-sizing-spacing-y-40);
+  --ix-event-list-item--transition-duration: var(--theme-default-time);
+  --ix-event-list-item-indicator--width: var(--si-sys-sizing-spacing-x-40);
+  --ix-event-list-item-container--padding-left: var(--si-sys-sizing-spacing-x-60);
+  --ix-event-list-item-event-content--padding-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-event-list-item-chevron-icon--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-event-list-item-chevron-icon--opacity: 0.6;
+  --ix-event-list-item-container--border-width: calc(var(--si-sys-sizing-border-width-default) * 0.992);
+  --ix-event-list-item-empty-indicator--border: var(--si-sys-sizing-border-width-default) solid
+    var(--si-sys-color-border-4);
+  /* Without item-height, rows are at least one line high and grow with their content. */
+  --_height: auto;
+  --_max-height: none;
+  --_min-height: var(--ix-event-list-item--height);
+  --_content-padding: var(--si-sys-sizing-spacing-y-40);
+  --_white-space: normal;
+
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sizeS {
+  --_height: var(--ix-event-list-item--height);
+  --_max-height: var(--ix-event-list-item--height);
+  --_content-padding: 0;
+  --_white-space: nowrap;
+}
+.sizeL {
+  --_height: var(--ix-event-list-row--height--large);
+  --_max-height: var(--ix-event-list-row--height--large);
+  --_min-height: var(--ix-event-list-row--height--large);
+  --_content-padding: 0;
+  --_white-space: normal;
+}
+
+.compact {
+  --ix-event-list-item--border-radius: 0;
+  --ix-event-list-item--margin-bottom: 0;
+}
+
+.item {
+  min-width: 0;
+  margin-bottom: var(--ix-event-list-item--margin-bottom);
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+
+/* Variant colors. */
+.outline {
+  --_bg: transparent;
+  --_border: var(--si-sys-color-border-3);
+  --_bg-hover: var(--si-sys-color-background-hover);
+  --_bg-active: var(--si-sys-color-background-selected);
+  --_bg-selected: var(--si-sys-color-background-selected);
+  --_border-selected: var(--si-sys-color-border-accent-hover);
+  --_border-disabled: var(--si-sys-color-border-4);
+}
+.filled {
+  --_bg: var(--si-sys-color-background-1);
+  --_border: transparent;
+  --_bg-hover: var(--si-sys-color-background-hover);
+  --_bg-active: var(--si-sys-color-background-selected);
+  --_bg-selected: var(--si-sys-color-background-selected);
+  --_border-selected: var(--si-sys-color-border-accent-hover);
+  --_border-disabled: transparent;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: var(--_height);
+  min-height: var(--_min-height);
+  max-height: var(--_max-height);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ix-event-list-item--border-radius);
+  background-color: var(--_bg);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  text-align: start;
+  /* iX .event-list-item: every property over --theme-default-time, CSS ease. */
+  transition: var(--ix-event-list-item--transition-duration);
+}
+button.row {
+  cursor: pointer;
+}
+.clickable:not(.selected):not(.disabled) .row:hover {
+  background-color: var(--_bg-hover);
+}
+.clickable:not(.selected):not(.disabled) .row:active {
+  background-color: var(--_bg-active);
+}
+
+/* The status edge. */
+.indicator {
+  flex: none;
+  align-self: stretch;
+  width: var(--ix-event-list-item-indicator--width);
+  min-width: var(--ix-event-list-item-indicator--width);
+  max-width: var(--ix-event-list-item-indicator--width);
+  border-top-left-radius: var(--ix-event-list-item--border-radius);
+  border-bottom-left-radius: var(--ix-event-list-item--border-radius);
+}
+.indicatorEmpty {
+  border: var(--ix-event-list-item-empty-indicator--border);
+  border-right: none;
+}
+
+.success {
+  background-color: var(--si-sys-color-background-success);
+}
+.information {
+  background-color: var(--si-sys-color-background-information);
+}
+.caution {
+  background-color: var(--si-sys-color-background-caution);
+}
+.warning {
+  background-color: var(--si-sys-color-background-warning);
+}
+.danger {
+  background-color: var(--si-sys-color-background-danger);
+}
+.critical {
+  background-color: var(--si-sys-color-background-critical);
+}
+.neutral {
+  background-color: var(--si-sys-color-background-neutral);
+}
+
+.container {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  min-width: 0;
+  padding-left: var(--ix-event-list-item-container--padding-left);
+  overflow: hidden;
+  border: var(--ix-event-list-item-container--border-width) solid var(--_border);
+  border-left: none;
+  border-radius: 0 var(--ix-event-list-item--border-radius) var(--ix-event-list-item--border-radius) 0;
+}
+
+/* Children stack and center vertically (iX slots one block into a centered row). */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  padding-block: var(--_content-padding);
+  padding-inline-end: var(--ix-event-list-item-event-content--padding-inline-end);
+  overflow: hidden;
+  white-space: var(--_white-space);
+}
+.sizeS .content > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  margin-right: var(--ix-event-list-item-chevron-icon--margin-right);
+  opacity: var(--ix-event-list-item-chevron-icon--opacity);
+}
+
+.selected .container {
+  border-color: var(--_border-selected);
+  background-color: var(--_bg-selected);
+}
+
+.disabled .row {
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+.disabled .container {
+  border-color: var(--_border-disabled);
+}
+.disabled .indicator {
+  opacity: 0.4;
+}

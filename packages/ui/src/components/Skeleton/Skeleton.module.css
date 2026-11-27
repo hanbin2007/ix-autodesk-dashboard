@@ -1,0 +1,27 @@
+.skeleton {
+  display: block;
+  background: var(--si-sys-color-background-hover);
+  animation: pulse var(--theme-x-slow-time) ease-in-out infinite alternate;
+}
+
+.text {
+  height: 0.875rem;
+  border-radius: var(--si-sys-sizing-border-radius-xs);
+}
+
+.rect {
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+}
+
+.circle {
+  border-radius: var(--si-sys-sizing-border-radius-full);
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}

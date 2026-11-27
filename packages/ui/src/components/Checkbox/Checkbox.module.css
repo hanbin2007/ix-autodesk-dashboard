@@ -1,0 +1,199 @@
+/* iX checkbox: a 20 px box with a 24 px target, 2 px radius, label 6 px to the right. */
+.checkbox {
+  --ix-checkbox-checkmark--color: var(--si-sys-color-text-on-accent);
+  --ix-checkbox--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-checkbox--background--checked: var(--si-sys-color-background-accent);
+  --ix-checkbox--background--checked--active: var(--si-sys-color-background-accent-active);
+  --ix-checkbox--background--checked--disabled: var(--si-sys-color-text-disabled);
+  --ix-checkbox--background--checked--hover: var(--si-sys-color-background-accent-hover);
+  --ix-checkbox--border-color--checked: rgba(0, 0, 0, 0);
+  --ix-checkbox--border-color--checked--active: rgba(0, 0, 0, 0);
+  --ix-checkbox--border-color--checked--disabled: rgba(0, 0, 0, 0);
+  --ix-checkbox--border-color--checked--hover: rgba(0, 0, 0, 0);
+  --ix-checkbox--background--unchecked: var(--si-sys-color-background-1);
+  --ix-checkbox--background--unchecked--active: var(--si-sys-color-background-selected);
+  --ix-checkbox--background--unchecked--disabled: rgba(0, 0, 0, 0);
+  --ix-checkbox--background--unchecked--hover: var(--si-sys-color-background-hover);
+  --ix-checkbox--border-color--unchecked: var(--si-sys-color-border-2);
+  --ix-checkbox--border-color--unchecked--active: var(--si-sys-color-border-2);
+  --ix-checkbox--border-color--unchecked--disabled: var(--si-sys-color-text-disabled);
+  --ix-checkbox--border-color--unchecked--hover: var(--si-sys-color-border-2);
+  --ix-checkbox-label--gap: var(--si-sys-sizing-spacing-x-30);
+  --ix-checkbox--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-checkbox--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-checkbox--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-checkbox--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-checkbox-button--size: var(--si-sys-sizing-size-60);
+  --ix-checkbox--target-size: var(--si-sys-sizing-size-70);
+  --ix-checkbox--size: var(--si-sys-sizing-size-60);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ix-checkbox-label--gap);
+  vertical-align: middle;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  cursor: pointer;
+}
+
+/* Validation states swap the colors, as iX does with ix-invalid, ix-warning and ix-info. */
+.invalid {
+  --ix-checkbox--background--checked: var(--si-sys-color-background-danger);
+  --ix-checkbox--background--checked--active: var(--si-sys-color-background-danger-active);
+  --ix-checkbox--background--checked--hover: var(--si-sys-color-background-danger-hover);
+  --ix-checkbox--border-color--unchecked: var(--si-sys-color-border-danger);
+  --ix-checkbox--border-color--unchecked--active: var(--si-sys-color-border-danger);
+  --ix-checkbox--border-color--unchecked--hover: var(--si-sys-color-border-danger);
+}
+.warning {
+  --ix-checkbox--background--checked: var(--si-sys-color-background-warning);
+  --ix-checkbox--background--checked--active: var(--si-sys-color-background-warning-active);
+  --ix-checkbox--background--checked--hover: var(--si-sys-color-background-warning-hover);
+  --ix-checkbox--border-color--checked: var(--si-sys-color-border-warning);
+  --ix-checkbox--border-color--checked--active: var(--si-sys-color-border-warning);
+  --ix-checkbox--border-color--checked--hover: var(--si-sys-color-border-warning);
+  --ix-checkbox--border-color--unchecked: var(--si-sys-color-border-warning);
+  --ix-checkbox--border-color--unchecked--active: var(--si-sys-color-border-warning);
+  --ix-checkbox--border-color--unchecked--hover: var(--si-sys-color-border-warning);
+}
+.info {
+  --ix-checkbox--background--checked: var(--si-sys-color-background-information);
+  --ix-checkbox--background--checked--active: var(--si-sys-color-background-information-active);
+  --ix-checkbox--background--checked--hover: var(--si-sys-color-background-information-hover);
+  --ix-checkbox--border-color--unchecked: var(--si-sys-color-border-information);
+  --ix-checkbox--border-color--unchecked--active: var(--si-sys-color-border-information);
+  --ix-checkbox--border-color--unchecked--hover: var(--si-sys-color-border-information);
+}
+
+.button {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-checkbox-button--size);
+  height: var(--ix-checkbox-button--size);
+}
+
+/* 24 px pointer target around the 20 px box. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--ix-checkbox-button--size) - var(--ix-checkbox--target-size)) / 2);
+}
+
+/* The real input sits on top, invisible, so it keeps native behavior and focus. */
+.input {
+  position: absolute;
+  z-index: 1;
+  width: var(--ix-checkbox--size);
+  height: var(--ix-checkbox--size);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ix-checkbox--size);
+  height: var(--ix-checkbox--size);
+  border: var(--ix-checkbox--border-width) solid var(--ix-checkbox--border-color--unchecked);
+  border-radius: var(--ix-checkbox--border-radius);
+  background-color: var(--ix-checkbox--background--unchecked);
+  pointer-events: none;
+}
+
+.check {
+  stroke: var(--ix-checkbox-checkmark--color);
+  visibility: hidden;
+}
+.dash {
+  fill: var(--ix-checkbox-checkmark--color);
+  visibility: hidden;
+}
+
+.checkbox:hover .control {
+  border-color: var(--ix-checkbox--border-color--unchecked--hover);
+  background-color: var(--ix-checkbox--background--unchecked--hover);
+}
+.checkbox:active .control {
+  border-color: var(--ix-checkbox--border-color--unchecked--active);
+  background-color: var(--ix-checkbox--background--unchecked--active);
+}
+
+.input:checked + .control,
+.input:indeterminate + .control {
+  border-color: var(--ix-checkbox--border-color--checked);
+  background-color: var(--ix-checkbox--background--checked);
+}
+.checkbox:hover .input:checked + .control,
+.checkbox:hover .input:indeterminate + .control {
+  border-color: var(--ix-checkbox--border-color--checked--hover);
+  background-color: var(--ix-checkbox--background--checked--hover);
+}
+.checkbox:active .input:checked + .control,
+.checkbox:active .input:indeterminate + .control {
+  border-color: var(--ix-checkbox--border-color--checked--active);
+  background-color: var(--ix-checkbox--background--checked--active);
+}
+
+.input:checked + .control .check,
+.input:indeterminate + .control .dash {
+  visibility: visible;
+}
+.input:indeterminate + .control .check {
+  visibility: hidden;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+.input:focus-visible + .control {
+  outline: var(--ix-checkbox--outline-width--focus) solid var(--ix-checkbox--outline-color--focus);
+  outline-offset: var(--ix-checkbox--outline-offset--focus);
+}
+
+.label {
+  min-width: 0;
+}
+
+.checkbox.disabled {
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+.checkbox.disabled .control {
+  border-color: var(--ix-checkbox--border-color--unchecked--disabled);
+  background-color: var(--ix-checkbox--background--unchecked--disabled);
+}
+.checkbox.disabled .input:checked + .control,
+.checkbox.disabled .input:indeterminate + .control {
+  border-color: var(--ix-checkbox--border-color--checked--disabled);
+  background-color: var(--ix-checkbox--background--checked--disabled);
+}
+
+/* Without a label the component is just the box (e.g. row selection in a table). */
+.labelLess {
+  gap: 0;
+}
+
+/* iX checkbox group. */
+.options {
+  --ix-checkbox-group-checkbox-container--gap: var(--si-sys-sizing-spacing-y-40);
+  --ix-checkbox-group-checkbox-container--margin: var(--si-sys-sizing-spacing-y-30) 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ix-checkbox-group-checkbox-container--gap);
+  margin: var(--ix-checkbox-group-checkbox-container--margin);
+}
+.row {
+  flex-direction: row;
+  align-items: center;
+}

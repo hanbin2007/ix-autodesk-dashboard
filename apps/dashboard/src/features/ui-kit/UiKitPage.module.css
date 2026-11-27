@@ -1,0 +1,301 @@
+/* Component gallery layout. Everything reads tokens so it follows the theme and density. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-110);
+  max-width: 1600px;
+}
+
+.pageHeader {
+  margin-bottom: 0;
+}
+
+.themeBar {
+  position: sticky;
+  top: calc(var(--ixa-header-height, 48px) + var(--si-sys-sizing-spacing-y-40));
+  z-index: var(--theme-z-index-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+  margin-top: calc(-1 * var(--si-sys-sizing-spacing-y-80));
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+  border: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  background: var(--si-sys-color-background-1);
+}
+
+.densityToggle {
+  gap: var(--si-sys-sizing-spacing-x-50);
+}
+
+/* Demo cards */
+.demoBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-60);
+}
+
+.bareDemo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-50);
+}
+
+.bareHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-10);
+}
+
+.demoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-60);
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  min-width: 0;
+}
+
+.rowLabel {
+  flex: none;
+  width: 96px;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+/* Sentence case for labels made from prop values ("filled", "subtle-primary"). */
+.rowLabel::first-letter {
+  text-transform: uppercase;
+}
+
+.themeBar .rowLabel {
+  width: auto;
+}
+
+.note {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.mono {
+  font: var(--si-sys-typography-code-sm);
+}
+
+/* The details inside a CardAccordion: the accordion adds no padding of its own (iX). */
+.accordionDetails {
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+}
+
+.spacerTop {
+  margin-top: var(--si-sys-sizing-spacing-y-60);
+}
+
+/* Typography */
+.typeList {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--si-sys-sizing-spacing-x-60);
+  padding: var(--si-sys-sizing-spacing-y-40) 0;
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+}
+
+.typeName {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-code-sm);
+}
+
+/* Color swatches */
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+}
+
+.swatchColor {
+  height: 44px;
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+}
+
+.textSample {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--si-sys-sizing-spacing-x-40);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  font: var(--si-sys-typography-h4);
+}
+
+.swatchMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--si-sys-sizing-spacing-y-30) var(--si-sys-sizing-spacing-x-40);
+}
+
+.swatchName {
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-code-sm);
+  overflow-wrap: anywhere;
+}
+
+.swatchValue {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50);
+}
+
+.statusPair {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+}
+
+.statusFill,
+.statusSubtle {
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-50);
+  font: var(--si-sys-typography-body-sbold);
+}
+
+.statusSubtle {
+  font: var(--si-sys-typography-body-sm);
+  text-transform: capitalize;
+}
+
+/* Forms */
+.formColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-80);
+}
+
+.nested {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-10);
+  padding-left: var(--si-sys-sizing-spacing-x-80);
+}
+
+/* Display */
+.eventTitle {
+  font: var(--si-sys-typography-body-sbold);
+}
+
+/* One-line event row (item height S): title truncates, time stays at the end. */
+.eventLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-x-60);
+  min-width: 0;
+}
+
+.eventLine > .eventTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventLine > .note {
+  flex: none;
+}
+
+.listCaption {
+  margin-bottom: var(--si-sys-sizing-spacing-y-40);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.circleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60);
+}
+
+/* KPIs side by side in one card, tops aligned. */
+.kpiStrip {
+  align-items: start;
+}
+
+/* Data */
+.tableToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+}
+
+.tableToolbar > :first-child {
+  width: min(320px, 100%);
+}
+
+.toolbarEnd {
+  margin-left: auto;
+}
+
+.tabPanel {
+  padding: var(--si-sys-sizing-spacing-y-60) 0 0;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-paragraph);
+}
+
+.drawerHeading {
+  margin-bottom: var(--si-sys-sizing-spacing-y-40);
+}
+
+/* Charts */
+.chartControls {
+  justify-content: flex-start;
+}
+
+@media (max-width: 767px) {
+  .typeRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--si-sys-sizing-spacing-y-20);
+  }
+
+  .demoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--si-sys-sizing-spacing-y-30);
+  }
+
+  .rowLabel {
+    width: auto;
+  }
+
+  .themeBar {
+    position: static;
+  }
+}

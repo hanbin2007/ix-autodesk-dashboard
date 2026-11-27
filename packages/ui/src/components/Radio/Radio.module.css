@@ -1,0 +1,193 @@
+/* iX radio group: 8 px between rows, 16 px between columns, 6 px above and below. */
+.options {
+  --ix-radio-group-checkbox-container--gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+  --ix-radio-group-checkbox-container--margin: var(--si-sys-sizing-spacing-y-30) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ix-radio-group-checkbox-container--gap);
+  margin: var(--ix-radio-group-checkbox-container--margin);
+}
+.vertical {
+  flex-direction: column;
+}
+.horizontal {
+  flex-direction: row;
+}
+
+/* iX radio: a 20 px circle with a 24 px target and an 8 px dot. */
+.radio {
+  --ix-radio-checkmark--background: var(--si-sys-color-text-on-accent);
+  --ix-radio--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-radio--background--checked: var(--si-sys-color-background-accent);
+  --ix-radio--background--checked--active: var(--si-sys-color-background-accent-active);
+  --ix-radio--background--checked--disabled: var(--si-sys-color-text-disabled);
+  --ix-radio--background--checked--hover: var(--si-sys-color-background-accent-hover);
+  --ix-radio--border-color--checked: rgba(0, 0, 0, 0);
+  --ix-radio--border-color--checked--active: rgba(0, 0, 0, 0);
+  --ix-radio--border-color--checked--disabled: rgba(0, 0, 0, 0);
+  --ix-radio--border-color--checked--hover: rgba(0, 0, 0, 0);
+  --ix-radio--background--unchecked: var(--si-sys-color-background-1);
+  --ix-radio--background--unchecked--active: var(--si-sys-color-background-selected);
+  --ix-radio--background--unchecked--disabled: rgba(0, 0, 0, 0);
+  --ix-radio--background--unchecked--hover: var(--si-sys-color-background-hover);
+  --ix-radio--border-color--unchecked: var(--si-sys-color-border-2);
+  --ix-radio--border-color--unchecked--active: var(--si-sys-color-border-2);
+  --ix-radio--border-color--unchecked--disabled: var(--si-sys-color-text-disabled);
+  --ix-radio--border-color--unchecked--hover: var(--si-sys-color-border-2);
+  --ix-radio--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-radio--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-radio--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-radio-checkmark--border-radius: var(--si-sys-sizing-border-radius-full);
+  --ix-radio-checkmark--size: var(--si-sys-sizing-size-60);
+  --ix-radio-button--size: var(--si-sys-sizing-size-60);
+  --ix-radio--target-size: var(--si-sys-sizing-size-70);
+  --ix-radio-selection-indicator--size: calc(var(--ix-radio-checkmark--size) * 0.4);
+  --ix-radio--margin: var(--si-sys-sizing-spacing-y-10) 0 var(--si-sys-sizing-spacing-y-10)
+    var(--si-sys-sizing-spacing-x-40);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  cursor: pointer;
+}
+
+/* Validation states of the group (iX ix-invalid, ix-warning, ix-info). */
+.invalid {
+  --ix-radio--background--checked: var(--si-sys-color-background-danger);
+  --ix-radio--background--checked--active: var(--si-sys-color-background-danger-active);
+  --ix-radio--background--checked--hover: var(--si-sys-color-background-danger-hover);
+  --ix-radio--border-color--unchecked: var(--si-sys-color-border-danger);
+  --ix-radio--border-color--unchecked--active: var(--si-sys-color-border-danger);
+  --ix-radio--border-color--unchecked--hover: var(--si-sys-color-border-danger);
+}
+.warning {
+  --ix-radio--background--checked: var(--si-sys-color-background-warning);
+  --ix-radio--background--checked--active: var(--si-sys-color-background-warning-active);
+  --ix-radio--background--checked--hover: var(--si-sys-color-background-warning-hover);
+  --ix-radio--border-color--checked: var(--si-sys-color-border-warning);
+  --ix-radio--border-color--checked--active: var(--si-sys-color-border-warning);
+  --ix-radio--border-color--checked--hover: var(--si-sys-color-border-warning);
+  --ix-radio--border-color--unchecked: var(--si-sys-color-border-warning);
+  --ix-radio--border-color--unchecked--active: var(--si-sys-color-border-warning);
+  --ix-radio--border-color--unchecked--hover: var(--si-sys-color-border-warning);
+}
+.info {
+  --ix-radio--background--checked: var(--si-sys-color-background-information);
+  --ix-radio--background--checked--active: var(--si-sys-color-background-information-active);
+  --ix-radio--background--checked--hover: var(--si-sys-color-background-information-hover);
+  --ix-radio--border-color--unchecked: var(--si-sys-color-border-information);
+  --ix-radio--border-color--unchecked--active: var(--si-sys-color-border-information);
+  --ix-radio--border-color--unchecked--hover: var(--si-sys-color-border-information);
+}
+
+.button {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-radio-button--size);
+  height: var(--ix-radio-button--size);
+}
+
+/* 24 px pointer target around the 20 px circle. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--ix-radio-button--size) - var(--ix-radio--target-size)) / 2);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ix-radio-checkmark--size);
+  height: var(--ix-radio-checkmark--size);
+  border: var(--ix-radio--border-width) solid var(--ix-radio--border-color--unchecked);
+  border-radius: var(--ix-radio-checkmark--border-radius);
+  background-color: var(--ix-radio--background--unchecked);
+  pointer-events: none;
+}
+
+.dot {
+  width: var(--ix-radio-selection-indicator--size);
+  height: var(--ix-radio-selection-indicator--size);
+  border-radius: var(--ix-radio-checkmark--border-radius);
+  background-color: var(--ix-radio-checkmark--background);
+  visibility: hidden;
+}
+
+.radio:hover .control {
+  border-color: var(--ix-radio--border-color--unchecked--hover);
+  background-color: var(--ix-radio--background--unchecked--hover);
+}
+.radio:active .control {
+  border-color: var(--ix-radio--border-color--unchecked--active);
+  background-color: var(--ix-radio--background--unchecked--active);
+}
+
+.input:checked + .control {
+  border-color: var(--ix-radio--border-color--checked);
+  background-color: var(--ix-radio--background--checked);
+}
+.radio:hover .input:checked + .control {
+  border-color: var(--ix-radio--border-color--checked--hover);
+  background-color: var(--ix-radio--background--checked--hover);
+}
+.radio:active .input:checked + .control {
+  border-color: var(--ix-radio--border-color--checked--active);
+  background-color: var(--ix-radio--background--checked--active);
+}
+.input:checked + .control .dot {
+  visibility: visible;
+}
+
+.label {
+  min-width: 0;
+  margin: var(--ix-radio--margin);
+}
+
+/* iX rings the whole radio, circle and label. */
+.input:focus-visible {
+  outline: none;
+}
+.radio:has(.input:focus-visible) {
+  outline: var(--ix-radio--outline-width--focus) solid var(--ix-radio--outline-color--focus);
+  outline-offset: var(--ix-radio--outline-offset--focus);
+}
+@supports not selector(:has(*)) {
+  .input:focus-visible + .control {
+    outline: var(--ix-radio--outline-width--focus) solid var(--ix-radio--outline-color--focus);
+    outline-offset: var(--ix-radio--outline-offset--focus);
+  }
+}
+
+.radio.disabled {
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+.radio.disabled .control {
+  border-color: var(--ix-radio--border-color--unchecked--disabled);
+  background-color: var(--ix-radio--background--unchecked--disabled);
+}
+.radio.disabled .input:checked + .control {
+  border-color: var(--ix-radio--border-color--checked--disabled);
+  background-color: var(--ix-radio--background--checked--disabled);
+}

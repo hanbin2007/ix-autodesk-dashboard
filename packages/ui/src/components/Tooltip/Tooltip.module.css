@@ -1,0 +1,74 @@
+/* Tooltip: iX ix-tooltip. Background-3 bubble with shadow-40 and a 12px arrow, 12px from the anchor. */
+.tooltip {
+  --ix-tooltip--color: var(--si-sys-color-text-primary);
+  --ix-tooltip--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-tooltip--background: var(--si-sys-color-background-3);
+  --ix-tooltip-dialog--max-width: calc(
+    var(--si-sys-sizing-size-160) + var(--si-sys-sizing-spacing-x-100) + var(--si-sys-sizing-spacing-x-50)
+  );
+  --ix-tooltip-container--padding: var(--si-sys-sizing-spacing-y-30) var(--si-sys-sizing-spacing-x-50);
+  --ix-tooltip-icon--margin: var(--si-sys-sizing-spacing-y-10) var(--si-sys-sizing-spacing-x-20)
+    var(--si-sys-sizing-spacing-y-10) 0;
+  --ix-tooltip-container--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-tooltip-arrow--width: 12px;
+  --ix-tooltip-arrow--height: 12px;
+
+  z-index: var(--theme-z-index-tooltip);
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--ix-tooltip-dialog--max-width), var(--ixa-floating-available-width, 100vw));
+  height: fit-content;
+  padding: var(--ix-tooltip-container--padding);
+  border-radius: var(--ix-tooltip-container--border-radius);
+  background: var(--ix-tooltip--background);
+  color: var(--ix-tooltip--color);
+  box-shadow: var(--ix-tooltip--box-shadow);
+  font: var(--si-sys-typography-body);
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.content {
+  overflow: auto;
+}
+
+.title {
+  display: flex;
+  align-items: flex-start;
+}
+
+.titleIcon {
+  margin: var(--ix-tooltip-icon--margin);
+}
+
+/* The arrow: a rotated square in the bubble color, centered on the anchor. */
+.arrow {
+  position: absolute;
+  width: var(--ix-tooltip-arrow--width);
+  height: var(--ix-tooltip-arrow--height);
+}
+.arrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--ix-tooltip--background);
+  transform: rotate(45deg);
+}
+
+.top .arrow {
+  bottom: calc(var(--ix-tooltip-arrow--height) / -2);
+  left: calc(var(--_arrow) - var(--ix-tooltip-arrow--width) / 2);
+}
+.bottom .arrow {
+  top: calc(var(--ix-tooltip-arrow--height) / -2);
+  left: calc(var(--_arrow) - var(--ix-tooltip-arrow--width) / 2);
+}
+.left .arrow {
+  right: calc(var(--ix-tooltip-arrow--width) / -2);
+  top: calc(var(--_arrow) - var(--ix-tooltip-arrow--height) / 2);
+}
+.right .arrow {
+  left: calc(var(--ix-tooltip-arrow--width) / -2);
+  top: calc(var(--_arrow) - var(--ix-tooltip-arrow--height) / 2);
+}

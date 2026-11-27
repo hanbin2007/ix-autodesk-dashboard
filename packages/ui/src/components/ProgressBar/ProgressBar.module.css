@@ -1,0 +1,222 @@
+/* iX 6 ix-progress-indicator: label, linear bar or circle (+ slot), helper text with status icon. */
+.root {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-accent-hover);
+  --ix-progress-indicator-track--background: var(--si-sys-color-border-4);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-secondary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-text-secondary);
+  --ix-progress-indicator-label--color: var(--si-sys-color-text-secondary);
+  --ix-progress-indicator-progress-container--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-progress-indicator-linear-progress-container--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-progress-indicator-progress-bar--transition-duration: 0.3s;
+  --ix-progress-indicator-label--margin-bottom: var(--si-sys-sizing-spacing-y-20);
+  --ix-progress-indicator-helper-text--margin: var(--si-sys-sizing-spacing-y-20);
+  --ix-progress-indicator-helper-text--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-progress-indicator-icon--margin: var(--si-sys-sizing-spacing-y-10) var(--si-sys-sizing-spacing-x-10);
+  --ix-progress-indicator-linear-slot--min-width: var(--si-sys-sizing-size-80);
+  --ix-progress-indicator--margin: var(--si-sys-sizing-spacing-y-40);
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-30);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+}
+
+/* Sizes: bar height and the space around the bar. */
+.xs {
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-10);
+  --ix-progress-indicator--margin: var(--si-sys-sizing-spacing-y-20);
+}
+.sm {
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-20);
+  --ix-progress-indicator--margin: var(--si-sys-sizing-spacing-y-30);
+}
+.md {
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-30);
+}
+.lg {
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-50);
+}
+.xl {
+  --ix-progress-indicator--height: var(--si-sys-sizing-size-70);
+}
+
+/* Status colors: fill, track, helper text and helper icon. */
+.success {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-success);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-primary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-success);
+}
+.information {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-information);
+  --ix-progress-indicator-track--background: var(--si-sys-color-background-information-subtle);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-primary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-information);
+}
+.warning {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-warning);
+  --ix-progress-indicator-track--background: var(--si-sys-color-background-warning-subtle);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-primary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-warning);
+}
+.caution {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-caution);
+  --ix-progress-indicator-track--background: var(--si-sys-color-background-caution-subtle);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-primary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-caution);
+}
+.error {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-danger);
+  --ix-progress-indicator-track--background: var(--si-sys-color-background-danger-subtle);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-danger);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-danger);
+  --ix-progress-indicator-label--color: var(--si-sys-color-text-danger);
+}
+.critical {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-critical);
+  --ix-progress-indicator-track--background: var(--si-sys-color-background-critical-subtle);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-critical);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-border-critical);
+  --ix-progress-indicator-label--color: var(--si-sys-color-text-critical);
+}
+.neutral {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-background-neutral);
+}
+.paused {
+  --ix-progress-indicator-fill--background: var(--si-sys-color-border-1);
+  --ix-progress-indicator-helper--color: var(--si-sys-color-text-primary);
+  --ix-progress-indicator-helper-icon--color: var(--si-sys-color-text-secondary);
+}
+
+.label {
+  margin-bottom: var(--ix-progress-indicator-label--margin-bottom);
+  overflow: hidden;
+  color: var(--ix-progress-indicator-label--color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.container {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--ix-progress-indicator-progress-container--gap);
+  width: 100%;
+  margin: var(--ix-progress-indicator--margin) 0;
+}
+/* iX puts this margin outside the bar too; here it only separates the bar from its label and helper. */
+.container:first-child {
+  margin-top: 0;
+}
+.container:last-child {
+  margin-bottom: 0;
+}
+
+.track {
+  flex: 1;
+  min-width: 0;
+  height: var(--ix-progress-indicator--height);
+  overflow: hidden;
+  border-radius: var(--ix-progress-indicator-linear-progress-container--border-radius);
+  background-color: var(--ix-progress-indicator-track--background);
+}
+
+.bar {
+  height: 100%;
+  background-color: var(--ix-progress-indicator-fill--background);
+  /* iX .progress-bar: the width moves over 0.3s, CSS ease. */
+  transition: width var(--ix-progress-indicator-progress-bar--transition-duration) ease;
+}
+
+.slot {
+  flex: none;
+  min-width: var(--ix-progress-indicator-linear-slot--min-width);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Circular */
+.circular {
+  width: fit-content;
+  max-width: 100%;
+}
+.circular.align-center,
+.circular.align-right {
+  width: auto;
+}
+.circular .slot {
+  min-width: 0;
+}
+.align-center .container {
+  justify-content: center;
+}
+.align-right .container {
+  justify-content: flex-end;
+}
+
+.circleWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle {
+  display: block;
+  transform: rotate(-90deg);
+}
+.circleTrack {
+  stroke: var(--ix-progress-indicator-track--background);
+}
+.circleProgress {
+  stroke: var(--ix-progress-indicator-fill--background);
+  /* No transition: iX's circular indicator sets the new dash offset at once. */
+}
+
+.inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--si-sys-typography-body-sm-sbold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.xl .inside {
+  font: var(--si-sys-typography-body-sbold);
+}
+
+.helper {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-progress-indicator-helper-text--gap);
+  margin-top: var(--ix-progress-indicator-helper-text--margin);
+  color: var(--ix-progress-indicator-helper--color);
+}
+.align-center .helper {
+  justify-content: center;
+  text-align: center;
+}
+.align-right .helper {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.helperIcon {
+  margin: var(--ix-progress-indicator-icon--margin);
+  color: var(--ix-progress-indicator-helper-icon--color);
+}
+
+.helperTextContent {
+  min-width: 0;
+}
+
+/* iX keeps its fixed 0.3s under reduced motion; this framework turns it off (deliberate). */
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

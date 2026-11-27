@@ -1,0 +1,82 @@
+/* iX number input: the iX input with two 16 px stepper buttons (subtle-tertiary, minus and plus)
+ * at the end of the field. The field look itself comes from Input. */
+.numberInput {
+  --ix-input-show-stepper-buttons--min-width: var(--si-sys-sizing-size-130);
+  --ix-input-end-container--inset: var(--si-sys-sizing-spacing-x-20);
+  --ix-input-end-container--margin-right: var(--si-sys-sizing-spacing-x-40);
+}
+
+/* iX keeps a field with stepper buttons at least size-130 wide (96 px, 80 px in compact density). */
+.withStepper {
+  min-width: var(--ix-input-show-stepper-buttons--min-width);
+}
+
+/* The browser's own spin buttons: iX shows them only when its stepper buttons are off. */
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  margin-left: var(--si-sys-sizing-spacing-x-10);
+}
+.withStepper .input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.withStepper .input::-webkit-inner-spin-button,
+.withStepper .input::-webkit-outer-spin-button {
+  display: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* iX number-stepper-container: the two buttons side by side, the last one 4 px from the border. */
+.stepper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  margin-inline-end: calc(
+    var(--ix-input-end-container--inset) - var(--ix-input-end-container--margin-right) -
+      var(--si-sys-sizing-border-width-default)
+  );
+}
+
+.stepButton {
+  flex: none;
+}
+
+/* showTextAsTooltip: the message row stays for screen readers but is shown as a tooltip. */
+.tooltipAnchor {
+  display: block;
+  min-width: 0;
+}
+.tooltipMode > :last-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tooltipText {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--si-sys-sizing-spacing-y-20);
+}
+.tooltipText > svg {
+  flex: none;
+  margin: var(--si-sys-sizing-spacing-y-10);
+}
+.tip-invalid {
+  color: var(--si-sys-color-background-danger);
+}
+.tip-warning {
+  color: var(--si-sys-color-background-warning);
+}
+.tip-info {
+  color: var(--si-sys-color-background-information);
+}
+.tip-valid {
+  color: var(--si-sys-color-background-success);
+}

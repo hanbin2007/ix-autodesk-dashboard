@@ -1,0 +1,195 @@
+/* iX 6 ix-card / ix-card-title / ix-card-content. Private --ix-card* properties keep iX's defaults. */
+.card {
+  --ix-card--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-card--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-card--strip-height: var(--si-sys-sizing-border-width-emphasis);
+  --ix-card--background--base: transparent;
+  --ix-card--background--base--hover: var(--si-sys-color-background-hover);
+  --ix-card--background--base--active: var(--si-sys-color-background-active);
+  --ix-card--background--base--selected: var(--si-sys-color-background-active);
+  --ix-card--border-color--base: var(--si-sys-color-border-3);
+  --ix-card--border-color--base--selected: var(--si-sys-color-border-accent-active);
+  --ix-card--color--base: var(--si-sys-color-text-primary);
+  --ix-card--background--filled: var(--si-sys-color-background-1);
+  --ix-card--background--filled--hover: var(--si-sys-color-background-hover);
+  --ix-card--background--filled--active: var(--si-sys-color-background-active);
+  --ix-card--background--filled--selected: var(--si-sys-color-background-active);
+  --ix-card--status-color: transparent;
+  --ix-card-title--margin-top: var(--si-sys-sizing-spacing-y-20);
+  --ix-card-title--margin-bottom: var(--si-sys-sizing-spacing-y-20);
+  --ix-card-title--gap: var(--si-sys-sizing-spacing-x-60);
+  --ix-card-title-title-actions--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-card-content-content-wrapper--gap: var(--si-sys-sizing-spacing-y-40);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* The frame is always 1px so selecting a filled card doesn't shift its content;
+     on a filled card it takes the surface color, like iX's zero-width frame. */
+  border: var(--ix-card--border-width) solid var(--ix-card--border-color);
+  border-radius: var(--ix-card--border-radius);
+  background: var(--ix-card--background);
+  color: var(--ix-card--color--base);
+  list-style: none;
+  /* No transition: iX card.css changes hover, active and selected surfaces at once. */
+}
+
+.fill {
+  height: 100%;
+}
+
+.outline {
+  --ix-card--background: var(--ix-card--background--base);
+  --ix-card--border-color: var(--ix-card--border-color--base);
+}
+
+.filled {
+  --ix-card--background: var(--ix-card--background--filled);
+  --ix-card--border-color: var(--ix-card--background--filled);
+}
+
+/* Status variants: a 4px strip in the status color along the top edge (over the frame). */
+.card-danger {
+  --ix-card--status-color: var(--si-sys-color-border-danger);
+}
+.card-warning {
+  --ix-card--status-color: var(--si-sys-color-border-warning);
+}
+.card-caution {
+  --ix-card--status-color: var(--si-sys-color-border-caution);
+}
+.card-information {
+  --ix-card--status-color: var(--si-sys-color-border-information);
+}
+.card-accent {
+  --ix-card--status-color: var(--si-sys-color-border-accent);
+}
+.card-critical {
+  --ix-card--status-color: var(--si-sys-color-border-critical);
+}
+.card-success {
+  --ix-card--status-color: var(--si-sys-color-border-success);
+}
+.card-neutral {
+  --ix-card--status-color: var(--si-sys-color-border-neutral);
+}
+
+.status::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--ix-card--border-width));
+  left: calc(-1 * var(--ix-card--border-width));
+  right: calc(-1 * var(--ix-card--border-width));
+  z-index: 1;
+  height: var(--ix-card--strip-height);
+  border-radius: var(--ix-card--border-radius) var(--ix-card--border-radius) 0 0;
+  background-color: var(--ix-card--status-color);
+  pointer-events: none;
+}
+
+.clickable {
+  cursor: pointer;
+}
+.clickable.outline:hover {
+  --ix-card--background: var(--ix-card--background--base--hover);
+}
+.clickable.outline:active {
+  --ix-card--background: var(--ix-card--background--base--active);
+}
+.clickable.filled:hover {
+  --ix-card--background: var(--ix-card--background--filled--hover);
+  --ix-card--border-color: var(--ix-card--background--filled--hover);
+}
+.clickable.filled:active {
+  --ix-card--background: var(--ix-card--background--filled--active);
+  --ix-card--border-color: var(--ix-card--background--filled--active);
+}
+
+/* Selected: accent frame on the active surface. Hovering still shows the hover surface, as in iX. */
+.selected.outline {
+  --ix-card--background: var(--ix-card--background--base--selected);
+  --ix-card--border-color: var(--ix-card--border-color--base--selected);
+}
+.selected.filled,
+.selected.filled.clickable:hover,
+.selected.filled.clickable:active {
+  --ix-card--border-color: var(--ix-card--border-color--base--selected);
+}
+.selected.filled {
+  --ix-card--background: var(--ix-card--background--filled--selected);
+}
+
+/* ix-card-title, placed at the top of the card's content padding. */
+.header {
+  padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60) 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-card-title--gap);
+  width: 100%;
+  margin-top: var(--ix-card-title--margin-top);
+  margin-bottom: var(--ix-card-title--margin-bottom);
+}
+
+.headerIcon {
+  flex: none;
+  margin-right: calc(var(--si-sys-sizing-spacing-x-40) - var(--ix-card-title--gap));
+  color: var(--si-sys-color-text-primary);
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-10);
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--si-sys-color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ix-card-title-title-actions--gap);
+  margin-left: auto;
+}
+
+/* ix-card-content: 16px padding, children stacked with an 8px gap. */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ix-card-content-content-wrapper--gap);
+  min-width: 0;
+  padding: var(--ix-card-content--padding, var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60));
+}
+
+/* Title then content read as one ix-card-content: title margin + the 8px content gap. */
+.header + .content {
+  padding-top: var(--ix-card-content-content-wrapper--gap);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-40);
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+  border-top: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}

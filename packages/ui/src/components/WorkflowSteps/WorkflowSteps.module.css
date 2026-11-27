@@ -1,0 +1,265 @@
+/* iX 6 ix-workflow-steps + ix-workflow-step. Private --ix-workflow-step* properties keep iX's defaults. */
+
+/* ix-workflow-steps */
+.steps {
+  --ix-workflow-steps--min-width: var(--si-sys-sizing-size-80);
+
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: var(--ix-workflow-steps--min-width);
+  height: fit-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stepsVertical {
+  flex-direction: column;
+}
+
+/* ix-workflow-step (host) */
+.host {
+  --ix-workflow-step-line--background--warning: var(--si-sys-color-text-warning);
+  --ix-workflow-step-line--background--success: var(--si-sys-color-text-success);
+  --ix-workflow-step-line--background--error: var(--si-sys-color-text-danger);
+  --ix-workflow-step--background: rgba(0, 0, 0, 0);
+  --ix-workflow-step--background--active: var(--si-sys-color-background-accent-secondary-active);
+  --ix-workflow-step--background--disabled: rgba(0, 0, 0, 0);
+  --ix-workflow-step--background--hover: var(--si-sys-color-background-hover);
+  --ix-workflow-step--background--selected: var(--si-sys-color-background-accent-secondary-active);
+  --ix-workflow-step--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-workflow-step-icon-default--color: var(--si-sys-color-text-secondary);
+  --ix-workflow-step-icon-default--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-workflow-step-icon-default--color--selected: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-default--color--selected--hover: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-default--color--selected--active: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-done--color: var(--si-sys-color-text-accent);
+  --ix-workflow-step-icon-done--color--hover: var(--si-sys-color-text-accent-hover);
+  --ix-workflow-step-icon-done--color--active: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-error--color: var(--si-sys-color-text-danger);
+  --ix-workflow-step-icon-success--color: var(--si-sys-color-text-success);
+  --ix-workflow-step-icon-warning--color: var(--si-sys-color-text-warning);
+  --ix-workflow-step-icon-done--color--selected: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-done--color--selected--hover: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-done--color--selected--active: var(--si-sys-color-text-accent-active);
+  --ix-workflow-step-icon-status--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-workflow-step-step--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-workflow-step--border-radius: calc(var(--si-sys-sizing-border-radius-xs) / 2);
+  --ix-workflow-step--width--horizontal: calc(var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-x-90));
+  --ix-workflow-step--height: var(--si-sys-sizing-size-110);
+  --ix-workflow-step--min-width--horizontal: var(--si-sys-sizing-size-80);
+  --ix-workflow-step--min-height--horizontal: var(--si-sys-sizing-size-110);
+  --ix-workflow-step--max-width--horizontal: calc(var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-x-90));
+  --ix-workflow-step--min-width--vertical: var(--si-sys-sizing-size-110);
+  --ix-workflow-step--min-height--vertical: var(--si-sys-sizing-size-80);
+  --ix-workflow-step--max-height--vertical: calc(var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-y-90));
+  --ix-workflow-step-step--padding: calc(var(--si-sys-sizing-spacing-y-60) + var(--si-sys-sizing-spacing-y-10)) 0
+    var(--si-sys-sizing-spacing-y-40) 0;
+  --ix-workflow-step-text--margin-top: var(--si-sys-sizing-spacing-y-60);
+  --ix-workflow-step-text--padding: 0 var(--si-sys-sizing-spacing-x-40);
+  --ix-workflow-step-wrapper--padding-left--vertical: calc(
+    var(--si-sys-sizing-spacing-x-60) + var(--si-sys-sizing-spacing-x-10)
+  );
+  --ix-workflow-step-text--margin--vertical: 0 var(--si-sys-sizing-spacing-x-60);
+  --ix-workflow-step-line--height: var(--si-sys-sizing-size-10);
+  --ix-workflow-step-line--width: var(--si-sys-sizing-size-10);
+  --ix-workflow-step--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-workflow-step-step--outline-offset: calc(-1 * var(--ix-workflow-step--outline-width--focus));
+
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--ix-workflow-step--width--horizontal);
+  min-width: var(--ix-workflow-step--min-width--horizontal);
+  max-width: var(--ix-workflow-step--max-width--horizontal);
+  min-height: var(--ix-workflow-step--min-height--horizontal);
+  color: var(--si-sys-color-text-primary);
+}
+.hostVertical {
+  width: 100%;
+  min-width: var(--ix-workflow-step--min-width--vertical);
+  max-width: none;
+  height: var(--ix-workflow-step--height);
+  min-height: var(--ix-workflow-step--min-height--vertical);
+  max-height: var(--ix-workflow-step--max-height--vertical);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--ix-workflow-step-step--padding);
+  border-radius: var(--ix-workflow-step--border-radius);
+  background-color: var(--ix-workflow-step--background);
+  outline: none;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* The connector: each step draws its own segment through its icon, so neighbors join up. */
+.line {
+  width: 100%;
+  height: var(--ix-workflow-step-line--height);
+  background-color: var(--ix-workflow-step-icon-default--color);
+}
+.first,
+.last {
+  width: 50%;
+  margin: 0 0 0 auto;
+}
+.last {
+  margin: 0 auto 0 0;
+}
+.single {
+  width: 0;
+}
+.line.selected {
+  background-color: var(--ix-workflow-step-icon-default--color--selected);
+}
+.line.done {
+  background-color: var(--ix-workflow-step-icon-done--color);
+}
+.line.done.selected {
+  background-color: var(--ix-workflow-step-icon-done--color--selected);
+}
+.line.warning {
+  background-color: var(--ix-workflow-step-line--background--warning);
+}
+.line.success {
+  background-color: var(--ix-workflow-step-line--background--success);
+}
+.line.error {
+  background-color: var(--ix-workflow-step-line--background--error);
+}
+
+/* The 24 px status icon over a background-0 disc that hides the line behind it. */
+.iconWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--si-sys-sizing-icon-lg);
+  height: var(--si-sys-sizing-icon-lg);
+  transform: translate(-50%, -50%);
+}
+.vertical .iconWrapper {
+  left: calc(var(--ix-workflow-step-wrapper--padding-left--vertical) + var(--ix-workflow-step-line--width) / 2);
+}
+.iconWrapper > * {
+  position: absolute;
+}
+.mask {
+  color: var(--si-sys-color-background-0);
+}
+
+.statusIcon {
+  color: var(--ix-workflow-step-icon-default--color);
+}
+.statusIcon.success {
+  color: var(--ix-workflow-step-icon-success--color);
+}
+.statusIcon.done {
+  color: var(--ix-workflow-step-icon-done--color);
+}
+.statusIcon.warning {
+  color: var(--ix-workflow-step-icon-warning--color);
+}
+.statusIcon.error {
+  color: var(--ix-workflow-step-icon-error--color);
+}
+.step.selected .statusIcon.open {
+  color: var(--ix-workflow-step-icon-default--color--selected);
+}
+.step.selected .statusIcon.done {
+  color: var(--ix-workflow-step-icon-done--color--selected);
+}
+
+.text {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: var(--ix-workflow-step-text--margin-top);
+  padding: var(--ix-workflow-step-text--padding);
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Vertical: icon column on the left, text beside it. */
+.step.vertical {
+  flex-direction: row;
+  height: 100%;
+  padding: 0;
+}
+.vertical .wrapper {
+  width: auto;
+  height: 100%;
+  padding-left: var(--ix-workflow-step-wrapper--padding-left--vertical);
+}
+.vertical .line {
+  width: var(--ix-workflow-step-line--width);
+  height: 100%;
+}
+.vertical .first,
+.vertical .last {
+  height: 50%;
+  margin: auto 0 0 0;
+}
+.vertical .last {
+  margin: 0 0 auto 0;
+}
+.vertical .single {
+  width: 0;
+}
+.vertical .text {
+  width: auto;
+  margin: var(--ix-workflow-step-text--margin--vertical);
+  padding: 0;
+}
+
+.clickable {
+  cursor: pointer;
+}
+.clickable:hover {
+  --ix-workflow-step-icon-default--color--selected: var(--ix-workflow-step-icon-default--color--selected--hover);
+  --ix-workflow-step-icon-done--color: var(--ix-workflow-step-icon-done--color--hover);
+  --ix-workflow-step-icon-done--color--selected: var(--ix-workflow-step-icon-done--color--selected--hover);
+  background-color: var(--ix-workflow-step--background--hover);
+}
+.clickable:active {
+  --ix-workflow-step-icon-default--color--selected: var(--ix-workflow-step-icon-default--color--selected--active);
+  --ix-workflow-step-icon-done--color: var(--ix-workflow-step-icon-done--color--active);
+  --ix-workflow-step-icon-done--color--selected: var(--ix-workflow-step-icon-done--color--selected--active);
+  background-color: var(--ix-workflow-step--background--active);
+}
+.step:focus-visible {
+  outline: var(--ix-workflow-step--outline-width--focus) solid var(--ix-workflow-step-step--outline-color--focus);
+  outline-offset: var(--ix-workflow-step-step--outline-offset);
+}
+.step.selected {
+  background-color: var(--ix-workflow-step--background--selected);
+}
+
+.step.disabled {
+  background-color: var(--ix-workflow-step--background--disabled);
+  cursor: default;
+}
+.step.disabled .line {
+  background-color: var(--ix-workflow-step-icon-default--color--disabled) !important;
+}
+.step.disabled .text {
+  color: var(--ix-workflow-step--color--disabled);
+}
+.step.disabled .statusIcon {
+  color: var(--ix-workflow-step-icon-status--color--disabled);
+}

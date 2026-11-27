@@ -1,0 +1,334 @@
+/* iX 6 ix-badge (counter, dot, status-icon) with label badges in the iX pill look. */
+.badge {
+  --ix-badge--animation-duration: 2s;
+  --ix-badge--height: var(--si-sys-sizing-size-60);
+  --ix-badge--min-width: var(--si-sys-sizing-size-60);
+  --ix-badge--line-height: var(--si-sys-sizing-size-60);
+  --ix-badge-indicator--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-badge-indicator--outline-width: var(--si-sys-sizing-border-width-default);
+  --ix-badge-indicator--size: var(--si-sys-sizing-size-40);
+  --ix-badge-indicator--padding-inline: var(--si-sys-sizing-spacing-x-20);
+  --ix-badge-contrast-ring--color: var(--si-sys-color-background-0);
+  --ix-badge-status-icon--size: var(--si-sys-sizing-size-60);
+  --ix-pill--padding-inline: var(--si-sys-sizing-spacing-x-40);
+  --ix-pill-with-gap--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-pill--background--outline: var(--si-sys-color-background-accent-secondary);
+  --ix-badge--pulse-color: var(--_fill);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: var(--ix-badge-indicator--border-width) solid transparent;
+  border-radius: var(--si-sys-sizing-border-radius-full);
+  white-space: nowrap;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+/* Variant colors: fill and on-fill text, badge border, pill outline border and icon, subtle tint. */
+.accent {
+  --_fill: var(--si-sys-color-background-accent);
+  --_on: var(--si-sys-color-text-on-accent);
+  --_border: var(--si-sys-color-border-accent);
+  --_pill-border: var(--si-sys-color-border-accent);
+  --_pill-icon: var(--si-sys-color-text-accent);
+  --_subtle: var(--si-sys-color-background-selected);
+  --_text: var(--si-sys-color-text-primary);
+}
+.critical {
+  --_fill: var(--si-sys-color-background-critical);
+  --_on: var(--si-sys-color-text-on-critical);
+  --_border: var(--si-sys-color-border-critical);
+  --_pill-border: var(--si-sys-color-background-critical);
+  --_pill-icon: var(--si-sys-color-background-critical);
+  --_subtle: var(--si-sys-color-background-critical-subtle);
+  --_text: var(--si-sys-color-text-critical);
+}
+.danger {
+  --_fill: var(--si-sys-color-background-danger);
+  --_on: var(--si-sys-color-text-on-danger);
+  --_border: var(--si-sys-color-border-danger);
+  --_pill-border: var(--si-sys-color-background-danger);
+  --_pill-icon: var(--si-sys-color-background-danger);
+  --_subtle: var(--si-sys-color-background-danger-subtle);
+  --_text: var(--si-sys-color-text-danger);
+}
+.warning {
+  --_fill: var(--si-sys-color-background-warning);
+  --_on: var(--si-sys-color-text-on-warning);
+  --_border: var(--si-sys-color-border-warning);
+  --_pill-border: var(--si-sys-color-background-warning);
+  --_pill-icon: var(--si-sys-color-text-warning);
+  --_subtle: var(--si-sys-color-background-warning-subtle);
+  --_text: var(--si-sys-color-text-warning);
+}
+.caution {
+  --_fill: var(--si-sys-color-background-caution);
+  --_on: var(--si-sys-color-text-on-caution);
+  --_border: var(--si-sys-color-border-caution);
+  --_pill-border: var(--si-sys-color-background-caution);
+  --_pill-icon: var(--si-sys-color-text-caution);
+  --_subtle: var(--si-sys-color-background-caution-subtle);
+  --_text: var(--si-sys-color-text-caution);
+}
+.success {
+  --_fill: var(--si-sys-color-background-success);
+  --_on: var(--si-sys-color-text-on-success);
+  --_border: var(--si-sys-color-border-success);
+  --_pill-border: var(--si-sys-color-background-success);
+  --_pill-icon: var(--si-sys-color-background-success);
+  --_subtle: var(--si-sys-color-background-success-subtle);
+  --_text: var(--si-sys-color-text-success);
+}
+.information {
+  --_fill: var(--si-sys-color-background-information);
+  --_on: var(--si-sys-color-text-on-information);
+  --_border: var(--si-sys-color-border-information);
+  --_pill-border: var(--si-sys-color-background-information);
+  --_pill-icon: var(--si-sys-color-background-information);
+  --_subtle: var(--si-sys-color-background-information-subtle);
+  --_text: var(--si-sys-color-text-information);
+}
+.neutral {
+  --_fill: var(--si-sys-color-background-neutral);
+  --_on: var(--si-sys-color-text-on-neutral);
+  --_border: var(--si-sys-color-border-neutral);
+  --_pill-border: var(--si-sys-color-background-neutral);
+  --_pill-icon: var(--si-sys-color-background-neutral);
+  --_subtle: var(--si-sys-color-background-active);
+  --_text: var(--si-sys-color-text-primary);
+}
+
+.filled {
+  background-color: var(--_fill);
+  color: var(--_on);
+}
+.subtle {
+  background-color: var(--_subtle);
+  color: var(--_text);
+}
+.outline {
+  --ix-badge--pulse-color: var(--_border);
+  border-color: var(--_border);
+  background-color: transparent;
+  color: var(--si-sys-color-text-primary);
+}
+
+/* iX `border`: high-contrast ring on filled badges. */
+.border {
+  outline: var(--ix-badge-indicator--outline-width) solid var(--ix-badge-contrast-ring--color);
+  outline-offset: 0;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Label: the iX pill. 20px high, 8px inline padding, body text, 16px icon. */
+.type-label {
+  gap: var(--ix-pill-with-gap--gap);
+  height: max(var(--si-sys-sizing-size-60), var(--si-sys-sizing-size-60) + 1lh - 16px);
+  min-width: var(--ix-badge--min-width);
+  padding: 0 calc(var(--ix-pill--padding-inline) - var(--ix-badge-indicator--border-width));
+  font: var(--si-sys-typography-body);
+}
+.type-label.outline {
+  border-color: var(--_pill-border);
+  background-color: var(--ix-pill--background--outline);
+}
+.type-label.outline .icon {
+  color: var(--_pill-icon);
+}
+
+.icon {
+  flex: none;
+}
+
+/* Counter: 20px, 4px inline padding, bold figures. */
+.type-counter {
+  height: max(var(--ix-badge--height), 1lh);
+  min-width: var(--ix-badge--min-width);
+  padding: 0 calc(var(--ix-badge-indicator--padding-inline) - var(--ix-badge-indicator--border-width));
+  font: var(--si-sys-typography-body-sbold);
+  font-weight: var(--si-ref-typography-font-weight-bold);
+  line-height: max(var(--ix-badge--line-height), 1.2em);
+  font-variant-numeric: tabular-nums;
+}
+.type-counter .text {
+  line-height: max(var(--ix-badge--line-height), 1.2em);
+}
+
+/* Dot: 12px. */
+.type-dot {
+  width: var(--ix-badge-indicator--size);
+  height: var(--ix-badge-indicator--size);
+  min-width: var(--ix-badge-indicator--size);
+  min-height: var(--ix-badge-indicator--size);
+  padding: 0;
+}
+
+/* Status icon: the glyph on a plate in the contrast color (filled), or the outline glyph. */
+.type-status-icon,
+.type-status-icon.filled,
+.type-status-icon.outline,
+.type-status-icon.subtle {
+  width: var(--ix-badge-status-icon--size);
+  height: var(--ix-badge-status-icon--size);
+  min-width: var(--ix-badge-status-icon--size);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.statusStack {
+  position: relative;
+  display: block;
+  width: var(--ix-badge-status-icon--size);
+  height: var(--ix-badge-status-icon--size);
+}
+.statusStack .statusIcon {
+  position: absolute;
+  inset: 0;
+}
+
+.statusIcon {
+  width: var(--ix-badge-status-icon--size);
+  height: var(--ix-badge-status-icon--size);
+}
+
+.glyph-danger,
+.glyph-error {
+  --_glyph: var(--si-sys-color-background-danger);
+  --_plate: var(--si-sys-color-text-on-danger);
+  --_line: var(--si-sys-color-text-danger);
+}
+.glyph-critical {
+  --_glyph: var(--si-sys-color-background-critical);
+  --_plate: var(--si-sys-color-text-on-critical);
+  --_line: var(--si-sys-color-text-critical);
+}
+.glyph-warning {
+  --_glyph: var(--si-sys-color-background-warning);
+  --_plate: var(--si-sys-color-text-on-warning);
+  --_line: var(--si-sys-color-text-warning);
+}
+.glyph-caution {
+  --_glyph: var(--si-sys-color-background-caution);
+  --_plate: var(--si-sys-color-text-on-caution);
+  --_line: var(--si-sys-color-text-caution);
+}
+.glyph-information {
+  --_glyph: var(--si-sys-color-background-information);
+  --_plate: var(--si-sys-color-text-on-information);
+  --_line: var(--si-sys-color-text-information);
+}
+.glyph-success {
+  --_glyph: var(--si-sys-color-background-success);
+  --_plate: var(--si-sys-color-text-on-success);
+  --_line: var(--si-sys-color-text-success);
+}
+
+.type-status-icon {
+  --ix-badge--pulse-color: var(--_glyph);
+  color: var(--_line);
+}
+.plate {
+  color: var(--_plate);
+}
+.glyph {
+  color: var(--_glyph);
+}
+
+/* iX enable-animation: a ring (indicators) or a halo (status icons) that pulses outwards. */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid var(--ix-badge--pulse-color);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: ix-badge-pulse-border var(--ix-badge--animation-duration) linear infinite;
+}
+.type-status-icon.pulse::after {
+  border: 0;
+  border-radius: var(--si-sys-sizing-border-radius-full);
+  background-color: var(--ix-badge--pulse-color);
+  transform: scale(0.521);
+  animation-name: ix-badge-pulse-status;
+}
+
+@keyframes ix-badge-pulse-border {
+  0% {
+    inset: 0;
+    border-width: 0;
+    opacity: 0;
+  }
+  5% {
+    inset: 0;
+    border-width: 0;
+    opacity: 0.5;
+  }
+  45% {
+    opacity: 0.4;
+  }
+  80% {
+    animation-timing-function: ease-out;
+    inset: calc(-1 * var(--si-sys-sizing-spacing-x-40));
+    border-width: var(--si-sys-sizing-spacing-x-40);
+    opacity: 0.1;
+  }
+  90% {
+    inset: calc(-1 * var(--si-sys-sizing-spacing-x-50));
+    border-width: var(--si-sys-sizing-spacing-x-50);
+    opacity: 0;
+  }
+  100% {
+    inset: 0;
+    border-width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ix-badge-pulse-status {
+  0% {
+    transform: scale(0.521);
+    opacity: 0;
+  }
+  5% {
+    transform: scale(0.521);
+    opacity: 0.5;
+    animation-timing-function: cubic-bezier(0.637, 0.43, 0.928, 1.008);
+  }
+  45% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  80% {
+    animation-timing-function: ease-out;
+    transform: scale(1.6);
+    opacity: 0.1;
+  }
+  90% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.521);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}

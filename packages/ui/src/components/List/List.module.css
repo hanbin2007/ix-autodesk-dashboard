@@ -1,0 +1,300 @@
+/* iX 6 ix-list, ix-list-item and ix-list-item-separator. Private --ix-list* properties keep iX's defaults. */
+
+/* ix-list */
+.list {
+  --ix-list--gap--sm: var(--si-sys-sizing-spacing-y-20);
+  --ix-list--gap--md: var(--si-sys-sizing-spacing-y-40);
+  --ix-list--gap--lg: var(--si-sys-sizing-spacing-y-50);
+  --ix-list-drag--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-list-drag-placeholder--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-list-drag-placeholder--border-color--separator: var(--si-sys-color-border-1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: inherit;
+  gap: var(--ix-list--gap, 0);
+  overflow-y: auto;
+}
+
+.gap-none {
+  --ix-list--gap: 0;
+}
+.gap-sm {
+  --ix-list--gap: var(--ix-list--gap--sm);
+}
+.gap-md {
+  --ix-list--gap: var(--ix-list--gap--md);
+}
+.gap-lg {
+  --ix-list--gap: var(--ix-list--gap--lg);
+}
+
+/* While an item is dragged with the pointer, the others move to make room at once: iX's list
+   moves its placeholder without a transition. */
+
+/* dragBehavior="separator": a line where the item will land. */
+.dropLine {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 0;
+  margin: 0;
+  border-top: var(--ix-list-drag-placeholder--border-width) solid var(--ix-list-drag-placeholder--border-color--separator);
+  pointer-events: none;
+}
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ix-list-item-separator */
+.separator {
+  --ix-list-item-separator--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-list-item-separator--border-color: var(--si-sys-color-border-3);
+
+  display: block;
+  flex: none;
+  width: 100%;
+  border-bottom: var(--ix-list-item-separator--border-width) solid var(--ix-list-item-separator--border-color);
+}
+
+/* ix-list-item */
+.item {
+  --ix-list-item--min-height: var(--si-sys-sizing-size-90);
+  --ix-list-item--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-60);
+  --ix-list-item--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-list-item--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-list-item--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-list-item--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-list-item--outline-offset--focus: calc(-1 * var(--ix-list-item--outline-width--focus));
+  --ix-list-item-action--min-height--primary: var(--si-sys-sizing-size-80);
+  --ix-list-item-drag-gripper--width: var(--si-sys-sizing-size-50);
+  --ix-list-item-drag-gripper--height: var(--si-sys-sizing-size-80);
+  --ix-list-item-drag-gripper-icon--size: var(--si-sys-sizing-icon-sm);
+  --ix-list-item--padding-left--draggable: var(--si-sys-sizing-spacing-x-20);
+  --ix-list-item-selection-checkbox--size: var(--si-sys-sizing-size-60);
+  --ix-list-item-selection-checkbox--margin-right: var(--si-sys-sizing-spacing-x-30);
+  --ix-list-item-label--font: var(--si-sys-typography-body-paragraph);
+  --ix-list-item-description--font: var(--si-sys-typography-body-sm);
+  --ix-list-item--color: var(--si-sys-color-text-primary);
+  --ix-list-item--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-list-item-description--color: var(--si-sys-color-text-secondary);
+  --ix-list-item--background: var(--si-sys-color-background-accent-secondary);
+  --ix-list-item--background--filled: var(--si-sys-color-background-1);
+  --ix-list-item--background--selected: var(--si-sys-color-background-active);
+  --ix-list-item--background--hover: var(--si-sys-color-background-hover);
+  --ix-list-item--border-color--outline: var(--si-sys-color-border-3);
+  --ix-list-item--border-color--divider: var(--si-sys-color-border-3);
+  --ix-list-item--outline-color--focus: var(--si-sys-color-effects-focus);
+
+  display: block;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--ix-list-item--color);
+  outline: none;
+}
+
+.surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ix-list-item--min-height);
+  padding: var(--ix-list-item--padding);
+  gap: var(--ix-list-item--gap);
+  border: var(--ix-list-item--border-width) solid transparent;
+  border-radius: var(--ix-list-item--border-radius);
+  background-color: var(--ix-list-item--background);
+}
+
+/* The item's main surface: a button that takes the roving focus (iX .primary-action). */
+.primary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--ix-list-item--gap);
+  min-width: 0;
+  min-height: var(--ix-list-item-action--min-height--primary);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.surface:has(> .primary:focus-visible) {
+  outline: var(--ix-list-item--outline-width--focus) solid var(--ix-list-item--outline-color--focus);
+  outline-offset: var(--ix-list-item--outline-offset--focus);
+}
+
+.gripper {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  order: -2;
+  align-items: center;
+  justify-content: center;
+  width: max(var(--ix-list-item-drag-gripper--width), var(--ix-list-item-drag-gripper-icon--size));
+  min-height: var(--ix-list-item-drag-gripper--height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ix-list-item--border-radius);
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.gripper:focus-visible {
+  outline: var(--ix-list-item--outline-width--focus) solid var(--ix-list-item--outline-color--focus);
+  outline-offset: var(--ix-list-item--outline-offset--focus);
+}
+.gripperIcon {
+  width: var(--ix-list-item-drag-gripper-icon--size);
+  height: var(--ix-list-item-drag-gripper-icon--size);
+}
+
+.standardContent {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-list-item--gap);
+  min-width: 0;
+}
+
+.selectionCheckbox {
+  flex: 0 0 var(--ix-list-item-selection-checkbox--size);
+  order: -1;
+  margin-right: var(--ix-list-item-selection-checkbox--margin-right);
+}
+
+.itemIcon {
+  flex: 0 0 auto;
+}
+
+.textContent {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label,
+.description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.label {
+  font: var(--ix-list-item-label--font);
+}
+.description {
+  color: var(--ix-list-item-description--color);
+  font: var(--ix-list-item-description--font);
+}
+
+.action {
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+  align-items: center;
+}
+.alignStart .action {
+  align-items: start;
+}
+
+.active:not(.disabled) .surface,
+.active:not(.disabled) .primary {
+  cursor: pointer;
+}
+
+.outline .surface {
+  border-color: var(--ix-list-item--border-color--outline);
+}
+.filled .surface {
+  background-color: var(--ix-list-item--background--filled);
+}
+.selected .surface {
+  background-color: var(--ix-list-item--background--selected);
+}
+
+.active:not(.disabled) .surface:hover {
+  background-color: var(--ix-list-item--background--hover);
+}
+.active:not(.disabled) .surface:active:not(:has(.gripper:active, .selectionCheckbox:active, .action:active)) {
+  background-color: var(--ix-list-item--background--selected);
+}
+.filled.active:not(.disabled):not(.selected) .surface:hover {
+  background-color: var(--ix-list-item--background--hover);
+}
+.filled.active:not(.disabled):not(.selected) .surface:active:not(:has(.gripper:active, .selectionCheckbox:active, .action:active)) {
+  background-color: var(--ix-list-item--background--selected);
+}
+.active.selected:not(.disabled) .surface:hover,
+.active.selected:not(.disabled) .surface:active:not(:has(.gripper:active, .selectionCheckbox:active, .action:active)) {
+  background-color: var(--ix-list-item--background--hover);
+}
+
+.ghost.divider .surface {
+  border-bottom-color: var(--ix-list-item--border-color--divider);
+  border-radius: 0;
+}
+
+.draggable .surface {
+  padding-left: var(--ix-list-item--padding-left--draggable);
+}
+.dragging .surface {
+  background-color: var(--ix-list-item--background--selected);
+}
+.dragging .gripper {
+  cursor: grabbing;
+}
+.pointerDragging {
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--ix-list-drag--box-shadow, var(--si-sys-color-effects-shadow-40));
+  cursor: grabbing;
+}
+.pointerDragging .surface:has(> .primary:focus-visible),
+.pointerDragging .gripper:focus-visible {
+  outline: none;
+}
+
+.disabled {
+  color: var(--ix-list-item--color--disabled);
+  cursor: default;
+}
+.disabled .surface {
+  pointer-events: none;
+}
+.disabled .description,
+.disabled .label {
+  color: var(--ix-list-item--color--disabled);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionOnHover .action {
+    visibility: hidden;
+  }
+  .actionOnHover .surface:hover .action,
+  .actionOnHover .surface:focus-within .action {
+    visibility: visible;
+  }
+}

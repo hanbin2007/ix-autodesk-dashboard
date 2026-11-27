@@ -1,0 +1,67 @@
+.search {
+  width: 240px;
+}
+
+@media (max-width: 575px) {
+  .search {
+    width: 100%;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-20);
+}
+
+.chipsLabel {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-30);
+  min-height: var(--si-sys-sizing-size-80);
+}
+
+.tabs {
+  padding: 0 var(--si-sys-sizing-spacing-x-40);
+}
+
+.focus {
+  margin-bottom: var(--si-sys-sizing-spacing-y-60);
+}
+
+.bulkBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-50);
+  margin-bottom: var(--si-sys-sizing-spacing-y-50);
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-50);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  background: var(--si-sys-color-background-selected);
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.link {
+  font: var(--si-sys-typography-body-sbold);
+}
+
+.activeState {
+  font: var(--si-sys-typography-body-sbold);
+}

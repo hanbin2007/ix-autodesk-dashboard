@@ -1,0 +1,255 @@
+/* iX input and textarea. The .control box carries what iX puts on the <input> itself, so start
+   and end content can sit inside the border. */
+.control,
+.textarea {
+  --ix-input--background: var(--si-sys-color-background-1);
+  --ix-input--background--hover: var(--si-sys-color-background-4);
+  --ix-input--border-color: var(--si-sys-color-border-2);
+  --ix-input--border-color--disabled: var(--si-sys-color-border-4);
+  --ix-input--border-color--focus: var(--si-sys-color-border-1);
+  --ix-input--border-color--hover: var(--si-sys-color-border-1);
+  --ix-input--border-color--info: var(--si-sys-color-border-information);
+  --ix-input--border-color--invalid: var(--si-sys-color-border-danger);
+  --ix-input--border-color--readonly: var(--si-sys-color-border-4);
+  --ix-input--border-color--warning: var(--si-sys-color-border-warning);
+  --ix-input--color: var(--si-sys-color-text-primary);
+  --ix-input--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-input--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-input-hint--color: var(--si-sys-color-text-secondary);
+  --ix-input--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-input--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-input--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-input--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-input--min-height: var(--si-sys-sizing-size-80);
+  --ix-input--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-40);
+  --ix-input-textarea--padding: calc(var(--si-sys-sizing-spacing-y-30) - var(--ix-input--border-width))
+    calc(var(--si-sys-sizing-spacing-x-40) - var(--ix-input--border-width));
+  --ix-input-start-container--margin-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-input-end-container--inset: var(--si-sys-sizing-spacing-x-20);
+  --ix-input-end-container--margin-right: var(--si-sys-sizing-spacing-x-40);
+  /* Border color per interaction; the validation classes swap them. */
+  --_border: var(--ix-input--border-color);
+  --_border--hover: var(--ix-input--border-color--hover);
+  --_border--focus: var(--ix-input--border-color--focus);
+  min-height: var(--ix-input--min-height);
+  border: var(--ix-input--border-width) solid var(--_border);
+  border-radius: var(--ix-input--border-radius);
+  background-color: var(--ix-input--background);
+  color: var(--ix-input--color);
+  font: var(--si-sys-typography-body);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--ix-input-start-container--margin-left);
+  min-width: 0;
+  padding: 0 var(--si-sys-sizing-spacing-x-40);
+  cursor: text;
+}
+
+/* Extra sizes (iX has one input height, md). */
+.sm {
+  --ix-input--min-height: var(--si-sys-sizing-size-70);
+}
+.lg {
+  --ix-input--min-height: var(--si-sys-sizing-size-90);
+}
+
+.control:hover {
+  border-color: var(--_border--hover);
+  background-color: var(--ix-input--background--hover);
+}
+
+/* iX rings the field on any focus; the ring wraps start and end content too. */
+.control:focus-within {
+  border-color: var(--_border--focus);
+  outline: var(--ix-input--outline-width--focus) solid var(--ix-input--outline-color--focus);
+  outline-offset: var(--ix-input--outline-offset--focus);
+}
+
+/* A button inside the field rings itself, not the field. */
+.control:has(button:focus-visible) {
+  outline: none;
+}
+
+.input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: var(--si-sys-sizing-spacing-y-20) 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ix-input-hint--color);
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.input[type='number'] {
+  text-align: right;
+  /* iX hides the browser's own stepper (NumberInput draws iX stepper buttons). */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--ix-input--background) inset;
+  -webkit-text-fill-color: var(--ix-input--color);
+}
+
+.adornment {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body);
+}
+
+/* A 16 px icon button at the end sits 4 px from the edge, as in iX. */
+.end > .iconButton:last-child {
+  margin-inline-end: calc(
+    var(--ix-input-end-container--inset) - var(--ix-input-end-container--margin-right) - var(--ix-input--border-width)
+  );
+}
+
+/* Validation: the border keeps the state color on hover and focus. iX colors no border for valid. */
+.invalid {
+  --_border: var(--ix-input--border-color--invalid);
+  --_border--hover: var(--ix-input--border-color--invalid);
+  --_border--focus: var(--ix-input--border-color--invalid);
+}
+.warning {
+  --_border: var(--ix-input--border-color--warning);
+  --_border--hover: var(--ix-input--border-color--warning);
+  --_border--focus: var(--ix-input--border-color--warning);
+}
+.info {
+  --_border: var(--ix-input--border-color--info);
+  --_border--hover: var(--ix-input--border-color--info);
+  --_border--focus: var(--ix-input--border-color--info);
+}
+
+/* Read-only: no fill, quiet border, no hover. Keyboard focus still shows a ring. */
+.readOnly,
+.readOnly:hover,
+.readOnly:focus-within {
+  border-color: var(--ix-input--border-color--readonly);
+  background-color: transparent;
+  outline: none;
+}
+.readOnly:has(.input:focus-visible) {
+  outline: var(--ix-input--outline-width--focus) solid var(--ix-input--outline-color--focus);
+  outline-offset: var(--ix-input--outline-offset--focus);
+}
+.readOnly .input::placeholder {
+  color: transparent;
+}
+
+.disabled,
+.disabled:hover {
+  border-color: var(--ix-input--border-color--disabled);
+  background-color: transparent;
+  color: var(--ix-input--color--disabled);
+  outline: none;
+  pointer-events: none;
+}
+.disabled .input::placeholder {
+  color: transparent;
+}
+
+/* Textarea */
+.textarea {
+  display: block;
+  width: 100%;
+  padding: var(--ix-input-textarea--padding);
+  resize: vertical;
+}
+.textarea:hover:not(:disabled):not(:read-only) {
+  border-color: var(--_border--hover);
+  background-color: var(--ix-input--background--hover);
+}
+.textarea:focus:not(:disabled):not(:read-only) {
+  border-color: var(--_border--focus);
+  outline: var(--ix-input--outline-width--focus) solid var(--ix-input--outline-color--focus);
+  outline-offset: var(--ix-input--outline-offset--focus);
+}
+.textarea:read-only {
+  border-color: var(--ix-input--border-color--readonly);
+  background-color: transparent;
+}
+.textarea:read-only:focus {
+  outline: none;
+}
+.textarea:read-only:focus-visible {
+  outline: var(--ix-input--outline-width--focus) solid var(--ix-input--outline-color--focus);
+  outline-offset: var(--ix-input--outline-offset--focus);
+}
+.textarea:read-only::placeholder,
+.textarea:disabled::placeholder {
+  color: transparent;
+}
+.textarea:disabled {
+  border-color: var(--ix-input--border-color--disabled);
+  background-color: transparent;
+  color: var(--ix-input--color--disabled);
+  pointer-events: none;
+}
+
+/* iX icon button, size 16, subtle-tertiary: clear buttons and the select's chevron. */
+.iconButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20));
+  height: max(var(--si-sys-sizing-size-70), var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20));
+  padding: 0;
+  border: var(--si-sys-sizing-border-width-default) solid transparent;
+  border-radius: var(--si-sys-sizing-border-radius-xs);
+  background-color: transparent;
+  color: var(--si-sys-color-text-primary);
+  cursor: pointer;
+}
+.iconButton:hover {
+  background-color: var(--si-sys-color-background-hover);
+}
+.iconButton:active {
+  background-color: var(--si-sys-color-background-selected);
+}
+.iconButton:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--si-sys-color-effects-focus);
+  outline-offset: var(--si-sys-sizing-focus-ring-offset);
+}
+.iconButton:disabled {
+  background-color: transparent;
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+}
+.oval {
+  border-radius: var(--si-sys-sizing-border-radius-full);
+}
+
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}

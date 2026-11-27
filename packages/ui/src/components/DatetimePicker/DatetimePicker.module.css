@@ -1,0 +1,47 @@
+/* Date and time picker: iX ix-datetime-picker. A date picker and a time picker side by side in
+ * one card (stacked under 576 px), with Done, or Cancel and Confirm, in the card footer. */
+.datetimePicker {
+  --ix-datetime-picker-separator--background: var(--si-sys-color-border-4);
+  --ix-datetime-picker-col-separator--border-width: var(--si-sys-sizing-border-width-default);
+
+  position: relative;
+  display: block;
+  width: min-content;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+}
+
+.dateColumn,
+.timeColumn {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* iX col-separator: under the calendar on small screens, beside it on larger ones. */
+.dateColumn {
+  border-right: none;
+  border-bottom: var(--ix-datetime-picker-col-separator--border-width) solid
+    var(--ix-datetime-picker-separator--background);
+}
+
+.timeColumn {
+  align-items: center;
+}
+
+@media (min-width: 576px) {
+  .datetimePicker {
+    min-width: max-content;
+  }
+  .row {
+    flex-direction: row;
+  }
+  .dateColumn {
+    border-right: var(--ix-datetime-picker-col-separator--border-width) solid
+      var(--ix-datetime-picker-separator--background);
+    border-bottom: none;
+  }
+}

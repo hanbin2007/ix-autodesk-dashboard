@@ -1,0 +1,102 @@
+/* iX 6 ix-push-card (+ ix-card-accordion at the bottom). */
+.pushCard {
+  --ix-push-card--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-push-card--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-push-card-accordion--border-color: var(--si-sys-color-background-0);
+  --ix-push-card--width: var(--si-sys-sizing-size-170);
+  --ix-push-card-icon--size: var(--si-sys-sizing-size-90);
+  --ix-push-card-title--height: max(var(--si-sys-sizing-size-100), var(--si-sys-sizing-rem-size-100));
+  --ix-push-card-content--height: calc(
+    var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-y-100) + var(--si-sys-sizing-spacing-y-50) +
+      var(--si-sys-sizing-size-30) - 2 * var(--si-sys-sizing-border-width-default) +
+      max(0px, var(--si-sys-sizing-rem-size-100) - var(--si-sys-sizing-size-100))
+  );
+  --ix-push-card-content--padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60)
+    var(--si-sys-sizing-spacing-y-60);
+  --ix-push-card-accordion-chrome-frame--border-width: var(--si-sys-sizing-border-width-none);
+
+  width: var(--ix-push-card--width);
+}
+
+/* Doubled class: beats the Card's own min-width whatever order the modules load in. */
+.pushCard.pushCard {
+  min-width: var(--ix-push-card--width);
+}
+
+.fill {
+  --ix-push-card--width: 100%;
+}
+.fill.fill {
+  min-width: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--si-sys-sizing-spacing-y-40);
+  height: var(--ix-push-card-content--height);
+  padding: var(--ix-push-card-content--padding);
+}
+
+.clickable {
+  cursor: pointer;
+}
+.clickable:hover {
+  background-color: var(--si-sys-color-background-hover);
+}
+.clickable:active {
+  background-color: var(--si-sys-color-background-active);
+}
+.clickable:focus-visible {
+  outline-offset: calc(-1 * var(--si-sys-sizing-focus-ring-width));
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-60);
+  width: 100%;
+  height: var(--ix-push-card-title--height);
+}
+
+.icon.icon {
+  width: var(--ix-push-card-icon--size);
+  height: var(--ix-push-card-icon--size);
+  min-width: var(--ix-push-card-icon--size);
+  min-height: var(--ix-push-card-icon--size);
+}
+
+.notification {
+  color: var(--si-sys-color-text-primary);
+  white-space: nowrap;
+}
+
+.titleAction {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+  margin-left: auto;
+}
+
+.heading {
+  color: var(--si-sys-color-text-primary);
+}
+
+.subheading {
+  color: var(--si-sys-color-text-secondary);
+}
+
+/* The ix-card-accordion at the bottom, as iX push-card.css sets it up. Doubled class: beats the
+   accordion's own defaults whatever order the modules load in. */
+.accordion.accordion {
+  --ix-card-accordion-expand-content--border-radius: 0 0 var(--ix-push-card--border-radius)
+    var(--ix-push-card--border-radius);
+  /* No inner border around expanded content */
+  --ix-card-accordion-chrome-frame--border-color: transparent;
+  --ix-card-accordion-chrome-frame--border-width: var(--ix-push-card-accordion-chrome-frame--border-width);
+  /* Separator on accordion top (not content bottom) */
+  --ix-card-accordion-expand-action--border-top-width: var(--ix-push-card--border-width);
+  --ix-card-accordion-expand-action--border-top-color: var(--ix-push-card-accordion--border-color);
+  cursor: pointer;
+}

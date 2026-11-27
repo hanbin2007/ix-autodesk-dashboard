@@ -1,0 +1,152 @@
+/* iX ix-content-header (and the header spacing of ix-content). */
+.header {
+  --ix-content-header-title-group--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-content-header-header-slot--margin-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-content-header--padding--primary: var(--si-sys-sizing-spacing-y-20) 0;
+  --ix-content-header--padding--secondary: var(--si-sys-sizing-spacing-y-30) 0;
+  --ix-content-header-back-button--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-content-header-actions--gap: var(--si-sys-sizing-spacing-x-20);
+  /* ix-content: space under a slotted content header. */
+  --ix-content-slotted-header--margin-bottom: var(--si-sys-sizing-spacing-y-80);
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: var(--ix-content-slotted-header--margin-bottom);
+  padding: 0;
+}
+
+/* Breadcrumb (not part of iX's content header): its own row above the title. */
+.breadcrumb {
+  flex: 1 0 100%;
+  margin-bottom: var(--si-sys-sizing-spacing-y-40);
+}
+
+.backButton {
+  flex: none;
+  margin-right: var(--ix-content-header-back-button--margin-right);
+}
+
+/* The title group keeps a usable width; when actions don't fit beside it, they wrap below
+   (otherwise a narrow screen squeezes the title to one letter per line). */
+.titleGroup {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  min-width: min(12rem, 100%);
+  margin-right: var(--ix-content-header-title-group--margin-right);
+}
+
+/* As in iX, the status stays beside the title; a long title breaks within the space left. */
+.titleRow {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ix-content-header--padding--primary);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-h3);
+  overflow-wrap: break-word;
+}
+.secondary .title {
+  padding: var(--ix-content-header--padding--secondary);
+  font: var(--si-sys-typography-h4);
+}
+
+.headerSlot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-left: var(--ix-content-header-header-slot--margin-left);
+}
+
+.subtitle {
+  min-width: 0;
+  margin: 0;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-h6);
+  overflow-wrap: anywhere;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* iX primaryActions: buttons in a row with 4px gaps. */
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ix-content-header-actions--gap);
+  max-width: 100%;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-60);
+  margin-bottom: var(--si-sys-sizing-spacing-y-60);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  min-width: 0;
+}
+
+.filterActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-40);
+}
+
+/* A band: title row, then the content 12px below (iX reference dashboard). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-50);
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+}
+
+.sectionTitles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-50);
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-h4);
+}
+
+.sectionDescription {
+  margin: 0;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}

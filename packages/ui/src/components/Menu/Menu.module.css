@@ -1,0 +1,249 @@
+/* Menu: iX ix-dropdown with ix-dropdown-item, ix-dropdown-header and ix-divider. */
+.menu {
+  --ix-dropdown--background: var(--si-sys-color-background-3);
+  --ix-dropdown--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-dropdown--color: var(--si-sys-color-text-primary);
+  --ix-dropdown-heading--color: var(--si-sys-color-text-secondary);
+  --ix-dropdown--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-dropdown--z-index: var(--theme-z-index-dropdown);
+  --ix-dropdown--padding: var(--si-sys-sizing-spacing-y-20) 0;
+  --ix-dropdown-heading--height: var(--si-sys-sizing-size-90);
+  --ix-dropdown-heading--padding: 0 var(--si-sys-sizing-spacing-x-60);
+  --ix-dropdown--offset: var(--si-sys-sizing-size-100);
+  --ix-dropdown-overflow--max-height: 50vh;
+
+  z-index: var(--ix-dropdown--z-index);
+  box-sizing: border-box;
+  width: max-content;
+  /* iX caps a dropdown only at the viewport; 30rem keeps long labels from running wide. */
+  max-width: min(30rem, var(--ixa-floating-available-width, calc(100vw - 16px)));
+  max-height: min(
+    calc(var(--ix-dropdown-overflow--max-height) - var(--ix-dropdown--offset)),
+    var(--ixa-floating-available-height, 100vh)
+  );
+  overflow-y: auto;
+  padding: var(--ix-dropdown--padding);
+  border-radius: var(--ix-dropdown--border-radius);
+  background-color: var(--ix-dropdown--background);
+  color: var(--ix-dropdown--color);
+  box-shadow: var(--ix-dropdown--box-shadow);
+  font: var(--si-sys-typography-body);
+}
+.menu:focus {
+  outline: none;
+}
+
+/* Custom content above the items (the iX dropdown `header`), set off by a divider. */
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--ix-dropdown-heading--height);
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  margin-bottom: var(--si-sys-sizing-spacing-y-20);
+}
+
+/* ix-dropdown-header */
+.groupHeader {
+  --ix-dropdown-header--color: var(--si-sys-color-text-secondary);
+  --ix-dropdown-header--height: var(--si-sys-sizing-size-90);
+  --ix-dropdown-header--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-60);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--ix-dropdown-header--height);
+  padding: var(--ix-dropdown-header--padding);
+  overflow: hidden;
+  color: var(--ix-dropdown-header--color);
+  font: var(--si-sys-typography-h5);
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* ix-dropdown-item */
+.item {
+  --ix-dropdown-item-checkmark--color: var(--si-sys-color-text-accent);
+  --ix-dropdown-item-icon--color: var(--si-sys-color-text-primary);
+  --ix-dropdown-item--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-dropdown-item--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-dropdown-item--padding: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item--padding-right: var(--si-sys-sizing-spacing-x-80);
+  --ix-dropdown-item--height: var(--si-sys-sizing-size-90);
+  --ix-dropdown-item-no-checkmark--padding-inline-start: var(--si-sys-sizing-spacing-x-60);
+  --ix-dropdown-item--width--checked: var(--si-sys-sizing-size-50);
+  --ix-dropdown-item--min-width--checked: var(--si-sys-sizing-size-50);
+  --ix-dropdown-item--margin-right--checked: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item-icon--size: var(--si-sys-sizing-icon-md);
+  --ix-dropdown-item-icon--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-dropdown-item--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-dropdown-item--outline-offset--focus: calc(-1 * var(--ix-dropdown-item--outline-width--focus));
+
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ix-dropdown-item--height);
+  margin: 0;
+  padding: 0 var(--ix-dropdown-item--padding-right) 0 var(--ix-dropdown-item--padding);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ix-dropdown--color, var(--si-sys-color-text-primary));
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.noCheck {
+  padding-left: var(--ix-dropdown-item-no-checkmark--padding-inline-start);
+}
+/* This framework's two-line items (label + description) grow past the iX height. */
+.twoLines {
+  height: auto;
+  min-height: var(--ix-dropdown-item--height);
+  padding-top: var(--si-sys-sizing-spacing-y-30);
+  padding-bottom: var(--si-sys-sizing-spacing-y-30);
+}
+
+.item:hover {
+  background-color: var(--si-sys-color-background-hover);
+  color: var(--ix-dropdown--color, var(--si-sys-color-text-primary));
+}
+.item:active {
+  background-color: var(--si-sys-color-background-active);
+}
+.item:focus-visible {
+  outline: var(--ix-dropdown-item--outline-width--focus) solid var(--ix-dropdown-item--outline-color--focus);
+  outline-offset: var(--ix-dropdown-item--outline-offset--focus);
+}
+
+.check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--ix-dropdown-item--width--checked);
+  min-width: var(--ix-dropdown-item--min-width--checked);
+  margin-right: var(--ix-dropdown-item--margin-right--checked);
+  color: var(--ix-dropdown-item-checkmark--color);
+}
+
+.icon {
+  flex: none;
+  width: var(--ix-dropdown-item-icon--size);
+  height: var(--ix-dropdown-item-icon--size);
+  min-width: var(--ix-dropdown-item-icon--size);
+  margin-right: var(--ix-dropdown-item-icon--margin-right);
+  color: var(--ix-dropdown-item-icon--color);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.label,
+.description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.description {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+/* The end slot: a shortcut or a short hint, right-aligned. */
+.end {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--si-sys-sizing-spacing-x-60);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+/* Destructive item (this framework's addition): danger text and icon. */
+.danger,
+.danger:hover,
+.danger .icon {
+  color: var(--si-sys-color-text-danger);
+}
+
+.disabled,
+.disabled:hover,
+.disabled .icon,
+.disabled .check,
+.disabled .description,
+.disabled .end {
+  color: var(--ix-dropdown-item--color--disabled);
+}
+.disabled {
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ix-divider */
+.divider {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 0;
+  margin: var(--si-sys-sizing-spacing-y-20) 0;
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+}
+
+/* Split button (iX ix-split-button): a main button and a menu button joined together. */
+.splitButton {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+/* Doubled classes: win over the Button base rules whatever the stylesheet order. */
+.splitMain.splitMain {
+  --ix-button--border-radius-right: 0;
+}
+.splitGap.splitGap {
+  margin-right: var(--si-sys-sizing-spacing-x-10);
+  border-width: var(--si-sys-sizing-border-width-selected) 0 var(--si-sys-sizing-border-width-selected)
+    var(--si-sys-sizing-border-width-selected);
+}
+.splitToggle.splitToggle {
+  --ix-button--border-radius-left: 0;
+}
+
+/* ix-dropdown-quick-actions: a centered row of subtle-tertiary icon buttons above the items. */
+.quickActions {
+  --ix-dropdown-quick-actions--margin-inline-start: var(--si-sys-sizing-spacing-x-80);
+  --ix-dropdown-quick-actions--margin-inline-end: var(--si-sys-sizing-spacing-x-80);
+  --ix-dropdown-quick-actions--margin-block-end: var(--si-sys-sizing-spacing-y-20);
+  --ix-dropdown-quick-actions-item--margin-inline-end: var(--si-sys-sizing-spacing-x-20);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--ix-dropdown-quick-actions--margin-inline-start);
+  margin-inline-end: var(--ix-dropdown-quick-actions--margin-inline-end);
+  margin-block-end: var(--ix-dropdown-quick-actions--margin-block-end);
+}
+.quickAction {
+  display: flex;
+  flex: none;
+  margin-inline-end: var(--ix-dropdown-quick-actions-item--margin-inline-end);
+}
+.quickActionDisabled {
+  --ix-icon-button--color: var(--si-sys-color-text-disabled);
+  pointer-events: none;
+}

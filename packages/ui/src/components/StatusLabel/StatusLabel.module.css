@@ -1,0 +1,44 @@
+/* A status icon and its words. Icons are the iX status glyphs at 16px (iX KPI/status icon size). */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sm {
+  font: var(--si-sys-typography-body-sm);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The filled glyph on its plate, at the 16px status-icon size. */
+.label .statusBadge {
+  --ix-badge-status-icon--size: var(--si-sys-sizing-icon-sm);
+}
+
+/* Neutral has no iX glyph: a ring in the neutral border color. */
+.neutralDot {
+  flex: none;
+  width: var(--si-sys-sizing-icon-sm);
+  height: var(--si-sys-sizing-icon-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.neutralDot::before {
+  content: '';
+  width: var(--si-sys-sizing-size-30);
+  height: var(--si-sys-sizing-size-30);
+  border-radius: 50%;
+  border: var(--si-sys-sizing-border-width-selected) solid var(--si-sys-color-border-neutral);
+}

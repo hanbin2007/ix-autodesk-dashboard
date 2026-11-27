@@ -1,0 +1,199 @@
+/* iX 6 ix-kpi: label (with state icon) and value + unit on one row over a 2px state underline. */
+.kpi {
+  --ix-kpi-display--border-color--accent: var(--si-sys-color-border-accent);
+  --ix-kpi-display--border-color--caution: var(--si-sys-color-border-caution);
+  --ix-kpi-display--border-color--critical: var(--si-sys-color-border-critical);
+  --ix-kpi-display--border-color--danger: var(--si-sys-color-border-danger);
+  --ix-kpi-display--border-color--information: var(--si-sys-color-border-information);
+  --ix-kpi-display--border-color--success: var(--si-sys-color-border-success);
+  --ix-kpi-display--border-color--warning: var(--si-sys-color-border-warning);
+  --ix-kpi-display--background--active: var(--si-sys-color-background-selected);
+  --ix-kpi-display--background--hover: var(--si-sys-color-background-hover);
+  --ix-kpi-display-icon--color: var(--si-sys-color-text-primary);
+  --ix-kpi-display-label--color: var(--si-sys-color-text-secondary);
+  --ix-kpi-display-units--color: var(--si-sys-color-text-primary);
+  --ix-kpi-display-value--color: var(--si-sys-color-text-primary);
+  --ix-kpi-container--border-block-end-color: var(--si-sys-color-border-2);
+  --ix-kpi--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-kpi--height: max(var(--si-sys-sizing-size-90), var(--si-sys-sizing-size-90) + 1.5lh - 24px);
+  --ix-kpi--height--stacked: max(var(--si-sys-sizing-size-110), var(--si-sys-sizing-size-110) + 2.5lh - 40px);
+  --ix-kpi--padding-y: var(--si-sys-sizing-spacing-y-30);
+  --ix-kpi--padding-x: var(--si-sys-sizing-spacing-x-20);
+  --ix-kpi-icon--margin-inline-end: var(--si-sys-sizing-spacing-x-20);
+  --ix-kpi-unit--margin-inline-start: var(--si-sys-sizing-spacing-x-40);
+  --ix-kpi-container--border-width: var(--si-sys-sizing-border-width-selected);
+  --ix-kpi-label--margin-block-start: var(--si-sys-sizing-spacing-y-10);
+
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--si-sys-sizing-spacing-y-30);
+  min-width: 0;
+  padding: var(--ix-kpi--padding-y) var(--ix-kpi--padding-x);
+  border-radius: var(--ix-kpi--border-radius);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+  /* No transition: iX's KPI changes its hover surface at once. */
+}
+
+/* On its own on the page: the KPI sits on a filled card surface with card content padding. */
+.surface {
+  --ix-kpi--padding-y: var(--si-sys-sizing-spacing-y-60);
+  --ix-kpi--padding-x: var(--si-sys-sizing-spacing-x-60);
+  background: var(--si-sys-color-background-1);
+}
+
+/* iX gives every enabled KPI its hover and pressed surfaces; only clickable ones get the pointer. */
+.kpi:hover {
+  background-color: var(--ix-kpi-display--background--hover);
+}
+.kpi:active {
+  background-color: var(--ix-kpi-display--background--active);
+}
+.clickable {
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  min-height: calc(var(--ix-kpi--height) - 2 * var(--si-sys-sizing-spacing-y-30));
+  border-block-end: var(--ix-kpi-container--border-width) solid var(--ix-kpi-container--border-block-end-color);
+}
+
+.warning {
+  border-block-end-color: var(--ix-kpi-display--border-color--warning);
+}
+.danger {
+  border-block-end-color: var(--ix-kpi-display--border-color--danger);
+}
+.caution {
+  border-block-end-color: var(--ix-kpi-display--border-color--caution);
+}
+.success {
+  border-block-end-color: var(--ix-kpi-display--border-color--success);
+}
+.information {
+  border-block-end-color: var(--ix-kpi-display--border-color--information);
+}
+.accent {
+  border-block-end-color: var(--ix-kpi-display--border-color--accent);
+}
+.critical {
+  border-block-end-color: var(--ix-kpi-display--border-color--critical);
+}
+
+.label {
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 9999;
+  align-items: center;
+  min-width: 0;
+  margin-block-start: var(--ix-kpi-label--margin-block-start);
+  color: var(--ix-kpi-display-label--color);
+}
+
+.stateIcon {
+  margin-inline-end: var(--ix-kpi-icon--margin-inline-end);
+  color: var(--ix-kpi-display-icon--color);
+}
+
+.labelText,
+.value,
+.unit {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.valueContainer {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+/* Big standalone numbers keep proportional figures. */
+.value {
+  color: var(--ix-kpi-display-value--color);
+  font: var(--si-sys-typography-h3);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+}
+
+.lg .value {
+  font: var(--si-sys-typography-display);
+}
+
+.unit {
+  flex: none;
+  margin-block-start: var(--ix-kpi-label--margin-block-start);
+  margin-inline-start: var(--ix-kpi-unit--margin-inline-start);
+  color: var(--ix-kpi-display-units--color);
+}
+
+/* orientation="vertical" (iX stacked): label centered over the value. */
+.stacked .container {
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: calc(var(--ix-kpi--height--stacked) - 2 * var(--si-sys-sizing-spacing-y-30));
+}
+.stacked .label {
+  justify-content: center;
+  width: 100%;
+}
+.stacked .meta,
+.stacked .footer {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Below the underline: the state in words, the change, a trend and a footer note. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-10) var(--si-sys-sizing-spacing-x-40);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.stateLabel {
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-sm-sbold);
+}
+
+.delta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+}
+
+.deltaValue {
+  font: var(--si-sys-typography-body-sm-sbold);
+}
+
+.delta-good {
+  color: var(--si-sys-color-text-success);
+}
+.delta-bad {
+  color: var(--si-sys-color-text-danger);
+}
+.delta-flat {
+  color: var(--si-sys-color-text-secondary);
+}
+
+.period {
+  color: var(--si-sys-color-text-secondary);
+}
+
+.footer {
+  display: flex;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.trend {
+  min-width: 0;
+}

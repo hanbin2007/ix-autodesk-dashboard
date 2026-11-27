@@ -1,0 +1,320 @@
+/* Shared chart chrome: recessive axes and grid, text in text colors, thin marks. */
+
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+
+.chart:focus-visible {
+  outline: var(--si-sys-sizing-focus-ring-width) solid var(--si-sys-color-effects-focus);
+  outline-offset: 2px;
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--ixa-chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.baseline {
+  stroke: var(--si-sys-color-border-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tick {
+  fill: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.directLabel {
+  fill: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-sm-sbold);
+}
+
+.refLine {
+  stroke: var(--si-sys-color-border-2);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  shape-rendering: crispEdges;
+}
+
+.refLabel {
+  fill: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+  paint-order: stroke;
+  stroke: var(--ixa-surface, var(--si-sys-color-background-1));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lineMuted {
+  stroke-dasharray: 5 4;
+}
+
+.crosshair {
+  stroke: var(--si-sys-color-border-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+/* Markers carry a 2px ring in the surface color. */
+.dot {
+  stroke: var(--ixa-surface, var(--si-sys-color-background-1));
+  stroke-width: 2;
+}
+
+.bandHover {
+  fill: var(--si-sys-color-background-hover);
+}
+
+.bar {
+  transition: opacity var(--theme-default-time) linear;
+}
+
+.dimmed .bar {
+  opacity: 0.45;
+}
+
+.dimmed .barActive {
+  opacity: 1;
+}
+
+.hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+/* Tooltip: values lead, names follow, line keys instead of boxes. */
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 140px;
+  max-width: 260px;
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-50);
+  border: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-4);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  background: var(--si-sys-color-background-3);
+  color: var(--si-sys-color-text-primary);
+  box-shadow: var(--si-sys-color-effects-shadow-30);
+  pointer-events: none;
+}
+
+.tooltipTitle {
+  margin-bottom: var(--si-sys-sizing-spacing-y-20);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-30);
+  font: var(--si-sys-typography-body-sm);
+  line-height: 20px;
+}
+
+.tooltipValue {
+  font: var(--si-sys-typography-body-sm-sbold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipLabel {
+  color: var(--si-sys-color-text-secondary);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-60);
+  margin: 0 0 var(--si-sys-sizing-spacing-y-50);
+  padding: 0;
+  list-style: none;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-30);
+}
+
+.key {
+  flex: none;
+  display: inline-block;
+}
+.key-rect {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--_c);
+}
+.key-line,
+.key-dashed {
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--_c);
+  border-radius: 1px;
+}
+.key-dashed {
+  border-top-style: dashed;
+}
+
+/* Segmented bar (part-to-whole) */
+.segmented {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+}
+
+.segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--si-sys-sizing-spacing-x-30);
+  border-radius: 4px;
+  font: var(--si-sys-typography-body-sm-sbold);
+  white-space: nowrap;
+  overflow: hidden;
+  outline-offset: 2px;
+  cursor: default;
+}
+
+.segmentThin {
+  height: 8px;
+  padding: 0;
+  border-radius: 4px;
+}
+
+.legendBelow {
+  margin: var(--si-sys-sizing-spacing-y-50) 0 0;
+}
+
+/* Bar list (ranked bars, HTML) */
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-50);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barListRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-50);
+  align-items: center;
+}
+
+.barListLabel {
+  overflow: hidden;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barListValue {
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-sm-sbold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.barListTrack {
+  grid-column: 1 / -1;
+  height: 8px;
+}
+
+.barListFill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Heatmap */
+.heatmap {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.heatCell {
+  min-height: 18px;
+  border-radius: 2px;
+  outline-offset: 1px;
+}
+
+.heatRowLabel,
+.heatColLabel {
+  overflow: hidden;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+  white-space: nowrap;
+}
+
+.heatRowLabel {
+  padding-right: var(--si-sys-sizing-spacing-x-30);
+  line-height: 18px;
+}
+
+.heatColLabel {
+  text-align: center;
+}
+
+.scaleLegend {
+  display: flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-30);
+  margin-top: var(--si-sys-sizing-spacing-y-50);
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.scaleSteps {
+  display: flex;
+  gap: 2px;
+}
+
+.scaleStep {
+  width: 24px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Sparkline */
+.sparkline {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* ChartPanel */
+.panelBody {
+  transition: opacity var(--theme-default-time) linear;
+}
+
+.panelLoading {
+  opacity: 0.55;
+}

@@ -1,0 +1,305 @@
+{
+  "note": "Compact density overrides, taken from Siemens iX 6.0.0 siemens-ix.css ([data-ix-density=compact]). build-tokens.mjs writes them under [data-density=\"compact\"]. Styles not listed keep their default value.",
+  "tokens": [
+    {
+      "name": "si-sys-sizing-icon-lg",
+      "value": "1.25rem"
+    },
+    {
+      "name": "si-sys-sizing-icon-md",
+      "value": "1rem"
+    },
+    {
+      "name": "si-sys-sizing-icon-sm",
+      "value": "0.75rem"
+    },
+    {
+      "name": "si-sys-sizing-icon-xl",
+      "value": "1.5rem"
+    },
+    {
+      "name": "si-sys-sizing-icon-xxl",
+      "value": "2rem"
+    },
+    {
+      "name": "si-sys-sizing-size-10",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-size-100",
+      "value": "40px"
+    },
+    {
+      "name": "si-sys-sizing-size-110",
+      "value": "48px"
+    },
+    {
+      "name": "si-sys-sizing-size-120",
+      "value": "64px"
+    },
+    {
+      "name": "si-sys-sizing-size-130",
+      "value": "80px"
+    },
+    {
+      "name": "si-sys-sizing-size-140",
+      "value": "96px"
+    },
+    {
+      "name": "si-sys-sizing-size-150",
+      "value": "120px"
+    },
+    {
+      "name": "si-sys-sizing-size-160",
+      "value": "160px"
+    },
+    {
+      "name": "si-sys-sizing-size-170",
+      "value": "240px"
+    },
+    {
+      "name": "si-sys-sizing-size-180",
+      "value": "320px"
+    },
+    {
+      "name": "si-sys-sizing-size-190",
+      "value": "480px"
+    },
+    {
+      "name": "si-sys-sizing-size-20",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-size-200",
+      "value": "600px"
+    },
+    {
+      "name": "si-sys-sizing-size-30",
+      "value": "4px"
+    },
+    {
+      "name": "si-sys-sizing-size-40",
+      "value": "8px"
+    },
+    {
+      "name": "si-sys-sizing-size-50",
+      "value": "12px"
+    },
+    {
+      "name": "si-sys-sizing-size-60",
+      "value": "16px"
+    },
+    {
+      "name": "si-sys-sizing-size-70",
+      "value": "20px"
+    },
+    {
+      "name": "si-sys-sizing-size-80",
+      "value": "24px"
+    },
+    {
+      "name": "si-sys-sizing-size-90",
+      "value": "32px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-10",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-100",
+      "value": "32px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-110",
+      "value": "40px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-120",
+      "value": "48px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-130",
+      "value": "64px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-140",
+      "value": "80px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-20",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-30",
+      "value": "4px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-40",
+      "value": "6px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-50",
+      "value": "8px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-60",
+      "value": "12px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-70",
+      "value": "16px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-80",
+      "value": "20px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-x-90",
+      "value": "24px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-10",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-100",
+      "value": "32px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-110",
+      "value": "40px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-120",
+      "value": "48px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-130",
+      "value": "64px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-140",
+      "value": "80px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-20",
+      "value": "2px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-30",
+      "value": "4px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-40",
+      "value": "6px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-50",
+      "value": "8px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-60",
+      "value": "12px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-70",
+      "value": "16px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-80",
+      "value": "20px"
+    },
+    {
+      "name": "si-sys-sizing-spacing-y-90",
+      "value": "24px"
+    },
+    {
+      "name": "si-sys-typography-body",
+      "value": "400 0.75rem/1.1666666667 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-lg",
+      "value": "400 0.875rem/1.1428571429 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-lg-sbold",
+      "value": "600 0.875rem/1.1428571429 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-paragraph",
+      "value": "400 0.75rem/1.3333333333 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-paragraph-sbold",
+      "value": "600 0.75rem/1.3333333333 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-sbold",
+      "value": "600 0.75rem/1.1666666667 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-sm",
+      "value": "400 0.625rem/1.2 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-body-sm-sbold",
+      "value": "600 0.625rem/1.2 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-display",
+      "value": "400 1.75rem/1.1428571429 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-lg",
+      "value": "400 2rem/1.25 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-lg-sbold",
+      "value": "600 2rem/1.25 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-sbold",
+      "value": "600 1.75rem/1.1428571429 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-xl",
+      "value": "400 2.5rem/1.2 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-xl-sbold",
+      "value": "600 2.5rem/1.2 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-xxl",
+      "value": "400 3rem/1.1666666667 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-display-xxl-sbold",
+      "value": "600 3rem/1.1666666667 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-h1",
+      "value": "600 1.5rem/1.1666666667 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-h2",
+      "value": "600 1.25rem/1.2 var(--font-display)"
+    },
+    {
+      "name": "si-sys-typography-h3",
+      "value": "600 1rem/1.125 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-h4",
+      "value": "600 0.875rem/1.1428571429 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-h5",
+      "value": "600 0.875rem/1.1428571429 var(--font-sans)"
+    },
+    {
+      "name": "si-sys-typography-h5-bold",
+      "value": "700 0.875rem/1.1428571429 var(--font-sans)"
+    }
+  ]
+}

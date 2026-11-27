@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Plant operations</title>
+    <script>
+      // Apply the saved theme before the first paint so the page doesn't flash.
+      try {
+        var saved = JSON.parse(localStorage.getItem('ixa-ui-theme') || '{}');
+        var theme = saved.theme === 'system'
+          ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : saved.theme || 'dark';
+        document.documentElement.dataset.theme = theme;
+        if (saved.density === 'compact') document.documentElement.dataset.density = 'compact';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

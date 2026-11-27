@@ -1,0 +1,180 @@
+/* No iX table component: this follows the iX `.ix-table` global styles (body-paragraph text, 8px cell
+   padding, border-4 lines under every cell, bold header, hover and selected rows, optional stripes),
+   with iX's 40px list row height (32px compact). */
+.root {
+  --_table-bg: var(--ixa-surface, var(--si-sys-color-background-1));
+  --ix-table--color: var(--si-sys-color-text-primary);
+  --ix-table-cell--border-color: var(--si-sys-color-border-4);
+  --ix-table-row--background: transparent;
+  --ix-table-row--background--active: var(--si-sys-color-background-selected);
+  --ix-table-row--background--hover: var(--si-sys-color-background-hover);
+  --ix-table-row--background--striped-even: var(--si-sys-color-background-0);
+  --ix-table-row--background--striped-odd: var(--si-sys-color-background-1);
+  --ix-table-cell--padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  --ix-table-row--height: var(--si-sys-sizing-size-90);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.scroll {
+  min-width: 0;
+  overflow: auto;
+}
+
+.table {
+  /* Row state and stripe colors are set per row; start them unset so nothing leaks in. */
+  --_row-state: initial;
+  --_row-stripe: initial;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ix-table--color);
+  font: var(--si-sys-typography-body-paragraph);
+  transition: opacity var(--theme-default-time) linear;
+}
+
+.compact {
+  --ix-table-cell--padding: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-40);
+  --ix-table-row--height: var(--si-sys-sizing-size-80);
+}
+
+/* Refetch keeps the frame: old rows stay, dimmed. */
+.refreshing tbody {
+  opacity: 0.55;
+}
+
+.th {
+  height: var(--ix-table-row--height);
+  padding: var(--ix-table-cell--padding);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--ix-table-cell--border-color);
+  background: var(--_table-bg);
+  color: var(--ix-table--color);
+  font: var(--si-sys-typography-body-paragraph);
+  font-weight: var(--si-ref-typography-font-weight-bold);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+  margin: calc(-1 * var(--si-sys-sizing-spacing-y-10)) calc(-1 * var(--si-sys-sizing-spacing-x-20));
+  padding: var(--si-sys-sizing-spacing-y-10) var(--si-sys-sizing-spacing-x-20);
+  border: 0;
+  border-radius: var(--si-sys-sizing-border-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  /* No transition: iX's .ix-table styles change hover and selection at once. */
+}
+.sortButton:hover {
+  background: var(--ix-table-row--background--hover);
+}
+.sortButton:active {
+  background: var(--ix-table-row--background--active);
+}
+
+.sortIcon {
+  color: var(--si-sys-color-text-secondary);
+}
+.sortActive {
+  color: var(--si-sys-color-text-primary);
+}
+
+.td {
+  height: var(--ix-table-row--height);
+  padding: var(--ix-table-cell--padding);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--ix-table-cell--border-color);
+  vertical-align: middle;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+.end {
+  text-align: right;
+}
+.end .sortButton {
+  flex-direction: row-reverse;
+}
+.center {
+  text-align: center;
+}
+
+.selectCell {
+  width: calc(var(--si-sys-sizing-size-80) + var(--si-sys-sizing-spacing-x-40));
+  padding: 0 0 0 var(--si-sys-sizing-spacing-x-40);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--ix-table-cell--border-color);
+  background: var(--_table-bg);
+  vertical-align: middle;
+}
+
+.row {
+  background-color: var(--_row-state, var(--_row-stripe, var(--ix-table-row--background)));
+}
+.row .selectCell {
+  background: transparent;
+}
+
+.striped tbody .row:nth-of-type(odd) {
+  --_row-stripe: var(--ix-table-row--background--striped-odd);
+}
+.striped tbody .row:nth-of-type(even) {
+  --_row-stripe: var(--ix-table-row--background--striped-even);
+}
+
+.row:hover {
+  --_row-state: var(--ix-table-row--background--hover);
+}
+.clickable {
+  cursor: pointer;
+}
+.clickable:active {
+  --_row-state: var(--ix-table-row--background--active);
+}
+.clickable:focus-visible {
+  outline-offset: calc(-1 * var(--si-sys-sizing-focus-ring-width));
+}
+.row.selected {
+  --_row-state: var(--ix-table-row--background--active);
+}
+/* The row whose details are open: selected background plus an accent edge. */
+.row.active {
+  --_row-state: var(--ix-table-row--background--active);
+  box-shadow: inset var(--si-sys-sizing-border-width-selected) 0 0 var(--si-sys-color-border-accent);
+}
+
+.emptyCell {
+  padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-40);
+  border-bottom: var(--si-sys-sizing-border-width-default) solid var(--ix-table-cell--border-color);
+}
+
+.pagination {
+  padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-40) 0;
+}
+
+@media (max-width: 767px) {
+  .hide-md {
+    display: none;
+  }
+}
+@media (max-width: 991px) {
+  .hide-lg {
+    display: none;
+  }
+}
+@media (max-width: 1199px) {
+  .hide-xl {
+    display: none;
+  }
+}

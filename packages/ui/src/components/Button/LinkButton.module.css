@@ -1,0 +1,65 @@
+/* Link button: iX ix-link-button. */
+.linkButton {
+  --ix-link-button--color: var(--si-sys-color-text-accent);
+  --ix-link-button--color--hover: var(--si-sys-color-text-accent-hover);
+  --ix-link-button--color--active: var(--si-sys-color-text-accent-active);
+  --ix-link-button--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-link-button--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-link-button--height: var(--si-sys-sizing-size-80);
+  --ix-link-button--min-width: var(--si-sys-sizing-size-80);
+  --ix-link-button--padding: 0 var(--si-sys-sizing-spacing-x-20) 0 0;
+  --ix-link-button-icon--margin: var(--si-sys-sizing-spacing-x-20);
+  --ix-link-button-link--text-underline-thickness: var(--si-sys-sizing-size-10);
+  --ix-link-button--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  height: var(--ix-link-button--height);
+  min-width: var(--ix-link-button--min-width);
+  padding: var(--ix-link-button--padding);
+  background-color: transparent;
+  color: var(--ix-link-button--color);
+  font: var(--si-sys-typography-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icon:first-child {
+  margin-right: var(--ix-link-button-icon--margin);
+}
+.icon:last-child {
+  margin-left: var(--ix-link-button-icon--margin);
+}
+
+.link {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: underline;
+}
+
+.linkButton:not(.disabled):hover {
+  color: var(--ix-link-button--color--hover);
+}
+.linkButton:not(.disabled):active {
+  color: var(--ix-link-button--color--active);
+}
+.linkButton:not(.disabled):hover .link,
+.linkButton:not(.disabled):active .link {
+  text-decoration-thickness: var(--ix-link-button-link--text-underline-thickness);
+}
+
+.linkButton:focus-visible {
+  outline: var(--ix-link-button--outline-width--focus) solid var(--ix-link-button--outline-color--focus);
+  outline-offset: var(--si-sys-sizing-focus-ring-offset);
+}
+
+.disabled {
+  color: var(--ix-link-button--color--disabled);
+  cursor: default;
+}

@@ -1,0 +1,343 @@
+/* iX 6 ix-group, ix-group-item and ix-group-context-menu. Private --ix-group* properties keep iX's defaults. */
+.group {
+  --ix-group-header--border-color--focus: var(--si-sys-color-effects-focus);
+  --ix-group-expand-icon--color: var(--si-sys-color-text-primary);
+  --ix-group-header-selection-indicator--background: rgba(0, 0, 0, 0);
+  --ix-group-header--color: var(--si-sys-color-text-primary);
+  --ix-group-header--background: var(--si-sys-color-background-1);
+  --ix-group-header--background--active: var(--si-sys-color-background-selected);
+  --ix-group-header--background--hover: var(--si-sys-color-background-hover);
+  --ix-group-header--background--selected: var(--si-sys-color-background-selected);
+  --ix-group--border-color: rgba(0, 0, 0, 0);
+  --ix-group-header-indicator--background--selected: var(--si-sys-color-background-accent-hover);
+  --ix-group-subheader--color: var(--si-sys-color-text-primary);
+  --ix-group-header--font: var(--si-sys-typography-h4);
+  --ix-group-header--border-radius--focus: var(--si-sys-sizing-border-radius-sm);
+  --ix-group-header--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-group--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-group-subheader--font: var(--si-sys-typography-body-paragraph);
+  --ix-group-header--height: var(--si-sys-sizing-size-110);
+  --ix-group--width: var(--si-sys-sizing-size-170);
+  --ix-group--min-width: var(--si-sys-sizing-size-150);
+  --ix-group-header-selection-indicator--width: var(--si-sys-sizing-spacing-x-20);
+  --ix-group-header-content--padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  --ix-group-header-title--min-height: var(--si-sys-sizing-size-70);
+  --ix-group-subheader--min-height: var(--si-sys-sizing-size-60);
+  --ix-group-button-expand-header--margin: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  --ix-group-button-expand-header--margin-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-group-icon--size: var(--si-sys-sizing-icon-md);
+  /* 1 px between rows: the surface behind the group shows through as a separator line. */
+  --ix-group-content--gap: calc(var(--si-sys-sizing-spacing-y-10) / 2);
+  --ix-group-content--margin-top: calc(var(--si-sys-sizing-spacing-y-10) / 2);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--ix-group--width);
+  min-width: var(--ix-group--min-width);
+  border-color: var(--ix-group--border-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fill {
+  --ix-group--width: 100%;
+  --ix-group--min-width: 0;
+}
+
+/* Header: a 64 px block on the filled surface. */
+.header {
+  display: flex;
+  min-height: var(--ix-group-header--height);
+  border-radius: var(--ix-group--border-radius) var(--ix-group--border-radius) 0 0;
+  background-color: var(--ix-group-header--background);
+  color: var(--ix-group-header--color);
+  cursor: pointer;
+}
+.header:hover {
+  background-color: var(--ix-group-header--background--hover);
+}
+.header:active {
+  background-color: var(--ix-group-header--background--active);
+}
+.header.selected,
+.header.selected:hover,
+.header.selected:active {
+  background-color: var(--ix-group-header--background--selected);
+}
+
+.headerClickable {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 4 px strip at the start: accent when the group or one of its items is selected. */
+.indicator {
+  flex: none;
+  width: var(--ix-group-header-selection-indicator--width);
+  border-top-left-radius: var(--ix-group--border-radius);
+  background-color: var(--ix-group-header-selection-indicator--background);
+}
+.header.selected .indicator,
+.indicatorItemSelected {
+  background-color: var(--ix-group-header-indicator--background--selected);
+}
+
+.headerActions {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.selectArea {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+/* The header select button covers the header text; the text below stays visible. */
+.selectButton {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.selectButton:focus-visible {
+  outline: var(--ix-group-header--outline-width--focus) solid var(--ix-group-header--border-color--focus);
+  outline-offset: calc(-1 * var(--ix-group-header--outline-width--focus));
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  flex-basis: 0;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--ix-group-header-content--padding);
+  padding-left: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.propsContainer {
+  width: 100%;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  min-height: var(--ix-group-header-title--min-height);
+  font: var(--ix-group-header--font);
+}
+.title > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subheader {
+  min-height: var(--ix-group-subheader--min-height);
+  overflow: hidden;
+  color: var(--ix-group-subheader--color);
+  font: var(--ix-group-subheader--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chevron button before the title (order -1): chevron-up while open, chevron-down closed. */
+.expandButton {
+  appearance: none;
+  display: flex;
+  flex: none;
+  order: -1;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--ix-group-header-title--min-height);
+  margin: var(--ix-group-button-expand-header--margin);
+  margin-inline-end: var(--ix-group-button-expand-header--margin-inline-end);
+  padding: 0;
+  border: none;
+  border-radius: var(--ix-group-header--border-radius--focus);
+  background: transparent;
+  color: var(--ix-group-expand-icon--color);
+  line-height: 0;
+  cursor: pointer;
+}
+.expandButton:focus-visible {
+  outline: var(--ix-group-header--outline-width--focus) solid var(--ix-group-header--border-color--focus);
+  outline-offset: calc(-1 * var(--ix-group-header--outline-width--focus));
+}
+.expandIcon {
+  width: var(--ix-group-icon--size);
+  height: var(--ix-group-icon--size);
+}
+.hidden {
+  display: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-group-content--gap);
+  margin-top: var(--ix-group-content--margin-top);
+}
+.content[hidden] {
+  display: none;
+}
+
+/* ix-group-context-menu: a 32 px icon button pushed to the end of its row. */
+.contextMenu {
+  --ix-group-context-menu--height: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)
+  );
+  --ix-group-context-menu--width: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)
+  );
+
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--ix-group-context-menu--width);
+  height: var(--ix-group-context-menu--height);
+  margin-block-start: var(--si-sys-sizing-spacing-y-20);
+  margin-inline-end: var(--si-sys-sizing-spacing-x-20);
+  margin-inline-start: auto;
+  cursor: default;
+}
+
+/* ix-group-item: 40 px rows on the filled surface, text indented 40 px. */
+.item {
+  --ix-group-item--color: var(--si-sys-color-text-primary);
+  --ix-group-item--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-group-item-subtitle--color: var(--si-sys-color-text-secondary);
+  --ix-group-item--background--selected: var(--si-sys-color-background-selected);
+  --ix-group-item--background--selected--hover: var(--si-sys-color-background-hover);
+  --ix-group-item--background--selected--active: var(--si-sys-color-background-selected);
+  --ix-group-item--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-group-item--background: var(--si-sys-color-background-1);
+  --ix-group-item-indicator--background--selected: var(--si-sys-color-background-accent-hover);
+  --ix-group-item--font: var(--si-sys-typography-body-paragraph);
+  --ix-group-item--min-height: var(--si-sys-sizing-size-90);
+  --ix-group-item--height: var(--si-sys-sizing-size-90);
+  --ix-group-item-group-footer--padding-left: var(--si-sys-sizing-spacing-x-100);
+  --ix-group-item-icon--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-group-item-group-entry-selection-indicator--width: var(--si-sys-sizing-spacing-x-20);
+  --ix-group-item--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-group-item--outline-offset--focus: calc(-1 * var(--ix-group-item--outline-width--focus));
+
+  display: flex;
+  min-height: var(--ix-group-item--min-height);
+  height: var(--ix-group-item--height);
+}
+
+.itemButton,
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  /* iX sets only the 40 px start padding; the end keeps the browser's 6 px button padding. */
+  padding: 0 var(--si-sys-sizing-spacing-x-30) 0 var(--ix-group-item-group-footer--padding-left);
+  border: none;
+  background-color: var(--ix-group-item--background);
+  color: var(--ix-group-item--color);
+  font: inherit;
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+}
+.itemButton:hover {
+  background-color: var(--ix-group-item--background--selected--hover);
+}
+.itemButton:active {
+  background-color: var(--ix-group-item--background--selected--active);
+}
+.itemSelected .itemButton {
+  background-color: var(--ix-group-item--background--selected);
+}
+.itemSelected .itemButton:hover {
+  background-color: var(--ix-group-item--background--selected--hover);
+}
+.itemSelected .itemButton:active {
+  background-color: var(--ix-group-item--background--selected--active);
+}
+.itemButton:focus-visible {
+  outline: var(--ix-group-item--outline-width--focus) solid var(--ix-group-item--outline-color--focus);
+  outline-offset: var(--ix-group-item--outline-offset--focus);
+}
+.itemButton:disabled {
+  color: var(--ix-group-item--color--disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+.footer {
+  height: auto;
+  min-height: 0;
+  cursor: default;
+}
+.footerItem {
+  height: auto;
+  min-height: 0;
+}
+
+.itemIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ix-group-item-group-entry-selection-indicator--width);
+  height: 100%;
+}
+.itemSelected .itemIndicator {
+  background-color: var(--ix-group-item-indicator--background--selected);
+}
+
+.itemIcon {
+  flex: none;
+  margin-right: var(--ix-group-item-icon--margin-right);
+}
+
+.itemText {
+  overflow: hidden;
+  font: var(--ix-group-item--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemSecondary {
+  display: flex;
+  flex-grow: 1;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ix-group-item-subtitle--color);
+  font: var(--ix-group-item--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.itemSecondary > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

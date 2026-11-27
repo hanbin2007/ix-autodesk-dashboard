@@ -1,0 +1,184 @@
+/* iX 6 ix-card-list. Private --ix-card-list* properties keep iX's defaults. */
+.cardList {
+  --ix-card-list-show-all--border-color: var(--si-sys-color-background-accent);
+  --ix-card-list-show-all--color: var(--si-sys-color-background-accent);
+  --ix-card-list-show-all--color--hover: var(--si-sys-color-background-accent-hover);
+  --ix-card-list-show-all--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-card-list-show-all--background: var(--si-sys-color-background-accent-secondary);
+  --ix-card-list-show-all--background--hover: var(--si-sys-color-background-accent-secondary-hover);
+  --ix-card-list-show-all--background--active: var(--si-sys-color-background-accent-secondary-active);
+  --ix-card-list-title-button--transition-duration: var(--theme-default-time);
+  --ix-card-list-content--transition-duration: var(--theme-default-time);
+  --ix-card-list-show-all--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-card-list-show-all--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-card-list-title--height: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)
+  );
+  --ix-card-list--margin: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  --ix-card-list-title--margin-bottom: var(--si-sys-sizing-spacing-y-60);
+  --ix-card-list-title-button--margin-right: var(--si-sys-sizing-spacing-x-60);
+  --ix-card-list-content--gap: var(--si-sys-sizing-spacing-x-80);
+  --ix-card-list-show-all-card--max-width: calc(var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-x-70));
+  --ix-card-list-show-all-card--min-width: var(--si-sys-sizing-size-150);
+  --ix-card-list-show-all-card--width: var(--si-sys-sizing-size-150);
+  --ix-card-list-show-all-card--min-height: var(--si-sys-sizing-size-150);
+  --ix-card-list-show-all-card-content--min-height: calc(
+    var(--si-sys-sizing-size-150) - 2 * var(--si-sys-sizing-border-width-default)
+  );
+  --ix-card-list-show-all-card--margin-bottom: calc(var(--si-sys-sizing-spacing-y-100) - var(--si-sys-sizing-spacing-y-10));
+  --ix-card-list-show-all-card-icon--size: var(--si-sys-sizing-size-110);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: var(--ix-card-list--margin);
+}
+
+.title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--ix-card-list-title--height);
+  margin-bottom: var(--ix-card-list-title--margin-bottom);
+}
+
+/* iX: the chevron turns over (--theme-default-time, ease-in-out) and the cards fold away with
+   every property transitioning over the same time (max-height, opacity). */
+.titleButton {
+  margin-right: var(--ix-card-list-title-button--margin-right);
+  transition: var(--ix-card-list-title-button--transition-duration) transform ease-in-out;
+}
+.titleButtonCollapsed {
+  transform: rotate(-180deg);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-lg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.showAll {
+  flex-shrink: 0;
+  align-self: center;
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.overflow {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  pointer-events: all;
+  mask-image: var(--ix-card-list--overflow, none);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: calc(100% - var(--ix-card-list-title--height));
+  gap: var(--ix-card-list-content--gap);
+  overflow: auto;
+  transition: var(--ix-card-list-content--transition-duration) ease-in-out;
+}
+.contentCollapsed {
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* listStyle="stack": cards wrap onto new rows. */
+.stack {
+  flex-wrap: wrap;
+}
+
+/* listStyle="scroll": one row that scrolls sideways, edges fade while more is hidden. */
+.scroll {
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* The end card that reveals the hidden cards: accent frame and text. */
+.showMoreCard {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
+  width: var(--ix-card-list-show-all-card--width);
+  min-width: var(--ix-card-list-show-all-card--min-width);
+  max-width: var(--ix-card-list-show-all-card--max-width);
+  min-height: var(--ix-card-list-show-all-card--min-height);
+  margin: 0;
+  padding: 0;
+  border: var(--si-sys-sizing-border-width-default) solid var(--ix-card-list-show-all--border-color);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  background-color: var(--ix-card-list-show-all--background);
+  color: var(--ix-card-list-show-all--color);
+  font: inherit;
+  cursor: pointer;
+  /* No transition: it is an ix-card, whose hover and active surfaces change at once. */
+}
+.showMoreCard:hover {
+  background-color: var(--ix-card-list-show-all--background--hover);
+  color: var(--ix-card-list-show-all--color--hover);
+}
+.showMoreCard:active {
+  background-color: var(--ix-card-list-show-all--background--active);
+  color: var(--ix-card-list-show-all--color--hover);
+}
+.showMoreCard:focus-visible {
+  outline: var(--ix-card-list-show-all--outline-width--focus) solid var(--ix-card-list-show-all--outline-color--focus);
+  outline-offset: var(--ix-card-list-show-all--outline-offset--focus);
+}
+.stack .showMoreCard {
+  margin-bottom: var(--ix-card-list-show-all-card--margin-bottom);
+}
+
+.showMoreContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--si-sys-sizing-spacing-y-40);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: var(--ix-card-list-show-all-card-content--min-height);
+  padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+}
+
+.showMoreIcon {
+  flex-shrink: 0;
+  width: var(--ix-card-list-show-all-card-icon--size);
+  height: var(--ix-card-list-show-all-card-icon--size);
+  min-width: var(--ix-card-list-show-all-card-icon--size);
+  min-height: var(--ix-card-list-show-all-card-icon--size);
+}
+
+.showMoreText {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--si-sys-sizing-size-100);
+  margin: 0;
+  font: var(--si-sys-typography-body-lg-sbold);
+  text-align: center;
+  white-space: normal;
+}

@@ -1,0 +1,168 @@
+/* The pane layout's content area: padded like iX ix-content, and it scrolls on its own. */
+.content {
+  padding: var(--ix-content--padding);
+  padding-bottom: var(--si-sys-sizing-spacing-y-100);
+}
+
+.search {
+  width: 240px;
+}
+
+/* Hierarchy pane */
+.tree {
+  height: 100%;
+}
+
+.treeRow {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-40);
+  min-width: 0;
+}
+
+.treeIcon {
+  flex: none;
+  color: var(--si-sys-color-text-secondary);
+}
+
+.treeLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeStatus {
+  flex: none;
+}
+
+/* Details pane (and the drawer on phones) */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-60);
+  min-width: 0;
+}
+
+.detailsTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-20) var(--si-sys-sizing-spacing-x-40);
+  min-width: 0;
+}
+
+.detailsName {
+  margin: 0;
+  min-width: 0;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-h4);
+  overflow-wrap: anywhere;
+}
+
+.detailsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--si-sys-sizing-spacing-y-40);
+  min-width: 0;
+}
+.detailsSection > * {
+  align-self: stretch;
+}
+.detailsSection > a,
+.detailsSection > button {
+  align-self: flex-start;
+}
+
+.detailsSubheading {
+  margin: 0;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-h5);
+}
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-20);
+  margin: 0;
+  min-width: 0;
+}
+
+.documentActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-x-20);
+}
+
+.documentPreview {
+  display: block;
+  width: 100%;
+  height: min(60vh, 720px);
+  height: min(60dvh, 720px);
+  border: var(--si-sys-sizing-border-width-default) solid var(--si-sys-color-border-3);
+  border-radius: var(--si-sys-sizing-border-radius-sm);
+  /* PDF pages are white in either theme. */
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .search {
+    width: 100%;
+  }
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-sm);
+}
+
+.danger {
+  color: var(--si-sys-color-text-danger);
+  font: var(--si-sys-typography-body-sbold);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--si-sys-sizing-spacing-y-60);
+}
+
+.tileHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--si-sys-sizing-spacing-x-40);
+}
+
+.eventRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Over the limit: icon and words, not color alone. */
+.overLimit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px var(--si-sys-sizing-spacing-x-20);
+  color: var(--si-sys-color-text-danger);
+  font: var(--si-sys-typography-body-sbold);
+}
+
+.overLimitText {
+  flex-basis: 100%;
+  text-align: right;
+  font: var(--si-sys-typography-body-sm);
+}

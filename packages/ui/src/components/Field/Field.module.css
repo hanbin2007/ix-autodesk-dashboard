@@ -1,0 +1,112 @@
+/* iX field wrapper + field label + helper text. */
+.field {
+  --ix-field-label--margin-top: var(--si-sys-sizing-spacing-y-40);
+  --ix-field-label--margin-bottom: var(--si-sys-sizing-spacing-y-20);
+  --ix-field-wrapper-icon--color--info: var(--si-sys-color-background-information);
+  --ix-field-wrapper-icon--color--invalid: var(--si-sys-color-background-danger);
+  --ix-field-wrapper-icon--color--valid: var(--si-sys-color-background-success);
+  --ix-field-wrapper-icon--color--warning: var(--si-sys-color-background-warning);
+  --ix-field-wrapper-bottom-text--gap: var(--si-sys-sizing-spacing-y-20);
+  --ix-field-wrapper-bottom-text--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-field-wrapper-field-top--gap: var(--si-sys-sizing-spacing-x-60);
+  --ix-field-wrapper-bottom-text--margin-top: var(--si-sys-sizing-spacing-y-20);
+  --ix-field-wrapper-bottom-text--margin-bottom: var(--si-sys-sizing-spacing-y-20);
+  --ix-field-wrapper-text-icon--margin: var(--si-sys-sizing-spacing-y-10);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Label row: the label, and optional content pushed to the end (field-top). */
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ix-field-wrapper-field-top--gap);
+  width: 100%;
+  margin-top: var(--ix-field-label--margin-top);
+  margin-bottom: var(--ix-field-label--margin-bottom);
+}
+
+.label {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body);
+}
+
+/* A legend can't take the row's margins reliably, so it gets them as padding. */
+.legend {
+  padding: var(--ix-field-label--margin-top) 0 var(--ix-field-label--margin-bottom);
+}
+
+.labelInvalid {
+  color: var(--si-sys-color-text-danger);
+}
+
+.required {
+  color: inherit;
+}
+
+/* Message row: helper or validation text, and optional content at the end (field-bottom). */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ix-field-wrapper-field-top--gap);
+  width: 100%;
+}
+
+.message {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--ix-field-wrapper-bottom-text--gap);
+  margin: var(--ix-field-wrapper-bottom-text--margin-top) var(--ix-field-wrapper-bottom-text--margin-right)
+    var(--ix-field-wrapper-bottom-text--margin-bottom) 0;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body-paragraph);
+}
+
+.messageIcon {
+  margin: var(--ix-field-wrapper-text-icon--margin);
+}
+
+/* Invalid text is danger colored; warning, info and valid keep primary text and color the icon. */
+.invalid {
+  color: var(--si-sys-color-text-danger);
+}
+.invalid .messageIcon {
+  color: var(--ix-field-wrapper-icon--color--invalid);
+}
+.warning,
+.info,
+.valid {
+  color: var(--si-sys-color-text-primary);
+}
+.warning .messageIcon {
+  color: var(--ix-field-wrapper-icon--color--warning);
+}
+.info .messageIcon {
+  color: var(--ix-field-wrapper-icon--color--info);
+}
+.valid .messageIcon {
+  color: var(--ix-field-wrapper-icon--color--valid);
+}
+
+.bottomEnd {
+  flex: none;
+  margin: var(--ix-field-wrapper-bottom-text--margin-top) 0 var(--ix-field-wrapper-bottom-text--margin-bottom) auto;
+  color: var(--si-sys-color-text-secondary);
+  font: var(--si-sys-typography-body);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,103 @@
+/* iX 6 ix-tile. Private --ix-tile* properties keep iX's defaults. */
+.tile {
+  --ix-tile--background: var(--si-sys-color-background-1);
+  --ix-tile--color: var(--si-sys-color-text-primary);
+  --ix-tile-subheader--color: var(--si-sys-color-text-secondary);
+  --ix-tile-footer--border-color: var(--si-sys-color-background-0);
+  --ix-tile--border-color: rgba(0, 0, 0, 0);
+  --ix-tile--box-shadow: none;
+  --ix-tile--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-tile--border-width: var(--si-sys-sizing-border-width-none);
+  --ix-tile--height--small: var(--si-sys-sizing-size-90);
+  --ix-tile--height--medium: var(--si-sys-sizing-size-120);
+  --ix-tile--height--big: var(--si-sys-sizing-size-150);
+  --ix-tile--width: calc(var(--si-sys-sizing-size-150) + var(--si-sys-sizing-spacing-x-100));
+  --ix-tile-footer--padding: 0 var(--si-sys-sizing-spacing-x-60);
+  --ix-tile-has-content--height: var(--si-sys-sizing-size-90);
+  --ix-tile-has-content--max-height: var(--si-sys-sizing-size-90);
+  --ix-tile-has-content--padding-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-tile-footer--border-width: var(--si-sys-sizing-border-width-default);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--ix-tile--width);
+  min-width: var(--ix-tile--width);
+  max-width: var(--ix-tile--width);
+  border: var(--ix-tile--border-width) solid var(--ix-tile--border-color);
+  border-radius: var(--ix-tile--border-radius);
+  background-color: var(--ix-tile--background);
+  box-shadow: var(--ix-tile--box-shadow);
+  color: var(--ix-tile--color);
+  outline: none;
+}
+
+/* Stretch to the grid cell (width and height) instead of iX's fixed 200 px box. */
+.fill {
+  --ix-tile--width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.small {
+  height: var(--ix-tile--height--small);
+  min-height: var(--ix-tile--height--small);
+  max-height: var(--ix-tile--height--small);
+}
+.medium {
+  height: var(--ix-tile--height--medium);
+  min-height: var(--ix-tile--height--medium);
+  max-height: var(--ix-tile--height--medium);
+}
+.big {
+  height: var(--ix-tile--height--big);
+  min-height: var(--ix-tile--height--big);
+  max-height: var(--ix-tile--height--big);
+}
+.fill.small,
+.fill.medium,
+.fill.big {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.header,
+.subheader,
+.content,
+.footer {
+  box-sizing: border-box;
+  padding: var(--ix-tile-footer--padding);
+}
+
+.header,
+.content {
+  flex-grow: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  font: var(--si-sys-typography-body-lg-sbold);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  letter-spacing: var(--si-ref-typography-letter-spacing-normal);
+  -webkit-font-smoothing: antialiased;
+}
+.header.hasContent {
+  height: var(--ix-tile-has-content--height);
+  max-height: var(--ix-tile-has-content--max-height);
+  padding-inline-end: var(--ix-tile-has-content--padding-inline-end);
+}
+
+.subheader {
+  flex-grow: 0;
+  color: var(--ix-tile-subheader--color);
+}
+
+.footer.hasContent {
+  height: var(--ix-tile-has-content--height);
+  border-block-start: var(--ix-tile-footer--border-width) solid var(--ix-tile-footer--border-color);
+}

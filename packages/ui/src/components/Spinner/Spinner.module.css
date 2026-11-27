@@ -1,0 +1,117 @@
+/* Spinner: iX ix-spinner. A rotating element with a faint track (::before) and an arc
+ * (::after) whose visible part grows and shrinks through a clip-path mask. */
+.spinner {
+  --ix-spinner--border-color: var(--si-sys-color-border-2);
+  --ix-spinner-track--border-color: var(--si-sys-color-border-4);
+  --ix-spinner--border-color--primary: var(--si-sys-color-border-accent-hover);
+  --ix-spinner-track--border-color--primary: var(--si-sys-color-border-4);
+  --ix-spinner-track--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-spinner-track--border-width--selected: var(--si-sys-sizing-border-width-selected);
+  --ix-spinner-track--border-width--emphasis: var(--si-sys-sizing-border-width-emphasis);
+  --ix-spinner--size--md: var(--si-sys-sizing-size-80);
+  --ix-spinner--size--xxs: var(--si-sys-sizing-size-40);
+  --ix-spinner--size--xs: var(--si-sys-sizing-size-50);
+  --ix-spinner--size--sm: var(--si-sys-sizing-size-60);
+  --ix-spinner--size--xxl: var(--si-sys-sizing-size-130);
+  --ix-spinner--rotation-duration: 2s;
+  --ix-spinner--mask-duration: 3s;
+
+  --_size: var(--ix-spinner--size--sm);
+  --_border-width: var(--ix-spinner-track--border-width--selected);
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  min-width: var(--_size);
+  min-height: var(--_size);
+  max-width: var(--_size);
+  max-height: var(--_size);
+  border-radius: 100%;
+  vertical-align: middle;
+  /* The spinner keeps its own timing under reduced motion, as in iX. */
+  animation: rotate var(--ix-spinner--rotation-duration) linear infinite;
+}
+
+/* Arc: inside a button it takes the button text color (iX --ix-button--color). */
+.spinner::after {
+  content: '';
+  position: absolute;
+  inset: 8.33%;
+  box-sizing: border-box;
+  border: var(--_border-width) solid var(--ix-button--color, var(--ix-spinner--border-color));
+  border-radius: 100%;
+  animation: clip-mask var(--ix-spinner--mask-duration) linear infinite;
+}
+
+.spinner:not(.hideTrack)::before {
+  content: '';
+  position: absolute;
+  inset: 8.33%;
+  box-sizing: border-box;
+  border: var(--_border-width) solid var(--ix-spinner-track--border-color);
+  border-radius: 100%;
+}
+
+.primary::after {
+  border-color: var(--ix-spinner--border-color--primary);
+}
+.primary::before {
+  border-color: var(--ix-spinner-track--border-color--primary);
+}
+
+/* xxs 12px (iX xxs), sm 16px (iX xs), md 20px (iX sm), lg 32px (iX md), xxl 96px (iX xxl). */
+.xxs {
+  --_size: var(--ix-spinner--size--xxs);
+  --_border-width: var(--ix-spinner-track--border-width);
+}
+.sm {
+  --_size: var(--ix-spinner--size--xs);
+}
+.md {
+  --_size: var(--ix-spinner--size--sm);
+}
+.lg {
+  --_size: var(--ix-spinner--size--md);
+}
+.xxl {
+  --_size: var(--ix-spinner--size--xxl);
+  --_border-width: var(--ix-spinner-track--border-width--emphasis);
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clip-mask {
+  0% {
+    clip-path: polygon(50% 50%, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+  12.5% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 0, 100% 0, 100% 0);
+  }
+  25% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%);
+  }
+  37.5% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
+  62.5% {
+    clip-path: polygon(50% 50%, 100% 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
+  75% {
+    clip-path: polygon(50% 50%, 100% 100%, 100% 100%, 100% 100%, 0 100%, 0 0);
+  }
+  87.5% {
+    clip-path: polygon(50% 50%, 0 100%, 0 100%, 0 100%, 0 100%, 0 0);
+  }
+  100% {
+    clip-path: polygon(50% 50%, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+}

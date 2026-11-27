@@ -1,0 +1,121 @@
+/* iX 6 ix-pagination: subtle-tertiary 32px buttons, 2px apart; advanced "Page [n] of N"; item count right. */
+.pagination {
+  --ix-pagination-basic--padding: 0 var(--si-sys-sizing-spacing-x-10);
+  --ix-pagination-advanced--padding: 0 var(--si-sys-sizing-spacing-x-50);
+  --ix-pagination-page-selection--width: var(--si-sys-sizing-size-110);
+  --ix-pagination-page-selection--margin: 0 var(--si-sys-sizing-spacing-x-40);
+  --ix-pagination-item-count--margin-inline-start: var(--si-sys-sizing-spacing-x-80);
+  --ix-pagination--min-width: var(--si-sys-sizing-size-80);
+  --ix-pagination--height: var(--si-sys-sizing-size-80);
+  --ix-pagination--padding: 0 var(--si-sys-sizing-spacing-x-40);
+  --ix-pagination-button--margin-inline-start: var(--si-sys-sizing-spacing-x-10);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--si-sys-sizing-spacing-y-30) var(--si-sys-sizing-spacing-x-80);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+}
+
+.range {
+  color: var(--si-sys-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pages {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ix-pagination-basic--padding);
+  white-space: nowrap;
+}
+
+/* The iX subtle-tertiary button. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: var(--ix-pagination--min-width);
+  height: var(--ix-pagination--height);
+  margin: 0;
+  padding: var(--ix-pagination--padding);
+  border: var(--si-sys-sizing-border-width-default) solid transparent;
+  border-radius: var(--si-sys-sizing-border-radius-xs);
+  background-color: transparent;
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body-paragraph-sbold);
+  font-variant-numeric: tabular-nums;
+  /* No transition: iX pagination buttons change state at once. */
+}
+.button + .button {
+  margin-inline-start: var(--ix-pagination-button--margin-inline-start);
+}
+.button:hover:not(:disabled) {
+  background-color: var(--si-sys-color-background-hover);
+}
+.button:active:not(:disabled) {
+  background-color: var(--si-sys-color-background-selected);
+}
+.button:disabled {
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+}
+
+.arrow {
+  padding: 0;
+}
+
+/* The current page: the pressed subtle-tertiary look. */
+.current {
+  background-color: var(--si-sys-color-background-accent-secondary-active);
+  color: var(--si-sys-color-text-accent-hover);
+}
+.current:hover:not(:disabled),
+.current:active:not(:disabled) {
+  background-color: var(--si-sys-color-background-accent-secondary-hover);
+}
+
+.advanced {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ix-pagination-advanced--padding);
+  white-space: nowrap;
+}
+
+.pageSelection {
+  display: inline-block;
+  width: var(--ix-pagination-page-selection--width);
+  margin: var(--ix-pagination-page-selection--margin);
+}
+
+.pageInput {
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.pageInput::-webkit-outer-spin-button,
+.pageInput::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.total {
+  white-space: nowrap;
+}
+
+.itemCount {
+  display: inline-flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--si-sys-sizing-spacing-x-40);
+  /* The iX 24px start margin comes from the row gap here. */
+  white-space: nowrap;
+}

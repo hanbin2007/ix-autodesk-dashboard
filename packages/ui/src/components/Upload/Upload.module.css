@@ -1,0 +1,114 @@
+/* iX upload: a dashed 64 px zone (48 px compact) with the state text on the left and a secondary
+ * button on the right. Solid border while a file is dragged over it, while loading and when disabled. */
+.upload {
+  --ix-upload-icon--color--error: var(--si-sys-color-text-danger);
+  --ix-upload-icon--color--success: var(--si-sys-color-text-success);
+  --ix-upload--border-color: var(--si-sys-color-border-3);
+  --ix-upload--border-color--dragover: var(--si-sys-color-border-accent-hover);
+  --ix-upload-text--color: var(--si-sys-color-text-primary);
+  --ix-upload-text--color--checking: var(--si-sys-color-text-primary);
+  --ix-upload-text--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-upload--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-upload--min-height: var(--si-sys-sizing-size-110);
+  --ix-upload--height: var(--si-sys-sizing-size-110);
+  --ix-upload-file-upload-area--padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60);
+  --ix-upload-file-upload-area--margin-inline-start: var(--si-sys-sizing-spacing-x-60);
+  --ix-upload-state--margin-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-upload-icon--size: var(--si-sys-sizing-icon-lg);
+  --ix-upload-icon--margin-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-upload-file-upload-area--border-width: var(--si-sys-sizing-border-width-default);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  width: 100%;
+  min-height: var(--ix-upload--min-height);
+  height: var(--ix-upload--height);
+  padding: var(--ix-upload-file-upload-area--padding);
+  border: var(--ix-upload-file-upload-area--border-width) dashed var(--ix-upload--border-color);
+  border-radius: var(--ix-upload--border-radius);
+  color: var(--ix-upload-text--color);
+  font: var(--si-sys-typography-body);
+}
+
+.multiline {
+  height: auto;
+  max-height: none;
+}
+.multiline .state,
+.multiline .action {
+  align-self: flex-start;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.text {
+  min-width: 0;
+}
+
+.upload:not(.multiline) .state,
+.upload:not(.multiline) .text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spinner {
+  flex: none;
+  margin-inline-end: var(--ix-upload-state--margin-inline-end);
+}
+
+.stateIcon {
+  flex: none;
+  block-size: var(--ix-upload-icon--size);
+  inline-size: var(--ix-upload-icon--size);
+  min-block-size: var(--ix-upload-icon--size);
+  min-inline-size: var(--ix-upload-icon--size);
+  margin-inline-end: var(--ix-upload-icon--margin-inline-end);
+}
+.iconError {
+  color: var(--ix-upload-icon--color--error);
+}
+.iconSuccess {
+  color: var(--ix-upload-icon--color--success);
+}
+
+.action {
+  flex: none;
+  margin-inline-start: var(--ix-upload-file-upload-area--margin-inline-start);
+}
+
+/* The native file input: present for the picker, never shown. */
+.browser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.fileOver {
+  border-color: var(--ix-upload--border-color--dragover);
+  border-style: solid;
+}
+
+.checking {
+  color: var(--ix-upload-text--color--checking);
+  border-style: solid;
+}
+
+.disabled {
+  border-style: solid;
+  color: var(--ix-upload-text--color--disabled);
+}

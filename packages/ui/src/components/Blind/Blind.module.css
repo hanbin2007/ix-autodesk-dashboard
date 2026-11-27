@@ -1,0 +1,234 @@
+/* iX 6 ix-blind: 48px header (chevron, icon, label, sublabel, actions) over 16px-padded content. */
+.blind {
+  --ix-blind-header--color: var(--si-sys-color-text-primary);
+  --ix-blind-header-sublabel--color: var(--si-sys-color-text-secondary);
+  --ix-blind--border-color--outline: var(--si-sys-color-border-3);
+  --ix-blind--background: var(--si-sys-color-background-1);
+  --ix-blind--surface: transparent;
+  --ix-blind--border-color: var(--si-sys-color-border-3);
+  --ix-blind--status-color: transparent;
+  --ix-blind--strip-width: var(--si-sys-sizing-border-width-emphasis);
+  --ix-blind-content--transition-duration: var(--theme-default-time);
+  --ix-blind--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-blind--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-blind-section--border-radius: max(0px, var(--ix-blind--border-radius) - var(--ix-blind--border-width));
+  --ix-blind-header-wrapper--height: calc(var(--si-sys-sizing-size-100) - var(--si-sys-sizing-border-width-default));
+  --ix-blind-header-content--padding-left: calc(var(--si-sys-sizing-spacing-x-40) - var(--si-sys-sizing-border-width-default));
+  --ix-blind-content--padding-left: calc(var(--si-sys-sizing-spacing-x-60) - var(--si-sys-sizing-border-width-default));
+  --ix-blind-header-title--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-blind-collapse-icon--margin-right: var(--si-sys-sizing-spacing-x-40);
+  --ix-blind-header-title-col--width: calc(100% - var(--si-sys-sizing-spacing-x-60));
+  --ix-blind-header-title-label--padding-inline-end: var(--si-sys-sizing-spacing-x-40);
+  --ix-blind-header-title-sublabel--padding-inline: var(--si-sys-sizing-spacing-x-40);
+  --ix-blind-content--padding: var(--si-sys-sizing-spacing-y-60) var(--si-sys-sizing-spacing-x-60);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--ix-blind--border-radius);
+  color: var(--si-sys-color-text-primary);
+  font: var(--si-sys-typography-body);
+}
+
+/* Stacked blinds get a small gap instead of touching frames. */
+.blind + .blind {
+  margin-top: var(--si-sys-sizing-spacing-y-40);
+}
+
+.outline {
+  --ix-blind--surface: transparent;
+  --ix-blind--border-color: var(--ix-blind--border-color--outline);
+}
+.outline.collapsed {
+  --ix-blind-header-wrapper--height: calc(var(--si-sys-sizing-size-100) - 2 * var(--si-sys-sizing-border-width-default));
+}
+
+.filled {
+  --ix-blind--surface: var(--ix-blind--background);
+  --ix-blind--border-width: 0px;
+  --ix-blind-header-wrapper--height: var(--si-sys-sizing-size-100);
+  --ix-blind-header-content--padding-left: var(--si-sys-sizing-spacing-x-40);
+  --ix-blind-content--padding-left: var(--si-sys-sizing-spacing-x-60);
+}
+
+/* Status variants: a strip on the left edge. */
+.blind-danger {
+  --ix-blind--status-color: var(--si-sys-color-border-danger);
+}
+.blind-warning {
+  --ix-blind--status-color: var(--si-sys-color-border-warning);
+}
+.blind-caution {
+  --ix-blind--status-color: var(--si-sys-color-border-caution);
+}
+.blind-information {
+  --ix-blind--status-color: var(--si-sys-color-border-information);
+}
+.blind-accent {
+  --ix-blind--status-color: var(--si-sys-color-border-accent);
+}
+.blind-critical {
+  --ix-blind--status-color: var(--si-sys-color-border-critical);
+}
+.blind-success {
+  --ix-blind--status-color: var(--si-sys-color-border-success);
+}
+.blind-neutral {
+  --ix-blind--status-color: var(--si-sys-color-border-neutral);
+}
+.status::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--ix-blind--strip-width);
+  border-radius: var(--ix-blind--border-radius) 0 0 var(--ix-blind--border-radius);
+  background-color: var(--ix-blind--status-color);
+  pointer-events: none;
+}
+
+.chrome {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: var(--ix-blind--border-width) solid var(--ix-blind--border-color);
+  border-radius: inherit;
+  background-color: var(--ix-blind--surface);
+}
+
+.headerWrapper {
+  position: relative;
+  height: var(--ix-blind-header-wrapper--height);
+  min-height: var(--ix-blind-header-wrapper--height);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* The button covers the whole header; the visible content sits on top and lets clicks through. */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ix-blind-section--border-radius) var(--ix-blind-section--border-radius) 0 0;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.collapsed .header {
+  border-radius: var(--ix-blind-section--border-radius);
+}
+.header:hover {
+  background-color: var(--si-sys-color-background-hover);
+}
+.header:active {
+  background-color: var(--si-sys-color-background-active);
+}
+
+.headerContent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  padding-left: var(--ix-blind-header-content--padding-left);
+  pointer-events: none;
+}
+
+.collapseIcon,
+.titleIcon {
+  flex: none;
+  margin-right: var(--ix-blind-collapse-icon--margin-right);
+  color: var(--ix-blind-header--color);
+}
+
+/* iX animateChevron: rotateZ to 180deg (open) or 0 over Animation.defaultTime, Easing.easeOutQuad. */
+.collapseIcon {
+  transition: transform var(--theme-default-time) var(--ixa-ease-out-quad);
+}
+.open {
+  transform: rotate(180deg);
+}
+
+.headerTitle {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  margin-right: var(--ix-blind-header-title--margin-right);
+}
+
+.titleRow {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.titleCol {
+  display: inline-flex;
+  align-items: center;
+  width: var(--ix-blind-header-title-col--width);
+  overflow: hidden;
+}
+.titleCol + .titleCol {
+  justify-content: flex-end;
+}
+
+.titleLabel {
+  padding-inline-end: var(--ix-blind-header-title-label--padding-inline-end);
+  overflow: hidden;
+  color: var(--ix-blind-header--color);
+  font: var(--si-sys-typography-body-lg);
+  font-weight: var(--si-ref-typography-font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sublabel {
+  padding-inline: var(--ix-blind-header-title-sublabel--padding-inline);
+  overflow: hidden;
+  color: var(--ix-blind-header-sublabel--color);
+  font: var(--si-sys-typography-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-right: var(--si-sys-sizing-spacing-x-20);
+  pointer-events: all;
+}
+
+/* iX .blind-content: the padding transitions (ease-in), and animateChevron fades the content to
+   opacity 1 or 0 with the chevron (defaultTime, easeOutQuad). Collapsed, the box keeps its place
+   with no height or vertical padding; its children are hidden at once, as iX drops the slot. */
+.content {
+  display: block;
+  padding: var(--ix-blind-content--padding);
+  padding-left: var(--ix-blind-content--padding-left);
+  transition-property: padding, opacity;
+  transition-duration: var(--ix-blind-content--transition-duration), var(--theme-default-time);
+  transition-timing-function: ease-in, var(--ixa-ease-out-quad);
+}
+.hide {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  opacity: 0;
+}

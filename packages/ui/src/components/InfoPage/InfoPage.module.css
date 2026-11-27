@@ -1,0 +1,93 @@
+/* InfoPage: iX ix-info-page. Private --ix-* variables keep iX's names and default values. */
+.infoPage {
+  --ix-info-page-icon--size: var(--si-sys-sizing-size-110);
+  --ix-info-page--padding: var(--si-sys-sizing-spacing-y-90) var(--si-sys-sizing-spacing-x-60);
+  --ix-info-page-content--max-width: calc(var(--si-sys-sizing-size-200) + var(--si-sys-sizing-spacing-x-130));
+  --ix-info-page-content-image--margin-block-end: var(--si-sys-sizing-spacing-y-100);
+  --ix-info-page-content-message--max-width: calc(var(--si-sys-sizing-size-190) + var(--si-sys-sizing-spacing-x-100));
+  --ix-info-page-content-message--margin-block-end: var(--si-sys-sizing-spacing-y-60);
+  --ix-info-page-message-description--margin-block-start: var(--si-sys-sizing-spacing-y-60);
+  --ix-info-page-content-action--margin-block-start: var(--si-sys-sizing-spacing-y-90);
+  --ix-info-page--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-info-page--padding--mobile: var(--si-sys-sizing-spacing-y-80) var(--si-sys-sizing-spacing-x-60);
+
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--ix-info-page--padding);
+  color: var(--si-sys-color-text-primary);
+}
+.infoPage *,
+.infoPage *::before,
+.infoPage *::after {
+  box-sizing: border-box;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--ix-info-page-content--max-width);
+  margin: auto;
+  text-align: center;
+}
+
+.image {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 100%;
+  margin-block-end: var(--ix-info-page-content-image--margin-block-end);
+}
+.image > :not(.icon) {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Doubled class: wins over the Icon size classes whatever the stylesheet order. */
+.icon.icon {
+  width: var(--ix-info-page-icon--size);
+  height: var(--ix-info-page-icon--size);
+  min-width: var(--ix-info-page-icon--size);
+  min-height: var(--ix-info-page-icon--size);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--ix-info-page-content-message--max-width);
+}
+
+.title {
+  margin: 0;
+  color: var(--si-sys-color-text-primary);
+}
+
+/* Without actions or a description iX keeps 16px under the title. */
+.infoPage:not(.hasActions) .message > .title:last-child {
+  margin-block-end: var(--ix-info-page-content-message--margin-block-end);
+}
+
+.description {
+  margin: var(--ix-info-page-message-description--margin-block-start) 0 0;
+  color: var(--si-sys-color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ix-info-page--gap);
+  width: 100%;
+  margin-block-start: var(--ix-info-page-content-action--margin-block-start);
+}
+
+@media only screen and (max-width: 48em) {
+  .infoPage {
+    padding: var(--ix-info-page--padding--mobile);
+  }
+}

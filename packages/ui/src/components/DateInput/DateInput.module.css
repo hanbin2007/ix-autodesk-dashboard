@@ -1,0 +1,27 @@
+/* Date, time and date-time inputs: iX ix-date-input, ix-time-input and ix-datetime-input. The
+ * field itself is the framework Input (iX input); this file adds the picker button and the
+ * dropdown the picker opens in. */
+.pickerField {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+/* iX: a 16 px subtle-tertiary icon button 4 px from the field's end edge. Doubled class: wins
+ * over the button's own margin whatever the stylesheet order. */
+.fieldButton.fieldButton {
+  margin-inline-end: calc(
+    var(--si-sys-sizing-spacing-x-20) - var(--si-sys-sizing-spacing-x-40) - var(--si-sys-sizing-border-width-default)
+  );
+}
+
+/* iX :host(.active): while the picker is open the field keeps its hover look. The bordered box
+ * is the input's parent (the framework Input control). Invalid fields keep their own border. */
+.open div:has(> input:not([aria-invalid='true']):not(:disabled):not(:read-only)) {
+  border-color: var(--ix-input--border-color--hover);
+  background-color: var(--ix-input--background--hover);
+}
+
+.alignEnd.alignEnd {
+  text-align: end;
+}

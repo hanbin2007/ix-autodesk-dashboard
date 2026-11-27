@@ -1,0 +1,235 @@
+/* iX button group of iX toggle buttons: joined, no gap, inner corners square. */
+.group {
+  --ix-button--border-radius: var(--si-sys-sizing-border-radius-xs);
+  --ix-button--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-button--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-button--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-button--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-button--padding: 0 var(--si-sys-sizing-spacing-x-40);
+  --ix-button-icon--margin-right: var(--si-sys-sizing-spacing-x-20);
+  --ix-toggle-button--height: var(--si-sys-sizing-size-80);
+  --ix-toggle-button--min-width: var(--si-sys-sizing-size-120);
+  --ix-icon-button--size: max(
+    var(--si-sys-sizing-size-80),
+    var(--si-sys-sizing-icon-md) + 2 * var(--si-sys-sizing-spacing-x-30)
+  );
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Extra size (iX toggle buttons are 32 px): 24 px, like the 16 px icon button. */
+.sm {
+  --ix-toggle-button--height: var(--si-sys-sizing-size-70);
+  --ix-icon-button--size: max(
+    var(--si-sys-sizing-size-70),
+    var(--si-sys-sizing-icon-sm) + 2 * var(--si-sys-sizing-spacing-x-20)
+  );
+}
+
+/* Variant colors (iX --ix-button--*--<variant>). */
+.primary {
+  --_bg: var(--si-sys-color-background-accent);
+  --_bg-hover: var(--si-sys-color-background-accent-hover);
+  --_bg-active: var(--si-sys-color-background-accent-active);
+  --_bg-pressed: var(--si-sys-color-background-accent-hover);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-hover);
+  --_bg-disabled: var(--si-sys-color-background-1);
+  --_border: rgba(0, 0, 0, 0);
+  --_border-hover: rgba(0, 0, 0, 0);
+  --_border-active: rgba(0, 0, 0, 0);
+  --_border-disabled: rgba(0, 0, 0, 0);
+  --_color: var(--si-sys-color-text-on-accent);
+  --_color-hover: var(--si-sys-color-text-on-accent);
+  --_color-active: var(--si-sys-color-text-on-accent);
+  --_color-pressed: var(--si-sys-color-text-on-accent);
+  --_color-pressed-hover: var(--si-sys-color-text-on-accent);
+  --_color-pressed-active: var(--si-sys-color-text-on-accent);
+}
+.secondary {
+  --_bg: var(--si-sys-color-background-accent-secondary);
+  --_bg-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-active: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-disabled: rgba(0, 0, 0, 0);
+  --_border: var(--si-sys-color-border-accent);
+  --_border-hover: var(--si-sys-color-border-accent-hover);
+  --_border-active: var(--si-sys-color-border-accent-active);
+  --_border-disabled: var(--si-sys-color-border-3);
+  --_color: var(--si-sys-color-text-accent);
+  --_color-hover: var(--si-sys-color-text-accent-hover);
+  --_color-active: var(--si-sys-color-text-accent-active);
+  --_color-pressed: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-hover: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-active: var(--si-sys-color-text-accent-active);
+}
+.tertiary {
+  --_bg: rgba(0, 0, 0, 0);
+  --_bg-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-active: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-disabled: rgba(0, 0, 0, 0);
+  --_border: rgba(0, 0, 0, 0);
+  --_border-hover: rgba(0, 0, 0, 0);
+  --_border-active: rgba(0, 0, 0, 0);
+  --_border-disabled: rgba(0, 0, 0, 0);
+  --_color: var(--si-sys-color-text-accent);
+  --_color-hover: var(--si-sys-color-text-accent-hover);
+  --_color-active: var(--si-sys-color-text-accent-active);
+  --_color-pressed: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-hover: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-active: var(--si-sys-color-text-accent-active);
+}
+.subtle-primary {
+  --_bg: var(--si-sys-color-background-2);
+  --_bg-hover: var(--si-sys-color-background-hover);
+  --_bg-active: var(--si-sys-color-background-selected);
+  --_bg-pressed: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-disabled: var(--si-sys-color-background-1);
+  --_border: rgba(0, 0, 0, 0);
+  --_border-hover: rgba(0, 0, 0, 0);
+  --_border-active: rgba(0, 0, 0, 0);
+  --_border-disabled: rgba(0, 0, 0, 0);
+  --_color: var(--si-sys-color-text-primary);
+  --_color-hover: var(--si-sys-color-text-primary);
+  --_color-active: var(--si-sys-color-text-primary);
+  --_color-pressed: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-hover: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-active: var(--si-sys-color-text-accent-hover);
+}
+.subtle-secondary {
+  --_bg: rgba(0, 0, 0, 0);
+  --_bg-hover: var(--si-sys-color-background-hover);
+  --_bg-active: var(--si-sys-color-background-selected);
+  --_bg-pressed: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-disabled: rgba(0, 0, 0, 0);
+  --_border: var(--si-sys-color-border-2);
+  --_border-hover: var(--si-sys-color-border-2);
+  --_border-active: var(--si-sys-color-border-2);
+  --_border-disabled: var(--si-sys-color-border-3);
+  --_color: var(--si-sys-color-text-primary);
+  --_color-hover: var(--si-sys-color-text-primary);
+  --_color-active: var(--si-sys-color-text-primary);
+  --_color-pressed: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-hover: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-active: var(--si-sys-color-text-accent-hover);
+}
+.subtle-tertiary {
+  --_bg: rgba(0, 0, 0, 0);
+  --_bg-hover: var(--si-sys-color-background-hover);
+  --_bg-active: var(--si-sys-color-background-selected);
+  --_bg-pressed: var(--si-sys-color-background-accent-secondary-active);
+  --_bg-pressed-hover: var(--si-sys-color-background-accent-secondary-hover);
+  --_bg-disabled: rgba(0, 0, 0, 0);
+  --_border: rgba(0, 0, 0, 0);
+  --_border-hover: rgba(0, 0, 0, 0);
+  --_border-active: rgba(0, 0, 0, 0);
+  --_border-disabled: rgba(0, 0, 0, 0);
+  --_color: var(--si-sys-color-text-primary);
+  --_color-hover: var(--si-sys-color-text-primary);
+  --_color-active: var(--si-sys-color-text-primary);
+  --_color-pressed: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-hover: var(--si-sys-color-text-accent-hover);
+  --_color-pressed-active: var(--si-sys-color-text-accent-hover);
+}
+
+/* iX toggle button. */
+.button {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ix-toggle-button--min-width);
+  height: var(--ix-toggle-button--height);
+  margin: 0;
+  padding: var(--ix-button--padding);
+  overflow: hidden;
+  border: var(--ix-button--border-width) solid var(--_border);
+  border-radius: var(--ix-button--border-radius);
+  background-color: var(--_bg);
+  color: var(--_color);
+  font: var(--si-sys-typography-body-paragraph-sbold);
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Button group: only the outer corners stay round. */
+.button:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.button:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.button:hover {
+  border-color: var(--_border-hover);
+  background-color: var(--_bg-hover);
+  color: var(--_color-hover);
+}
+.button:active {
+  border-color: var(--_border-active);
+  background-color: var(--_bg-active);
+  color: var(--_color-active);
+}
+
+/* Pressed: the chosen button. */
+.pressed {
+  background-color: var(--_bg-pressed);
+  color: var(--_color-pressed);
+}
+.pressed:hover {
+  background-color: var(--_bg-pressed-hover);
+  color: var(--_color-pressed-hover);
+}
+.pressed:active {
+  background-color: var(--_bg-pressed-hover);
+  color: var(--_color-pressed-active);
+}
+
+.button:focus-visible {
+  z-index: 1;
+  outline: var(--ix-button--outline-width--focus) solid var(--ix-button--outline-color--focus);
+  outline-offset: var(--ix-button--outline-offset--focus);
+}
+
+.button:disabled {
+  border-color: var(--_border-disabled);
+  background-color: var(--_bg-disabled);
+  color: var(--si-sys-color-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  pointer-events: none;
+}
+.iconWithText {
+  margin-right: var(--ix-button-icon--margin-right);
+}
+
+/* iX icon toggle button: square, icon only. */
+.iconOnly {
+  min-width: var(--ix-icon-button--size);
+  width: var(--ix-icon-button--size);
+  height: var(--ix-icon-button--size);
+  padding: 0;
+}

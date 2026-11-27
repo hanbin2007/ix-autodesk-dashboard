@@ -1,0 +1,248 @@
+/* ModalShell and its parts: iX ix-modal, ix-modal-header, ix-modal-content, ix-modal-footer and
+   ix-modal-loading. Private --ix-* variables keep iX's names and default values. */
+
+.backdrop {
+  --ix-modal-backdrop--background: var(--si-sys-color-effects-backdrop);
+  /* iX slides a non-centered modal in to 40px below the top. */
+  --ix-modal--offset-top: 40px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--theme-z-index-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: var(--ix-modal--offset-top) var(--si-sys-sizing-spacing-x-60) var(--si-sys-sizing-spacing-y-60);
+  /* iX's ::backdrop comes and goes with the dialog, without a fade. */
+  background: var(--ix-modal-backdrop--background);
+}
+
+.centered {
+  justify-content: center;
+  padding-top: var(--si-sys-sizing-spacing-y-60);
+}
+
+/* iX `hideBackdrop`: the page stays visible, the dialog stays modal. */
+.noBackdrop {
+  background: transparent;
+}
+
+.modal {
+  --ix-modal--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-modal--color: var(--si-sys-color-text-primary);
+  --ix-modal--background: var(--si-sys-color-background-3);
+  --ix-modal--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-modal-dialog--padding: var(--si-sys-sizing-spacing-y-60);
+  --ix-modal--width--360: calc(var(--si-sys-sizing-size-170) + var(--si-sys-sizing-spacing-x-100));
+  --ix-modal--width--480: var(--si-sys-sizing-size-180);
+  --ix-modal--width--600: var(--si-sys-sizing-size-190);
+  --ix-modal--width--720: var(--si-sys-sizing-size-200);
+  --ix-modal--width--840: calc(
+    var(--si-sys-sizing-size-200) + var(--si-sys-sizing-spacing-x-140) + var(--si-sys-sizing-spacing-x-80)
+  );
+  --ix-modal-with-icon--margin-left: var(--si-sys-sizing-spacing-x-110);
+  --ix-modal--max-height: 80vh;
+  --ixa-surface: var(--ix-modal--background);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(var(--ix-modal--width--360) + 2 * var(--ix-modal-dialog--padding));
+  max-width: 100%;
+  max-height: var(--ix-modal--max-height);
+  padding: var(--ix-modal-dialog--padding);
+  border: none;
+  border-radius: var(--ix-modal--border-radius);
+  background: var(--ix-modal--background);
+  color: var(--ix-modal--color);
+  box-shadow: var(--ix-modal--box-shadow);
+  overflow-wrap: break-word;
+  /* iX slideInModal: Animation.mediumTime, Easing.easeOutQuad. */
+  animation: slide-in var(--theme-medium-time) var(--ixa-ease-out-quad);
+}
+.modal:focus,
+.modal:focus-visible {
+  outline: none;
+}
+.centered .modal {
+  animation-name: slide-in-centered;
+}
+/* iX slideOutModal: the same move backwards; the dialog unmounts when it ends (usePresence). */
+.exiting .modal {
+  animation: slide-out var(--theme-medium-time) var(--ixa-ease-out-quad) forwards;
+}
+.exiting.centered .modal {
+  animation-name: slide-out-centered;
+}
+/* iX `disableAnimation`: no slide in or out (the component also skips the exit wait). */
+.noAnimation .modal {
+  animation: none;
+}
+
+/* iX sizes the <dialog> content box: the width plus 16px padding on each side. */
+.size-360 {
+  width: calc(var(--ix-modal--width--360) + 2 * var(--ix-modal-dialog--padding));
+}
+.size-480 {
+  width: calc(var(--ix-modal--width--480) + 2 * var(--ix-modal-dialog--padding));
+}
+.size-600 {
+  width: calc(var(--ix-modal--width--600) + 2 * var(--ix-modal-dialog--padding));
+}
+.size-720 {
+  width: calc(var(--ix-modal--width--720) + 2 * var(--ix-modal-dialog--padding));
+}
+.size-840 {
+  width: calc(var(--ix-modal--width--840) + 2 * var(--ix-modal-dialog--padding));
+}
+.size-full-width {
+  width: 95%;
+}
+.size-full-screen {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  /* iX pins a full-screen dialog with `transform: none !important`, which also beats the slide:
+     it only fades in and out. */
+  transform: none !important;
+}
+.fullScreenBackdrop {
+  padding: 0;
+  background: var(--si-sys-color-background-3);
+}
+
+.form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ix-modal-header */
+.header {
+  --ix-modal-header--padding: var(--si-sys-sizing-spacing-y-40) 0 var(--si-sys-sizing-spacing-y-40)
+    var(--si-sys-sizing-spacing-x-40);
+  --ix-modal-header--gap: var(--si-sys-sizing-spacing-x-60);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ix-modal-header--gap);
+  box-sizing: border-box;
+  padding: var(--ix-modal-header--padding);
+}
+
+.headerIcon {
+  flex: none;
+}
+
+.modalTitle {
+  flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0;
+  color: var(--ix-modal--color, var(--si-sys-color-text-primary));
+}
+
+.close {
+  flex: none;
+  align-self: flex-start;
+}
+
+/* ix-modal-content */
+.content {
+  --ix-modal-content--padding: 0 var(--si-sys-sizing-spacing-x-40) var(--si-sys-sizing-spacing-y-40);
+
+  display: block;
+  position: relative;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ix-modal-content--padding);
+  font: var(--si-sys-typography-body-paragraph);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  letter-spacing: var(--si-ref-typography-letter-spacing-normal);
+}
+
+/* ix-modal-footer */
+.footer {
+  --ix-modal-footer--padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-40);
+  --ix-modal-footer--gap: var(--si-sys-sizing-spacing-x-40);
+
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-end;
+  gap: var(--ix-modal-footer--gap);
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: var(--ix-modal-footer--padding);
+}
+
+/* iX .with-icon: with a header icon, the content and footer line up with the title. */
+.withIcon {
+  margin-left: var(--ix-modal-with-icon--margin-left, var(--si-sys-sizing-spacing-x-110));
+}
+
+/* ix-modal-loading */
+.loading {
+  --ix-modal-loading--gap: var(--si-sys-sizing-spacing-x-40);
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ix-modal-loading--gap);
+  overflow: hidden;
+  font: var(--si-sys-typography-body);
+}
+
+.loadingText {
+  display: block;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* iX: opacity 0 to 1 while sliding down 40px (centered: from translateY(-90%) to -50%, so 40 % of
+   its height higher). The backdrop's padding holds the 40px offset, so the move ends at 0. */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--ix-modal--offset-top)));
+  }
+}
+
+@keyframes slide-in-centered {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--ix-modal--offset-top)));
+  }
+}
+
+@keyframes slide-out-centered {
+  to {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+}

@@ -1,0 +1,153 @@
+/* Time picker: iX ix-time-picker. The --ix-time-picker-* properties are iX's own, with iX's
+ * defaults. The card around it is the iX date-time card (DateTime.module.css). */
+.timePicker {
+  --ix-time-picker-column-header--color: var(--si-sys-color-text-secondary);
+  --ix-time-picker-day--color: var(--si-sys-color-text-accent);
+  --ix-time-picker-day--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-time-picker-day--color--disabled: var(--si-sys-color-text-disabled);
+  --ix-time-picker-day--background--hover: var(--si-sys-color-background-hover);
+  --ix-time-picker-day--background--selected: var(--si-sys-color-background-accent);
+  --ix-time-picker-day--background--selected--active: var(--si-sys-color-background-accent-active);
+  --ix-time-picker-day--background--selected--disabled: var(--si-sys-color-background-1);
+  --ix-time-picker-day--background--selected--hover: var(--si-sys-color-background-accent-hover);
+  --ix-time-picker-day--color--selected: var(--si-sys-color-text-on-accent);
+  --ix-time-picker-day--color--selected--disabled: var(--si-sys-color-text-disabled);
+
+  --ix-time-picker-day--font-weight--selected: var(--si-ref-typography-font-weight-sbold);
+  --ix-time-picker-header--height: var(--si-sys-sizing-size-80);
+  --ix-time-picker-column-header--height: var(--si-sys-sizing-size-90);
+  --ix-time-picker-column-header--width: var(--si-sys-sizing-size-90);
+  --ix-time-picker-column-header--line-height: var(--si-sys-sizing-size-90);
+  --ix-time-picker-column-separator--margin-top: var(--si-sys-sizing-size-100);
+  --ix-time-picker-column-separator--width: var(--si-sys-sizing-spacing-x-40);
+  --ix-time-picker-element-list--max-height: calc(
+    var(--si-sys-sizing-size-90) * 6 + var(--si-sys-sizing-spacing-y-10) * 6
+  );
+  --ix-time-picker-element-container--width: var(--si-sys-sizing-size-90);
+  --ix-time-picker-element-container--height: var(--si-sys-sizing-size-90);
+  --ix-time-picker-element-container--margin-bottom: var(--si-sys-sizing-spacing-y-10);
+  --ix-time-picker-element-list-padding--width: var(--si-sys-sizing-size-90);
+  --ix-time-picker-element-list-padding--height: calc(
+    var(--si-sys-sizing-size-90) * 5 + 5 * var(--si-sys-sizing-spacing-y-10)
+  );
+  --ix-time-picker-element-list--padding: calc(var(--si-sys-sizing-focus-ring-offset) + var(--si-sys-sizing-focus-ring-width));
+  --ix-time-picker-element-list--margin: calc(var(--ix-time-picker-element-list--padding) * -1);
+  --ix-time-picker-day--outline-width--focus: var(--si-sys-sizing-focus-ring-width);
+  --ix-time-picker-day--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+/* "Time", centered in the card header. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ix-time-picker-header--height);
+  font: var(--si-sys-typography-body);
+}
+
+.clock {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+.unit {
+  display: flex;
+  align-items: start;
+  height: 100%;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+.columnHeader {
+  width: var(--ix-time-picker-column-header--width);
+  height: var(--ix-time-picker-column-header--height);
+  overflow: hidden;
+  color: var(--ix-time-picker-column-header--color);
+  line-height: var(--ix-time-picker-column-header--line-height);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-time-picker-column-separator--width);
+  min-height: 100%;
+  margin-top: var(--ix-time-picker-column-separator--margin-top);
+  font: var(--si-sys-typography-body-paragraph);
+  font-feature-settings: 'clig' off, 'liga' off;
+  letter-spacing: var(--si-ref-typography-letter-spacing-normal);
+}
+
+.list {
+  /* The cells measure their offset from the list when it scrolls to the selected value. */
+  position: relative;
+  max-height: var(--ix-time-picker-element-list--max-height);
+  margin: var(--ix-time-picker-element-list--margin);
+  margin-block-end: 0;
+  padding: var(--ix-time-picker-element-list--padding);
+  overflow: auto;
+  outline: none;
+  list-style-type: none;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ix-time-picker-element-container--width);
+  height: var(--ix-time-picker-element-container--height);
+  margin-bottom: var(--ix-time-picker-element-container--margin-bottom);
+  color: var(--ix-time-picker-day--color);
+  font: var(--si-sys-typography-body);
+  cursor: pointer;
+}
+.cell:hover:not(.disabled) {
+  background-color: var(--ix-time-picker-day--background--hover);
+}
+.cell:focus-visible {
+  outline: var(--ix-time-picker-day--outline-width--focus) solid var(--ix-time-picker-day--outline-color--focus);
+  outline-offset: var(--ix-time-picker-day--outline-offset--focus);
+}
+.cell.disabled {
+  cursor: default;
+}
+.cell.disabled:not(.selected) {
+  color: var(--ix-time-picker-day--color--disabled);
+}
+.cell.selected {
+  background-color: var(--ix-time-picker-day--background--selected);
+  color: var(--ix-time-picker-day--color--selected);
+  font-weight: var(--ix-time-picker-day--font-weight--selected);
+}
+.cell.selected:hover:not(.disabled) {
+  background-color: var(--ix-time-picker-day--background--selected--hover);
+}
+.cell.selected:active:not(.disabled) {
+  background-color: var(--ix-time-picker-day--background--selected--active);
+}
+.cell.selected.disabled {
+  background-color: var(--ix-time-picker-day--background--selected--disabled);
+  color: var(--ix-time-picker-day--color--selected--disabled);
+}
+/* Lets the last values scroll up to the top of the list. */
+.listPadding {
+  width: var(--ix-time-picker-element-list-padding--width);
+  height: var(--ix-time-picker-element-list-padding--height);
+  min-height: var(--ix-time-picker-element-list-padding--height);
+}

@@ -1,0 +1,145 @@
+/* iX ix-application + ix-content, as a page that scrolls as a whole. */
+.shell {
+  /* Header height (48px bar + 1px border) and menu widths, read by the menu and by app CSS
+     for sticky offsets. */
+  --ixa-header-height: calc(var(--si-sys-sizing-size-100) + var(--si-sys-sizing-border-width-default));
+  --ixa-menu-width: max(var(--si-sys-sizing-size-100), var(--si-sys-sizing-icon-lg) + 2 * var(--si-sys-sizing-spacing-x-50));
+  --ixa-menu-width-expanded: var(--si-sys-sizing-size-160);
+  /* Width the menu takes from the content (0 when it floats or hides). */
+  --ixa-nav-width: var(--ixa-menu-width);
+
+  /* iX ix-application skip link */
+  --ix-application-skip-link--background: var(--si-sys-color-background-1);
+  --ix-application-skip-link--color: var(--si-sys-color-text-accent);
+  --ix-application-skip-link--outline-color--focus: var(--si-sys-color-effects-focus);
+  --ix-application-skip-link--outline-width--focus: var(--si-sys-sizing-border-width-default);
+  --ix-application-skip-link--outline-offset--focus: var(--si-sys-sizing-focus-ring-offset);
+  --ix-application-skip-link--padding: var(--si-sys-sizing-spacing-y-40) var(--si-sys-sizing-spacing-x-60);
+
+  /* iX ix-content */
+  --ix-content--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-90) var(--si-sys-sizing-spacing-y-20)
+    var(--si-sys-sizing-spacing-x-90);
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--si-sys-color-background-0);
+  color: var(--si-sys-color-text-primary);
+}
+
+.lg.navExpanded {
+  --ixa-nav-width: var(--ixa-menu-width-expanded);
+}
+
+.sm {
+  --ixa-nav-width: 0px;
+}
+
+.skipLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skipLink {
+  position: absolute;
+  top: -100%;
+  left: calc(
+    env(safe-area-inset-left, 0px) + var(--ix-application-skip-link--outline-width--focus) +
+      var(--ix-application-skip-link--outline-offset--focus)
+  );
+  z-index: calc(var(--theme-z-index-fixed) + 1);
+  padding: var(--ix-application-skip-link--padding);
+  background-color: var(--ix-application-skip-link--background);
+  color: var(--ix-application-skip-link--color);
+  font: var(--si-sys-typography-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.skipLink:focus {
+  top: calc(
+    env(safe-area-inset-top, 0px) + var(--ix-application-skip-link--outline-width--focus) +
+      var(--ix-application-skip-link--outline-offset--focus)
+  );
+}
+.skipLink:focus-visible {
+  outline: var(--ix-application-skip-link--outline-width--focus) solid var(--ix-application-skip-link--outline-color--focus);
+  outline-offset: var(--ix-application-skip-link--outline-offset--focus);
+}
+
+.application {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  min-height: calc(100vh - var(--ixa-header-height));
+  min-height: calc(100dvh - var(--ixa-header-height));
+}
+
+/* Holds the menu's place in the row. On md the menu floats over the content when it expands,
+   on sm it is a fixed overlay, so the slot keeps the rail width (md) or none (sm). */
+.menuSlot {
+  position: sticky;
+  top: var(--ixa-header-height);
+  z-index: var(--theme-z-index-sticky);
+  flex: none;
+  align-self: flex-start;
+  width: var(--ixa-nav-width);
+  height: calc(100vh - var(--ixa-header-height));
+  height: calc(100dvh - var(--ixa-header-height));
+}
+
+/* lg: the pinned menu pushes the content as it expands. */
+.lg .menuSlot {
+  transition: width var(--theme-default-time) ease-in-out;
+}
+
+.contentArea {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main {
+  display: block;
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  padding: var(--ix-content--padding);
+  /* iX content keeps 4px under its own scroll area; a page that scrolls as a whole needs room
+     after the last block, as in the iX reference dashboard. */
+  padding-bottom: calc(var(--si-sys-sizing-spacing-y-100) + env(safe-area-inset-bottom, 0px));
+}
+.main:focus {
+  outline: none;
+}
+
+/* contentLayout="fill": the content is the viewport under the header, with no padding, and
+   doesn't scroll; a PaneLayout inside fills it and its parts scroll on their own. */
+.fill .application {
+  height: calc(100vh - var(--ixa-header-height));
+  height: calc(100dvh - var(--ixa-header-height));
+}
+.fill .contentArea {
+  min-height: 0;
+}
+.fill .main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.fill .main > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.footer {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+.footer:focus {
+  outline: none;
+}

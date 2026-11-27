@@ -1,0 +1,213 @@
+/* Popover: iX ix-popover with ix-popover-header, ix-popover-image, ix-popover-content and
+   ix-popover-footer. Private --ix-* variables keep iX's names and default values. */
+
+/* The positioned layer (iX <dialog class="dialog">). */
+.popover {
+  --ix-popover--box-shadow: var(--si-sys-color-effects-shadow-40);
+  --ix-popover--background: var(--si-sys-color-background-3);
+  --ix-popover--border-color: transparent;
+  --ix-popover--color: var(--si-sys-color-text-primary);
+  --ix-popover--elevation-filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.14))
+    drop-shadow(0px -0.25px 2px rgba(0, 0, 0, 0.08));
+  --ix-popover-close--color: var(--si-sys-color-text-secondary);
+  --ix-popover-close-button--background: transparent;
+  --ix-popover-close-button--background--active: var(--si-sys-color-background-selected);
+  --ix-popover-close-button--background--hover: var(--si-sys-color-background-hover);
+  --ix-popover--border-radius: var(--si-sys-sizing-border-radius-sm);
+  --ix-popover-dialog--width: calc(var(--si-sys-sizing-size-170) + var(--si-sys-sizing-spacing-x-130));
+  --ix-popover-dialog--min-width: var(--si-sys-sizing-size-160);
+  --ix-popover-dialog--max-width: var(--si-sys-sizing-size-190);
+  --ix-popover-dialog--max-height: calc(100vh - var(--si-sys-sizing-size-80));
+  --ix-popover-container--max-height: calc(100vh - var(--si-sys-sizing-size-80));
+  --ix-popover-container--border-width: var(--si-sys-sizing-border-width-default);
+  --ix-popover-spike--width: 12px;
+  --ix-popover-spike--height: 12px;
+  --ixa-surface: var(--ix-popover--background);
+
+  /* iX renders in the top layer; here it is a portaled layer above dropdowns. */
+  z-index: var(--theme-z-index-dropdown);
+  box-sizing: border-box;
+  width: var(--ix-popover-dialog--width);
+  min-width: min(var(--ix-popover-dialog--min-width), var(--ixa-floating-available-width, 100vw));
+  max-width: min(var(--ix-popover-dialog--max-width), var(--ixa-floating-available-width, 100vw));
+  max-height: var(--ix-popover-dialog--max-height);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--ix-popover--color);
+}
+.popover:focus {
+  outline: none;
+}
+
+.container {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: var(--ix-popover-container--max-height);
+  overflow: visible;
+  border: var(--ix-popover-container--border-width) solid var(--ix-popover--border-color);
+  border-radius: var(--ix-popover--border-radius);
+  background: var(--ix-popover--background);
+  color: var(--ix-popover--color);
+  box-shadow: var(--ix-popover--box-shadow);
+}
+
+/* With a spike, iX swaps the shadow for a drop-shadow filter so the spike casts one too. */
+.withSpike .container {
+  box-shadow: none;
+  filter: var(--ix-popover--elevation-filter);
+}
+
+/* iX .popover-body. A flex column (this framework's addition) so a long PopoverContent scrolls
+   inside the popover's max height instead of running out of it. */
+.body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+/* The spike: a 12px square turned 45 degrees, in the panel color. */
+.spike,
+.spike::before {
+  position: absolute;
+  width: var(--ix-popover-spike--width);
+  height: var(--ix-popover-spike--height);
+  background: inherit;
+}
+.spike {
+  z-index: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.spike::before {
+  content: '';
+  visibility: visible;
+  background-color: var(--ix-popover--background);
+  transform: rotate(45deg);
+}
+
+/* ix-popover-header */
+.header {
+  --ix-popover-header--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50);
+  --ix-popover-header--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-popover-header-additional-items--gap: var(--si-sys-sizing-spacing-x-20);
+  --ix-popover-header-close-button--border-radius: var(--si-sys-sizing-border-radius-xs);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ix-popover-header--gap);
+  box-sizing: border-box;
+  padding: var(--ix-popover-header--padding);
+}
+
+.headerIcon {
+  flex: none;
+}
+
+.title {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.titleText {
+  margin: 0;
+  color: var(--ix-popover--color);
+  overflow-wrap: anywhere;
+}
+
+.additionalItems {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ix-popover-header-additional-items--gap);
+}
+
+/* iX tertiary icon button with a secondary icon and neutral hover/active fills. Doubled class:
+   wins over the Button base rules whatever the stylesheet order. */
+.close.close {
+  --ix-icon-button--color: var(--ix-popover-close--color);
+  --ix-button--color--tertiary: var(--ix-popover-close--color);
+  --ix-button--color--tertiary--hover: var(--ix-popover-close--color);
+  --ix-button--color--tertiary--active: var(--ix-popover-close--color);
+  --ix-button--background--tertiary: var(--ix-popover-close-button--background);
+  --ix-button--background--tertiary--hover: var(--ix-popover-close-button--background--hover);
+  --ix-button--background--tertiary--active: var(--ix-popover-close-button--background--active);
+  --ix-button--border-color--tertiary: transparent;
+  --ix-button--border-color--tertiary--hover: transparent;
+  --ix-button--border-color--tertiary--active: transparent;
+  --ix-button--border-radius: var(--ix-popover-header-close-button--border-radius);
+  flex: none;
+  align-self: flex-start;
+  border-radius: var(--ix-popover-header-close-button--border-radius);
+}
+
+/* ix-popover-image */
+.image {
+  display: block;
+  flex: none;
+}
+.image img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ix-popover-content */
+.content {
+  --ix-popover-content--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50);
+
+  display: block;
+  position: relative;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ix-popover-content--padding);
+  font: var(--si-sys-typography-body-paragraph);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  letter-spacing: var(--si-ref-typography-letter-spacing-normal);
+}
+.noPadding {
+  padding: 0;
+}
+
+/* ix-popover-footer */
+.footer {
+  --ix-popover-footer--padding: var(--si-sys-sizing-spacing-y-50) var(--si-sys-sizing-spacing-x-50);
+  --ix-popover-footer--gap: var(--si-sys-sizing-spacing-x-40);
+  --ix-popover-footer-footer-end--gap: var(--si-sys-sizing-spacing-x-40);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ix-popover-footer--gap);
+  box-sizing: border-box;
+  padding: var(--ix-popover-footer--padding);
+}
+
+.footerStart,
+.footerEnd {
+  display: flex;
+  gap: var(--ix-popover-footer-footer-end--gap);
+}
+.footerStart {
+  align-items: center;
+}
+
+.vertical .footerEnd {
+  flex-direction: column;
+  width: 100%;
+}
+.vertical .footerEnd > * {
+  width: 100%;
+}
